@@ -1,0 +1,92 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tìm đường trên OpenStreetMap</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#102f45;font:15px/1.5 'Segoe UI',Arial,sans-serif}header{background:#102f45;color:white;padding:20px 4%;display:flex;align-items:center;justify-content:space-between}h1{font-size:23px;margin:0}small{letter-spacing:1.6px;font-weight:700;color:#14736c}header small{color:#8fe2ca}main{display:grid;grid-template-columns:1fr 350px;gap:18px;margin:24px auto;width:94%;max-width:1560px}section,aside{background:white;border:1px solid #dce4e7;border-radius:18px;overflow:hidden}section{display:flex;flex-direction:column}article,aside{padding:20px}h2{margin:2px 0;font-size:20px}p{margin:6px 0;color:#516576}svg{display:block;width:100%;height:clamp(370px,56vh,680px);cursor:crosshair;background-color:#eaf0f1;background-image:radial-gradient(#c7d5db 1px,transparent 1px);background-size:22px 22px}figure{margin:0;position:relative;flex:1;background:#eaf0f1;display:flex;align-items:center}figure strong{position:absolute;right:16px;top:10px;text-align:center}footer{padding:13px 18px;font-size:13px}button,input{font:inherit;color:inherit;border:1px solid #cad8de;border-radius:9px;padding:9px;background:white;min-width:0}button{cursor:pointer;font-weight:600}button:hover{background:#e4f5f1}form div{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}input{width:100%;display:block;margin-top:5px}label{min-width:0;font-weight:bold}form>button{width:100%;background:#116f65;color:white;margin:12px 0 0}form>button:hover{background:#115851}table{border-collapse:collapse;width:100%;text-align:right;margin-top:10px;font-size:14px}td,th{padding:10px 3px;border-bottom:1px solid #dde6eb}td:first-child,th:first-child{text-align:left}output{display:block;background:#edf8f5;color:#106257;padding:12px;border-radius:10px;margin:14px 0}aside p{font-size:14px}#roads{max-height:95px;overflow:auto;margin-bottom:14px}hr{border:0;border-top:1px solid #dce4e7;margin:17px 0}a{color:inherit}@media(max-width:840px){main{grid-template-columns:1fr}header small{display:none}svg{height:45vh}}
+</style>
+<header><h1>Tìm đường ngắn nhất trên OpenStreetMap</h1><small>HỆ THỐNG THÔNG TIN KHÔNG GIAN</small></header>
+<main><section><article><small>MẠNG ĐƯỜNG</small><h2 id="area"></h2><p id="stats"></p></article>
+<figure><svg id="map" viewBox="0 0 840 500" aria-label="Chọn vị trí gần nút đường"></svg><strong>↑<br>Bắc</strong></figure>
+<footer><b style="color:#1261ce">━ Dijkstra</b>　<b style="color:#e05419">┅ A*</b>　→ Một chiều　• Nút đường<br>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · Sơ đồ dùng cho học tập</footer></section>
+<aside><form id="form"><div><label style="color:#087464">A · Đi<input id="s" type="number" min="0" required></label><button type="button" id="swap" title="Đảo chiều">⇄</button><label style="color:#bf4625">B · Đến<input id="t" type="number" min="0" required></label></div><button>Tìm đường</button></form>
+<p id="hint"></p><hr><small>ĐỐI CHIẾU KẾT QUẢ</small>
+<table><thead><tr><th>Thuật toán</th><th>Độ dài (m)</th><th>Đỉnh chốt</th></tr></thead><tbody id="results"></tbody></table>
+<output id="verdict" aria-live="polite"></output>
+<small>LỘ TRÌNH DIJKSTRA</small><p id="roads"></p>
+<button id="reset">Khôi phục ví dụ</button><hr><p>Đỉnh chốt là số nút đã xác định khoảng cách tối ưu khi kết thúc tìm kiếm, tính cả đích nếu đến được.</p></aside></main>
+<script src="data.js"></script><script>
+"use strict";
+const $=id=>document.getElementById(id),{nodes:N,edges:E}=window.NET,n=N.length,G=N.map(()=>[]),rad=Math.PI/180;
+function dist(i,j){
+ const [x,y]=N[i],[u,v]=N[j];
+ return 12742000*Math.asin(Math.min(1,Math.sqrt(Math.sin((y-v)*rad/2)**2+Math.cos(y*rad)*Math.cos(v*rad)*Math.sin((x-u)*rad/2)**2)))
+}
+for(const [i,j,name,one] of E){
+ const w=dist(i,j);G[i].push([j,w,name]);if(!one)G[j].push([i,w,name])
+}
+function solve(s,t,useAstar=false){
+ const d=Array(n).fill(Infinity),prev=[],done=[],q=[];
+ let count=0;
+ const before=(a,b)=>a[0]<b[0]||a[0]===b[0]&&a[1]<b[1];
+ function push(i){
+  let k=q.length,item=[d[i]+(useAstar?dist(i,t):0),i];
+  while(k&&before(item,q[(k-1)>>1])){q[k]=q[(k-1)>>1];k=(k-1)>>1}
+  q[k]=item
+ }
+ d[s]=0;push(s);
+ while(q.length){
+  const u=q[0][1],last=q.pop();
+  if(q.length){
+   let k=0;
+   while(2*k+1<q.length){
+    let c=2*k+1;if(c+1<q.length&&before(q[c+1],q[c]))c++;
+    if(!before(q[c],last))break;
+    q[k]=q[c];k=c
+   }
+   q[k]=last
+  }
+  if(done[u])continue;done[u]=true;count++;
+  if(u===t)break;
+  for(const [v,w] of G[u])if(!done[v]&&d[u]+w<d[v]){d[v]=d[u]+w;prev[v]=u;push(v)}
+ }
+ const path=[];if(done[t])for(let i=t;i!==undefined;i=prev[i])path.push(i);
+ return {distance:d[t],count,path:path.reverse()}
+}
+const X=N.map(p=>p[0]),Y=N.map(p=>p[1]),cx=(Math.min(...X)+Math.max(...X))/2,cy=(Math.min(...Y)+Math.max(...Y))/2,c=Math.cos(cy*rad),k=Math.min(770/((Math.max(...X)-Math.min(...X))*c),430/(Math.max(...Y)-Math.min(...Y))),
+P=N.map(([x,y])=>[420+(x-cx)*c*k,250-(y-cy)*k]);
+$('area').textContent=NET.title;
+$('stats').textContent=n+' nút (0–'+(n-1)+') · '+E.length+' đoạn đường · '+G.reduce((a,b)=>a+b.length,0)+' cung có hướng';
+$('s').max=$('t').max=n-1;
+const svg=$('map');
+svg.innerHTML='<path fill="none" stroke="#98abb7" stroke-width="2.5" d="'+E.map(([i,j])=>'M'+P[i]+'L'+P[j]).join('')+'"/>'+E.map(([i,j,,one])=>{
+ let [x,y]=P[i],[a,b]=P[j];return one?'<path fill="#435c70" transform="translate('+[(x+a)/2,(y+b)/2]+') rotate('+Math.atan2(b-y,a-x)/rad+')" d="M-3 -3L4 0L-3 3Z"/>':''
+}).join('')+P.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(n>500?1.25:2.5)+'" fill="#596f81"><title>Nút '+i+'</title></circle>').join('')+'<g id="route" pointer-events="none"></g>';
+function far(i){return N.reduce((best,_,j)=>dist(i,j)>dist(i,best)?j:best,0)}
+let A=far(0),B=far(A),pending=false;
+if(!solve(A,B).path.length){
+ let best=-1;
+ for(let i=0;i<Math.min(16,n);i++){
+ let u=Math.floor(i*n/Math.min(16,n)),seen=new Set([u]);
+ for(const v of seen){if(dist(u,v)>best){A=u;B=v;best=dist(u,v)}for(const [j] of G[v])seen.add(j)}
+ }
+}
+function pin(i,label,color){return '<g transform="translate('+P[i]+')"><circle r="14" fill="'+color+'" stroke="white" stroke-width="2"/><text fill="white" font-size="14" font-weight="700" text-anchor="middle" y="5">'+label+'</text></g>'}
+function run(s=A,t=B){
+ pending=false;$('s').value=s;$('t').value=t;
+ const d=solve(s,t),a=solve(s,t,true),ok=isFinite(d.distance);
+ $('hint').textContent='Nhấp lên sơ đồ để chọn lần lượt A và B. Điểm chọn được gắn vào nút gần nhất.';
+ $('results').innerHTML=[d,a].map((r,i)=>'<tr><th>'+(i?'A*':'Dijkstra')+'</th><td>'+(isFinite(r.distance)?r.distance.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—')+'</td><td>'+r.count+'</td></tr>').join('');
+ $('verdict').textContent=!ok?'Không có đường đi theo chiều đã chọn.':s===t?'Điểm đi trùng điểm đến.':Math.abs(d.distance-a.distance)>1e-6?'Cần kiểm tra chênh lệch độ dài.':'Hai độ dài bằng nhau. '+(a.count===d.count?'Số đỉnh chốt bằng nhau.':'A* chốt '+(a.count<d.count?'ít':'nhiều')+' hơn '+Math.abs(d.count-a.count)+' đỉnh.');
+ const names=d.path.slice(1).map((v,i)=>G[d.path[i]].find(e=>e[0]===v)[2]||'Chưa rõ tên');
+ $('roads').textContent=ok?d.path.length+' nút · '+(names.filter((x,i)=>x!==names[i-1]).join(' → ')||'Tại chỗ'):'—';
+ $('route').innerHTML=[d,a].map((r,i)=>'<polyline fill="none" stroke-linejoin="round" stroke="'+(i?'#ff792e':'#1261ce')+'" stroke-width="'+(i?3:7)+'" stroke-dasharray="'+(i?'7 5':'none')+'" points="'+r.path.map(j=>P[j]).join(' ')+'"/>').join('')+pin(s,s===t?'AB':'A','#087464')+(s===t?'':pin(t,'B','#bf4625'));
+ return {s,t,dijkstra:d,astar:a}
+}
+svg.onclick=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),delta=i=>Math.hypot(P[i][0]-p.x,P[i][1]-p.y),i=P.reduce((a,_,j)=>delta(j)<delta(a)?j:a,0);
+ if(pending){run(+$('s').value,i);return}
+ pending=true;$('s').value=i;$('t').value='';$('route').innerHTML=pin(i,'A','#087464');$('hint').textContent='Đã chọn A. Nhấp để chọn B.';$('results').innerHTML='';$('verdict').textContent='Chờ điểm đến';$('roads').textContent=''
+};
+$('form').oninput=()=>pending=false;
+$('form').onsubmit=e=>{e.preventDefault();run(+$('s').value,+$('t').value)};
+$('swap').onclick=()=>{if($('form').reportValidity())run(+$('t').value,+$('s').value)};
+$('reset').onclick=()=>run();run()
+</script></html>

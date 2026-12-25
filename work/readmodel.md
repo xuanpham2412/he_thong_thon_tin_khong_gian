@@ -1,0 +1,173 @@
+# Ghi chú theo trang PDF · Mô hình và cấu trúc dữ liệu
+
+## HTTTKG-03A
+
+- Tr. 1. Mô hình dữ liệu không gian
+- Tr. 2. Lịch chuẩn bị chuyên đề
+- Tr. 3. Tài liệu nền GIS
+- Tr. 4. Đăng ký và thực hành chuyên đề
+- Tr. 5. Vị trí chương 3 trong học phần
+- Tr. 6. Năm nội dung từ đối tượng đến quan hệ
+- Tr. 7. Thực thể ngoài thực địa và đối tượng trong máy
+- Tr. 8. Sơ đồ ba cấp mô hình hóa, dùng ở mục 3.1
+- Tr. 9. Mô hình đơn giản hóa thế giới
+- Tr. 10. Dữ liệu có định dạng, thông tin có ý nghĩa
+- Tr. 11. Hai cách biểu diễn raster, vectơ
+- Tr. 12. Tổ chức dữ liệu để quản lý và truy vấn
+- Tr. 13. Phân biệt cơ sở dữ liệu với hệ quản trị
+- Tr. 14. Các chiều hình học của đối tượng
+- Tr. 15. Điểm và đường, áp dụng cho nút và phố
+- Tr. 16. Vùng và bề mặt
+- Tr. 17. Đối tượng khối, ví dụ đường hầm
+- Tr. 18. Mạng đường là một đối tượng không gian
+- Tr. 19. Độ dài đo phụ thuộc mức chi tiết
+- Tr. 20. Tính tự đồng dạng và trường liên tục
+- Tr. 21. Phân loại tự nhiên và phi tự nhiên
+- Tr. 22. Đường đồng mức và lấy mẫu
+- Tr. 23. Địa giới so với lưới đều
+- Tr. 24. Sơ đồ phân lớp đối tượng
+- Tr. 25. Giới hạn theo mẫu và định nghĩa
+- Tr. 26. Đối tượng áp đặt đều và không đều
+- Tr. 27. Hỏi đáp
+
+## HTTTKG-03B
+
+- Tr. 1. Mô hình dữ liệu không gian
+- Tr. 2. Lịch lý thuyết và bài tập
+- Tr. 3. Tài liệu tham khảo
+- Tr. 4. Tổng quan học phần
+- Tr. 5. Đề cương chương 3
+- Tr. 6. Phân biệt thực thể và đối tượng
+- Tr. 7. Raster cho các trường liên tục
+- Tr. 8. Vectơ mô tả qua đỉnh
+- Tr. 9. Khác biệt về số hóa và chuyển đổi
+- Tr. 10. So sánh hình đường bao với lưới
+- Tr. 11. Ma trận điểm ảnh
+- Tr. 12. Điểm, đường và biên răng cưa
+- Tr. 13. Ví dụ phủ lưới lên vùng
+- Tr. 14. Độ phân giải và dung lượng
+- Tr. 15. Chồng lớp và truy vấn ô
+- Tr. 16. Trường liên tục và chi phí lưu trữ
+- Tr. 17. Vectơ điểm, đường, vùng
+- Tr. 18. Tuyến tính hóa đường bằng đỉnh
+- Tr. 19. Hình và bảng tọa độ
+- Tr. 20. Ký hiệu và thay đổi tỷ lệ
+- Tr. 21. Spaghetti lưu chuỗi tọa độ
+- Tr. 22. Biên lặp ở hai vùng kề
+- Tr. 23. Hình các đường lưu riêng
+- Tr. 24. Cung có hướng và nút
+- Tr. 25. Tiếp giáp, chứa, liên kết
+- Tr. 26. Quan hệ tô pô khi thay đổi hình học
+- Tr. 27. Sơ đồ thêm quan hệ vào đường
+- Tr. 28. TIN và Voronoi
+- Tr. 29. Nội suy bề mặt từ điểm
+- Tr. 30. Ví dụ chia tam giác
+- Tr. 31. Đỉnh mẫu và Delaunay
+- Tr. 32. Độ cao và mức chi tiết TIN
+- Tr. 33. Đường gián đoạn địa hình
+- Tr. 34. Miền gần nhất Thiessen
+- Tr. 35. Trung trực hai điểm mẫu
+- Tr. 36. Sơ đồ đĩa và miền Thiessen
+- Tr. 37. Nối các tâm thành tam giác
+- Tr. 38. Điều kiện đường tròn ngoại tiếp
+- Tr. 39. Dựng bề mặt từ mạng tam giác
+- Tr. 40. Thuộc tính không gian, thời gian, chuyên đề
+- Tr. 41. Vị trí, tô pô và hình học
+- Tr. 42. Vị trí tương đối và quan hệ
+- Tr. 43. Ví dụ mỏ, hồ và suối
+- Tr. 44. Thời gian và chủ đề
+- Tr. 45. Cách tổ chức cơ sở dữ liệu
+- Tr. 46. Bảng thuộc tính
+- Tr. 47. Quan hệ hai chiều
+- Tr. 48. Bộ dữ liệu và khóa
+- Tr. 49. Hàng, cột và tên quan hệ
+- Tr. 50. Giá trị đơn và thứ tự bộ
+- Tr. 51. Liên kết bảng và dư thừa
+- Tr. 52. Mục tiêu chuẩn hóa
+- Tr. 53. Dạng chuẩn một và hai
+- Tr. 54. Dạng chuẩn ba và Boyce–Codd
+- Tr. 55. Hỏi đáp
+
+## HTTTKG-04A
+
+- Tr. 1. Cấu trúc dữ liệu không gian
+- Tr. 2. Lịch lý thuyết, thực hành
+- Tr. 3. Tài liệu tham khảo
+- Tr. 4. Tổng quan học phần
+- Tr. 5. Đề cương chương 4
+- Tr. 6. Mô hình khác cách tổ chức lưu trữ
+- Tr. 7. Sơ đồ mô hình, cấu trúc, định dạng
+- Tr. 8. Ứng dụng raster và vectơ
+- Tr. 9. Chọn cấu trúc theo thao tác
+- Tr. 10. Ô và chỉ số vị trí
+- Tr. 11. Dãy ô biểu diễn đường
+- Tr. 12. Độ phân giải và giá trị ô
+- Tr. 13. Lưới đường giao thông, cây, nhà
+- Tr. 14. Một thuộc tính trên mỗi lớp và ô
+- Tr. 15. Hình điểm trong lưới
+- Tr. 16. Hình đường qua chuỗi ô
+- Tr. 17. Mã vùng
+- Tr. 18. Ví dụ lớp vùng và đường biên
+- Tr. 19. Hướng đi bốn hoặc tám phía
+- Tr. 20. Hình Rook và Queen dùng ở mục 3.2
+- Tr. 21. Biên trong cửa sổ 2 × 2
+- Tr. 22. Nút tiếp giáp nhiều lớp
+- Tr. 23. Nén theo dãy giá trị
+- Tr. 24. Ví dụ mã hóa theo dòng
+- Tr. 25. Hạn chế của nén theo dòng
+- Tr. 26. Thử đường quét khác
+- Tr. 27. Cây tứ phân phân vùng đệ quy
+- Tr. 28. Sơ đồ thứ tự các góc
+- Tr. 29. Mã cây và thuộc tính vùng
+- Tr. 30. Lưu toàn bộ ảnh
+- Tr. 31. Thứ tự duyệt ma trận
+- Tr. 32. BSQ tuần tự theo kênh
+- Tr. 33. Hình BSQ
+- Tr. 34. BIL và BIP
+- Tr. 35. Minh họa xen kẽ dòng
+- Tr. 36. So sánh hình xen kẽ theo điểm ảnh
+- Tr. 37. Chọn cách lưu theo kiểu truy cập
+- Tr. 38. Miền giá trị pixel và số byte
+- Tr. 39. Hỏi đáp
+
+## HTTTKG-04B (1)
+
+- Tr. 1. Cấu trúc dữ liệu không gian
+- Tr. 2. Lịch thực hành
+- Tr. 3. Tài liệu nền
+- Tr. 4. Tổng quan học phần
+- Tr. 5. Vị trí phần vectơ
+- Tr. 6. Hai kiểu tổ chức vectơ
+- Tr. 7. Điểm, đường, vùng
+- Tr. 8. Hình minh họa nét thẳng và cong
+- Tr. 9. Tọa độ và chuỗi khép kín
+- Tr. 10. Spaghetti thiếu quan hệ kề
+- Tr. 11. Bảng ghi lặp biên chung
+- Tr. 12. Tô pô cho phân tích mạng
+- Tr. 13. Đầu cuối cung và nút chung
+- Tr. 14. Chuỗi cung đóng tạo vùng
+- Tr. 15. Bốn bảng mô tả hình và quan hệ
+- Tr. 16. Sơ đồ cung nút có vùng trong
+- Tr. 17. Bảng tương ứng với sơ đồ
+- Tr. 18. Chức năng từng bảng
+- Tr. 19. Phân tích kết nối và kề nhau
+- Tr. 20. Phân biệt hình học và tô pô
+- Tr. 21. Hình học đo bằng tọa độ
+- Tr. 22. Nút, chuỗi và vùng
+- Tr. 23. Trường thông tin cho mạng, dùng ở 3.3
+- Tr. 24. Bổ sung vùng hai bên cung
+- Tr. 25. Sơ đồ tạo quan hệ
+- Tr. 26. Bảng tọa độ và liên kết nút
+- Tr. 27. Bảng vùng và chuỗi
+- Tr. 28. TIN từ điểm phân bố không đều
+- Tr. 29. Mặt tam giác và quan hệ
+- Tr. 30. Hai cách tổ chức TIN
+- Tr. 31. Hình mạng tam giác
+- Tr. 32. Lấy tam giác làm cơ sở
+- Tr. 33. Lấy nút làm cơ sở
+- Tr. 34. Con trỏ và bảng kề
+- Tr. 35. Ma trận các cặp đối tượng
+- Tr. 36. Khoảng cách và gần nhất
+- Tr. 37. Điểm trong vùng và giao đường
+- Tr. 38. Quan hệ đường với vùng và vùng với vùng
+- Tr. 39. Hỏi đáp

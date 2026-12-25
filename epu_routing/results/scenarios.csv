@@ -1,0 +1,25 @@
+scenario_id,category,title,start_node,goal_node,algorithm,found,total_length_m,segment_count,visited_count,generated_count,avg_elapsed_ms
+S1_near,Cặp gần,ĐH Điện lực → Nhà tổ dân phố Hoàng 18,5698186533,5698186320,bfs,True,308.897,6,20,28,0.0091
+S1_near,Cặp gần,ĐH Điện lực → Nhà tổ dân phố Hoàng 18,5698186533,5698186320,dijkstra,True,308.897,6,9,13,0.0067
+S1_near,Cặp gần,ĐH Điện lực → Nhà tổ dân phố Hoàng 18,5698186533,5698186320,astar,True,308.897,6,7,10,0.0113
+S2_medium,Cặp trung bình,ĐH Điện lực → Viện Khoa học Đo đạc và Bản đồ,5698186533,11586645348,bfs,True,758.74,15,123,140,0.036
+S2_medium,Cặp trung bình,ĐH Điện lực → Viện Khoa học Đo đạc và Bản đồ,5698186533,11586645348,dijkstra,True,758.74,15,69,80,0.04
+S2_medium,Cặp trung bình,ĐH Điện lực → Viện Khoa học Đo đạc và Bản đồ,5698186533,11586645348,astar,True,758.74,15,39,47,0.0554
+S3_far,Cặp xa xuyên khu vực,Nhà TDP Hoàng 16 (Tây Bắc) → Trường THCS Nghĩa Tân (Đông Nam),11225148207,317129311,bfs,True,3018.234,29,337,368,0.1033
+S3_far,Cặp xa xuyên khu vực,Nhà TDP Hoàng 16 (Tây Bắc) → Trường THCS Nghĩa Tân (Đông Nam),11225148207,317129311,dijkstra,True,2784.121,31,470,473,0.3091
+S3_far,Cặp xa xuyên khu vực,Nhà TDP Hoàng 16 (Tây Bắc) → Trường THCS Nghĩa Tân (Đông Nam),11225148207,317129311,astar,True,2784.121,31,192,217,0.2789
+S4a_oneway_forward,Cặp một chiều (chiều thuận),ĐH Điện lực → Trường CĐ Du lịch Hà Nội (thuận chiều HQV),5698186533,11212782879,bfs,True,138.285,3,7,10,0.0038
+S4a_oneway_forward,Cặp một chiều (chiều thuận),ĐH Điện lực → Trường CĐ Du lịch Hà Nội (thuận chiều HQV),5698186533,11212782879,dijkstra,True,138.285,3,4,5,0.0032
+S4a_oneway_forward,Cặp một chiều (chiều thuận),ĐH Điện lực → Trường CĐ Du lịch Hà Nội (thuận chiều HQV),5698186533,11212782879,astar,True,138.285,3,4,5,0.006
+S4b_oneway_reverse,Cặp một chiều (chiều ngược),Trường CĐ Du lịch Hà Nội → ĐH Điện lực (ngược chiều phải đi vòng),11212782879,5698186533,bfs,True,996.092,19,172,190,0.0488
+S4b_oneway_reverse,Cặp một chiều (chiều ngược),Trường CĐ Du lịch Hà Nội → ĐH Điện lực (ngược chiều phải đi vòng),11212782879,5698186533,dijkstra,True,996.092,19,145,164,0.0817
+S4b_oneway_reverse,Cặp một chiều (chiều ngược),Trường CĐ Du lịch Hà Nội → ĐH Điện lực (ngược chiều phải đi vòng),11212782879,5698186533,astar,True,996.092,19,75,89,0.1098
+S5_unreachable,Cặp không có đường đi,Ngõ 641 Phạm Văn Đồng (SCC-1) → Trường ĐH Điện lực,11173536562,5698186533,bfs,False,,0,7,7,0.0027
+S5_unreachable,Cặp không có đường đi,Ngõ 641 Phạm Văn Đồng (SCC-1) → Trường ĐH Điện lực,11173536562,5698186533,dijkstra,False,,0,7,7,0.0036
+S5_unreachable,Cặp không có đường đi,Ngõ 641 Phạm Văn Đồng (SCC-1) → Trường ĐH Điện lực,11173536562,5698186533,astar,False,,0,7,7,0.0082
+S6_bfs_longer,BFS dài hơn Dijkstra/A*,ĐH Điện lực → Trường Nguyễn Bỉnh Khiêm (Trần Quốc Hoàn),5698186533,1695508239,bfs,True,3053.811,30,431,444,0.1394
+S6_bfs_longer,BFS dài hơn Dijkstra/A*,ĐH Điện lực → Trường Nguyễn Bỉnh Khiêm (Trần Quốc Hoàn),5698186533,1695508239,dijkstra,True,1467.748,35,246,265,0.1503
+S6_bfs_longer,BFS dài hơn Dijkstra/A*,ĐH Điện lực → Trường Nguyễn Bỉnh Khiêm (Trần Quốc Hoàn),5698186533,1695508239,astar,True,1467.748,35,115,143,0.1877
+S7_epu_market,ĐH Điện lực → Chợ Nghĩa Tân,ĐH Điện lực → Chợ Nghĩa Tân (hiệu quả tỉa nhánh của A*),5698186533,1745050334,bfs,True,2330.829,25,329,361,0.0996
+S7_epu_market,ĐH Điện lực → Chợ Nghĩa Tân,ĐH Điện lực → Chợ Nghĩa Tân (hiệu quả tỉa nhánh của A*),5698186533,1745050334,dijkstra,True,1863.288,30,414,427,0.2509
+S7_epu_market,ĐH Điện lực → Chợ Nghĩa Tân,ĐH Điện lực → Chợ Nghĩa Tân (hiệu quả tỉa nhánh của A*),5698186533,1745050334,astar,True,1863.288,30,82,110,0.1328

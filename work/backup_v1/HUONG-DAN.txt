@@ -1,0 +1,7 @@
+HƯỚNG DẪN SỬ DỤNG
+1. Giải nén toàn bộ gói. Mở demo/index.html trong Chrome hoặc Edge. Nếu đã mở bản cũ, dùng Ctrl+F5. Không cần cài thư viện để trình diễn.
+2. Bấm Trình chiếu, dùng F11 để toàn màn hình. Dùng mũi tên trái/phải hoặc nút Trước/Tiếp. Esc trở về demo. Nếu vừa kéo thanh trượt, bấm Tiếp để chuyển trang.
+3. Phút 0–4 dùng màn hình 1–4 để nêu câu hỏi và mô hình. Phút 4–6 dùng màn hình 5–7. Phút 6–10 dùng màn hình 8 rồi về demo chạy các tình huống 01, 03, 04 và 06. Phút 10–12 mở lại Trình chiếu, tới màn hình 9 và 10 để kết luận. Có thể mở sẵn hai tab, một tab chạy trình chiếu, một tab tương tác.
+4. Dự phòng bằng PDF trang 19–25. Lời thoại và câu hỏi ở trang 30–33. Đọc trang 34 nếu muốn chạy lại kiểm thử.
+5. Điền thông tin bìa trong Word và xuất PDF mới sau khi chỉnh. Nếu thay đổi số trang, cập nhật bảng mục lục trang 3. Thư mục ghi chú dùng để ôn tập, không bắt buộc nộp.
+6. Bản trích dùng cho học tập. Nguồn và giấy phép trong demo/nguon.txt. Không dùng để dẫn đường.

@@ -1,0 +1,27 @@
+MẠNG ĐƯỜNG PHỐ CỔ HÀ NỘI (BẢN NÂNG CẤP V2)
+© OpenStreetMap contributors. Dữ liệu map.osm và cơ sở dữ liệu dẫn xuất data.js, gis_exports/* được cung cấp theo Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Nguồn XML từ OpenStreetMap API 0.6
+https://api.openstreetmap.org/api/0.6/map?bbox=105.845,21.031,105.854,21.039
+Kích thước hộp giới hạn trên WGS-84: 935,52 × 885,74 m (~0,829 km²).
+Mốc thời gian (timestamp) mới nhất trong map.osm: 2026-12-20T09:32:41Z.
+Quy mô XML gốc: 25.668 node (23.091 trong bbox), 7.684 way (437 có thẻ highway), 281 relation (88 type=restriction).
+
+Tái tạo ngoại tuyến
+Tại thư mục gốc hoặc thư mục demo, giữ nguyên map.osm và chạy: python demo/trich.py (Python 3.9+, không cần thư viện ngoài).
+Đầu ra:
+• demo/data.js (501,8 KB): giữ nguyên chỉ số tương thích ngược (531 nút 0..530, 579 đoạn 0..578, 352 đoạn 1 chiều ô tô, 227 đoạn 2 chiều ô tô = 806 cung ô tô; 191 đoạn 1 chiều xe máy = 967 cung xe máy; 83 tên duy nhất kể cả 'Đường chưa có tên'; 57 cấm rẽ ánh xạ gồm 28 vô điều kiện + 29 theo giờ; nền ngoại tuyến 6.829 công trình, 18 công viên, 114 lối đi bộ, 14 địa danh).
+• demo/gis_exports/: nodes.geojson, edges.geojson (RFC 7946 WGS-84, mở thẳng bằng QGIS), node_table.csv & chain_table.csv (quy ước chuỗi kề ±ID theo giáo trình HTTTKG-04B tr. 23), restrictions.csv.
+
+Quy ước xử lý
+• Tọa độ WGS-84, thứ tự (kinh độ, vĩ độ). Đọc động thẻ <bounds>. Chỉ giữ đoạn có cả hai đầu trong bbox. Giữ cả điểm uốn (329 điểm uốn thuần túy + 67 điểm nối đổi way cùng thuộc tính).
+• Giữ highway thuộc primary, secondary, tertiary, residential, unclassified, living_street, primary_link, secondary_link, tertiary_link; loại area=yes.
+• Đọc thẻ đầu tiên theo thứ tự motorcar, motor_vehicle, vehicle, access; loại nếu là private, no, customers, delivery, destination.
+• Hỗ trợ chuẩn hóa chữ thường/khoảng trắng, oneway=yes/1/true/-1 (đảo refs nếu -1), mặc định oneway=yes cho junction=roundabout, junction=circular và motorway/motorway_link.
+• Khai thác thêm oneway:motorcycle=no (82 way → 161 đoạn mở 2 chiều cho xe máy), *:conditional phố đi bộ T6–CN (39 way → 95 đoạn), maxspeed (209/225 way = 92,89%, fallback theo cấp đường), bridge/layer và relation type=restriction.
+• Chỉ số nodes/edges trong data.js bắt đầu từ 0; chain_id trong gis_exports bắt đầu từ 1 để phân biệt dấu +/− không mơ hồ.
+
+Phạm vi
+Mô hình phục vụ học tập. Chưa tích hợp giao thông trực tiếp, đèn tín hiệu, thi công hay bộ phân tích opening_hours tổng quát. Tuyến có thể gián đoạn do cắt biên. Không dùng để dẫn đường thực tế.

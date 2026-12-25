@@ -1,0 +1,321 @@
+way_id,name,highway,oneway,lanes,maxspeed,surface
+28207688,,primary_link,yes,1,50,asphalt
+28207692,Đường Hoàng Quốc Việt,secondary,yes,2,60,asphalt
+29111558,Ngách 106/1 Đường Hoàng Quốc Việt,service,no,,,asphalt
+29111560,Ngách 106/15 Đường  Hoàng Quốc Việt,service,no,,,asphalt
+29111562,Ngõ 112 Hoàng Quốc Việt,service,no,,,
+29111563,Ngõ 120 Đường Hoàng Quốc Việt,residential,no,,,
+29111568,,secondary,no,2,60,asphalt
+29111634,Phố Trần Tử Bình,residential,no,,,
+29111636,Ngõ 387 - Hoàng Quốc Việt,residential,no,,,
+29112429,Ngõ 81 Phố Trần Cung,residential,no,,,asphalt
+37559371,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+38134037,Đường Hoàng Quốc Việt,secondary,yes,4,60,asphalt
+156770504,Ngách 106/5 Đường Hoàng Quốc Việt,service,no,,,
+156770519,Ngách 76 Ngõ 106 Hoàng Quốc Việt,residential,no,,,asphalt
+157338919,Phố Tô Hiệu,tertiary,no,2,50,asphalt
+157338933,,residential,no,,,
+157339298,Ngõ 233 Phố Tô Hiệu,residential,no,,,
+157339302,Ngõ 215 Phố Tô Hiệu,residential,no,,,
+157339311,Ngõ 37 Phố Trần Quốc Hoàn,residential,no,,,
+162640266,Ngõ 31 Phố Trần Quốc Hoàn,service,no,,,
+162640267,,residential,no,,,
+162640270,Ngõ 3 Phố Phạm Tuấn Tài,residential,no,2,,asphalt
+162640273,Ngõ 6 Phố Trần Quốc Hoàn,residential,no,,,
+162640274,Ngõ 4 Nghĩa Tân,residential,no,,,
+162640276,Ngõ 9 Phố Trần Quốc Hoàn,service,no,,,
+162640278,Ngõ 32 Phố Phan Văn Trường,service,no,,,
+162640281,Ngõ 24 Phố Phan Văn Trường,service,no,,,
+162640283,Ngách 31/2 Phố Trần Quốc Hoàn,service,no,,,
+162640284,,residential,no,,,
+162640286,Ngõ 347 Đường Hoàng Quốc Việt,residential,no,,,
+162640289,,residential,no,,,
+162640292,Ngõ 24 Phố Nghĩa Tân,residential,no,,,
+162640293,,residential,no,,,
+162640295,Ngách 9/2 Phố Trần Quốc Hoàn,service,no,,,
+162640299,,residential,no,,,
+162640309,Ngách 6/41 Phố Trần Quốc Hoàn,residential,no,,,
+162640314,,residential,no,,,
+162640315,,living_street,no,,,
+162640318,Ngách 9/12 Phố Trần Quốc Hoàn,service,no,,,
+162640320,Phố Đặng Thùy Trâm,residential,no,,,asphalt
+162931629,Phố Phạm Tuấn Tài,residential,no,2,,
+162931638,Ngõ 49 Phố Trần Cung,residential,no,1,,
+162931643,Ngõ 198 Phố Trần Cung,service,no,,,
+162931646,Ngõ 42 Phố Trần Cung,service,no,,,asphalt
+162931709,,secondary_link,yes,,,asphalt
+162931710,,secondary_link,yes,,,asphalt
+162931711,Ngách 106/27 Đường Hoàng Quốc Việt,service,no,,,asphalt
+163041706,,residential,no,,,
+163041715,,residential,no,,,
+163041716,Ngõ 120 Phố Trần Cung,service,no,,,
+163041717,Ngõ 198 Phố Trần Cung,residential,no,,,asphalt
+163042025,Ngõ 39 Phạm Tuấn Tài,service,no,,,
+163042026,Ngõ 33 Phố Phạm Tuấn Tài,service,no,,,concrete
+163042027,Ngõ 38 Đặng Thùy Trâm,service,no,1,,
+163042028,Ngõ 53 Phố Phạm Tuấn Tài,service,no,,,
+163042029,Ngách 1/84 Phố Phạm Tuấn Tài,service,no,,,
+163042030,Ngách 38/6 Đặng Thùy Trâm,service,no,,,
+163042031,Ngõ 421 Đường Hoàng Quốc Việt,service,no,,,
+163042032,Ngách 3/11 Phố Phạm Tuấn Tài,service,no,,,
+163042033,Ngõ 26 Phố Đặng Thùy Trâm,service,no,,,
+163042034,Hẻm 61/33/2 Phố Phạm Tuấn Tài,service,no,,,
+163042035,Ngách 61/21 Phố Phạm Tuấn Tài,service,no,,,
+163042036,Ngách 1/88 Phố Phạm Tuấn Tài,service,no,,,
+163042037,Ngách 61/33 Phố Phạm Tuấn Tài,service,no,,,
+163042038,Hẻm 61/33/4 Phố Phạm Tuấn Tài,service,no,,,
+163042040,Ngõ 2 Phố Đặng Thùy Trâm,residential,no,,,asphalt
+163042041,Ngách 1/48 Phố Phạm Tuấn Tài,service,no,,,
+163042042,Ngõ 45 Phố Phạm Tuấn Tài,service,no,,,
+163047072,Ngõ 106 Đường Hoàng Quốc Việt,residential,no,,,asphalt
+164418485,Ngõ 367 Đường Hoàng Quốc Việt,residential,no,,,
+164418486,Ngõ 389 Hoàng Quốc Việt,service,no,,,
+164418487,Ngõ 110 Hoàng Quốc Việt,service,no,,,
+164418488,,residential,no,,,
+189198011,,residential,no,,,asphalt
+221158908,Đường Nguyễn Phong Sắc,secondary,no,2,50,asphalt
+330346114,Ngõ 115 Phố Trần Cung,residential,no,1,,
+330357132,Ngõ 190 Đường Hoàng Quốc Việt,service,no,,,
+330357133,Ngõ 184 Đường Hoàng Quốc Việt,service,no,,,
+331329425,Ngõ 180 Đường Hoàng Quốc Việt,residential,no,,,
+332655859,,residential,no,,,
+332655860,Ngõ 234 Đường Hoàng Quốc Việt,residential,no,,,
+332762597,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+333827546,Ngõ 643 Đường Phạm Văn Đồng,residential,no,,50,
+351035452,Đường Số 12,residential,no,,,
+397953687,,residential,no,,,asphalt
+399412593,Phố Đặng Thùy Trâm,residential,yes,1,,asphalt
+399416502,Phố Nghĩa Tân,residential,no,1,,asphalt
+402562120,Ngõ 210 Đường Hoàng Quốc Việt,residential,no,1,,
+479402133,Ngõ 487 Đường Hoàng Quốc Việt,unclassified,no,,50,
+486765470,Ngõ 130 Trần Tử Bình,service,no,1,50,asphalt
+499831774,,residential,no,,,
+499831776,Đường Số 4,residential,no,,,asphalt
+499831778,,residential,no,,,
+502510860,Phố Tôn Quang Phiệt,tertiary,no,4,60,
+503707345,Phố Trần Cung,secondary,no,2,50,asphalt
+570571187,Ngõ 79 Phố Trần Cung,service,no,,50,concrete
+570580858,,residential,no,,20,concrete
+570600509,Ngõ 82 Nghĩa Tân,service,no,,,
+570600510,Ngõ Tân Đô,service,no,,,
+570600511,Ngõ 385 Đường Hoàng Quốc Việt,residential,no,,,
+576213274,Đường Hoàng Quốc Việt,secondary,yes,4,60,asphalt
+597677916,Ngõ 637 Đường Phạm Văn Đồng,service,no,,,concrete
+598686648,Ngõ 177 Đường Phạm Văn Đồng,service,no,,,
+598689297,Ngách 238/11 Hoàng Quốc Việt,residential,no,,,
+598689298,Ngách 238/2 Hoàng Quốc Việt,residential,no,,,
+598689299,Ngách 238/29 Hoàng Quốc Việt,residential,no,,,
+598689300,Ngách 238/4 Hoàng Quốc Việt,residential,no,,,
+598689301,Ngách 238/25 Hoàng Quốc Việt,residential,no,,,
+598689303,Ngõ 238 Hoàng Quốc Việt,residential,no,,,
+598689304,Ngách 234/1 Hoàng Quốc Việt,residential,no,,,
+598689305,Ngách 234/17 Đường Hoàng Quốc Việt,residential,no,,,
+598689306,Ngách 234/29 Đường Hoàng Quốc Việt,residential,no,,,
+598689307,Ngách 234/35 Đường Hoàng Quốc Việt,residential,no,,,
+598702549,Ngõ 82 Phố Trần Cung,service,no,,,
+598702554,Ngõ 82 Phố Trần Cung,service,no,,,
+598702555,Ngách 82/12 Phố Trần Cung,service,no,,,
+598702558,Ngõ 126 Đường Hoàng Quốc Việt,service,no,,,
+598702559,Ngõ 126 Đường Hoàng Quốc Việt,service,no,,,
+598702564,Ngõ 2 Phố Trần Cung,service,no,,,
+598702565,Ngõ 82 Phố Trần Cung,service,no,,,
+598702576,Ngách 81/44 Phố Trần Cung,service,no,,,
+598714096,Ngách 106/61 Đường Hoàng Quốc Việt,service,no,,,asphalt
+599158079,Ngách 2/21 Phố Đặng Thùy Trâm,service,no,,,concrete
+599158081,Ngách 2/7 Phố Đặng Thùy Trâm,service,no,,,concrete
+599158088,Ngõ 33 Phố Phạm Tuấn Tài,service,no,,,concrete
+599158094,Phố Đặng Thùy Trâm,residential,yes,1,,asphalt
+599163226,Ngách 1/96 Phố Phạm Tuấn Tài,service,no,,,
+599163230,Ngách 61/39 Phố Phạm Tuấn Tài,service,no,,,asphalt
+599163232,Ngõ 9 Phố Đặng Thùy Trâm,service,no,,,
+599163233,Ngách 421/4 Đường Hoàng Quốc Việt,service,no,,,
+599163237,,residential,no,,,
+599163241,Ngõ 445 Đường Hoàng Quốc Việt,service,no,,,
+599163245,Ngõ 40 Đặng Thùy Trâm,service,no,1,,
+599217681,Ngách 4 ngõ 82 phố Nghĩa Tân,service,no,,,
+599217683,Ngõ 76 Trần Tử Bình,service,no,,,
+599217687,Ngách 2 ngõ 82 phố Nghĩa Tân,service,no,,,
+599217691,Ngõ 30 Trần Tử Bình,service,no,,,
+599507163,Ngách 1/26 Phố Phạm Tuấn Tài,service,no,,,
+599507164,Ngách 1/52 Phố Phạm Tuấn Tài,service,no,,,
+599507173,Ngách 199/3 Trần Quốc Hoàn,service,no,,,
+599507174,Ngách 199/1 Trần Quốc Hoàn,service,no,,,
+599510181,Ngõ 2 Phố Phạm Tuấn Tài,service,no,,,
+599510184,Ngõ 243 Phố Trần Quốc Hoàn,service,no,,,concrete
+599510185,Ngõ 201 Phố Trần Quốc Hoàn,service,no,,,concrete
+599510186,Ngách 3/1 Phố Phạm Tuấn Tài,service,no,,,
+599510189,Ngách 1/38 Phố Phạm Tuấn Tài,service,no,,,
+599521448,Ngõ 116 Phố Trần Tử Bình,service,no,,,
+599521450,Ngõ 101 phố Nghĩa Tân,service,no,,,
+599521451,Ngõ 138 Trần Tử Bình,service,no,,,
+599521455,Ngõ 26 Phố Tô Hiệu,service,no,,,
+599521457,Ngõ 116 Đường Nguyễn Phong Sắc,service,no,,,
+599521460,Ngõ 26 Phố Tô Hiệu,residential,no,,,
+599521461,Ngõ 26 Phố Tô Hiệu,service,no,,,
+599521469,Ngõ 69 Phố Trần Quốc Hoàn,service,no,,,
+599521472,Ngõ 53 Phố Trần Quốc Hoàn,service,no,,,
+599521477,Ngách 31/4 Phố Trần Quốc Hoàn,service,no,,,
+599521478,Ngõ 1 Phố Trần Quốc Hoàn,service,no,,,
+599521491,Phố Trần Quốc Hoàn,unclassified,no,,50,
+599524716,,secondary_link,no,,,
+615670036,,residential,no,,,asphalt
+615670038,,residential,no,,,asphalt
+616482636,Ngõ 649 Đường Phạm Văn Đồng,residential,no,,,
+675483607,Ngõ 6 Phố Trần Quốc Hoàn,residential,no,,,
+675558665,,residential,no,,,
+675558856,,unclassified,no,,50,
+675558861,,residential,no,,,
+675558863,,residential,no,,,
+675558864,Ngách 82/17 Phố Trần Cung,service,no,,,
+675558865,Ngõ 82 Phố Trần Cung,service,no,,,asphalt
+675558866,,residential,no,,,
+675558867,,residential,no,,,
+675558875,,residential,no,,,asphalt
+684062848,Ngõ 479 Đường Hoàng Quốc Việt,service,no,,,
+684064418,Ngõ 261 Phố Trần Quốc Hoàn,service,no,,,concrete
+684077606,Ngõ 61 Phố Phạm Tuấn Tài,residential,no,2,,asphalt
+684077608,Ngách 61/44 Phố Phạm Tuấn Tài,service,no,,,
+684077611,Ngõ 50 Đặng Thùy Trâm,service,no,,,
+684109607,Ngõ 116 Hoàng Quốc Việt,service,no,,,
+684556329,Ngõ 59 Phố Trần Cung,service,no,,,asphalt
+721496143,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+721496144,Đường Phạm Văn Đồng,primary,yes,5,60,asphalt
+743361460,Ngõ 215 Phố Trần Quốc Hoàn,service,no,,,concrete
+776692700,Ngõ 199 Trần Quốc Hoàn,residential,no,,,
+810684489,Phố Trần Quốc Hoàn,tertiary,no,2,50,asphalt
+858369192,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+896956590,,residential,no,,,
+897371658,Ngõ 46 Phố Trần Quốc Hoàn,residential,no,,,
+953225687,Ngách 643/40 Đường Phạm Văn Đồng,service,no,,,
+953233852,Ngách 50/2 Đặng Thùy Trâm,service,no,,,
+953259756,Ngách 643/28 Đường Phạm Văn Đồng,service,no,,,
+953263447,,residential,no,,,
+954183015,Đường Phạm Văn Đồng,primary,yes,3,60,asphalt
+958138888,Đường Nguyễn Phong Sắc,secondary,yes,3,60,asphalt
+958138891,Đường Nguyễn Phong Sắc,secondary,yes,3,60,asphalt
+965521318,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+967878682,Đường Phạm Văn Đồng,primary,yes,6,60,asphalt
+967878683,Đường Phạm Văn Đồng,primary,yes,4,60,asphalt
+1007508118,Ngách 3/29 Phạm Tuấn Tài,service,no,,,
+1007857879,Ngõ 234 Đường Hoàng Quốc Việt,residential,no,1,,
+1007857880,Ngõ 210 Đường Hoàng Quốc Việt,service,no,1,,
+1007888170,Đường Đặng Thùy Trâm,residential,no,,,asphalt
+1008244057,Ngõ 4 Phố Đặng Thùy Trâm,service,no,,,concrete
+1008257512,Ngõ 62 Phố Đặng Thuỳ Trâm,service,no,,,
+1008268815,Phố Đặng Thùy Trâm,residential,no,2,,asphalt
+1008268818,Phố Phạm Tuấn Tài,residential,no,,,asphalt
+1008268819,Phố Đặng Thùy Trâm,residential,no,,,asphalt
+1008288638,Ngách 61/6 Phố Phạm Tuấn Tài,service,no,,,
+1008295704,Ngách 421/2 Đường Hoàng Quốc Việt,service,no,,,
+1077679246,Ngách 112/5 Đường Hoàng Quốc Việt,service,no,,,
+1094428076,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+1094428078,,primary_link,no,,,asphalt
+1094428080,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+1094428082,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+1094428083,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+1098003224,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+1098003225,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+1098003231,Đường Phạm Văn Đồng,primary,yes,3,60,asphalt
+1098003232,Đường Phạm Văn Đồng,primary,yes,5,60,asphalt
+1098003233,Đường Phạm Văn Đồng,primary,yes,5,60,asphalt
+1098003236,Đường Phạm Văn Đồng,primary,yes,4,60,asphalt
+1098003237,,primary_link,no,2,60,
+1098003238,Đường Phạm Văn Đồng,primary,yes,4,60,
+1098003239,Đường Phạm Văn Đồng,primary,yes,3,60,asphalt
+1098003240,,primary_link,yes,1,50,asphalt
+1098003241,Đường Phạm Văn Đồng,primary,yes,6,60,asphalt
+1098003243,Đường Phạm Văn Đồng,primary,yes,5,60,asphalt
+1098003244,Đường Phạm Văn Đồng,primary,yes,3,60,asphalt
+1116686844,Ngõ 139 Đường Phạm Văn Đồng,service,no,,,
+1117425139,,residential,no,,,
+1117957804,Đường Phạm Văn Đồng,primary,yes,5,60,asphalt
+1118117062,Ngõ 12 Phố Phạm Tuấn Tài,service,no,,,
+1118308349,,residential,no,,,
+1118334576,Ngõ 79 Phố Trần Cung,service,no,,,
+1119291005,Ngõ 6 Phố Trần Quốc Hoàn,residential,no,,,
+1119291013,Ngách 1/2 Phố Trần Quốc Hoàn,service,no,,,
+1119291014,Ngách 1/10 Phố Trần Quốc Hoàn,service,no,,,
+1119291018,Ngách 1/1 Phố Trần Quốc Hoàn,service,no,,,
+1119584048,Ngõ 133 Nguyễn Phong Sắc,residential,no,,,
+1120555120,Ngõ 1 Phố Phạm Tuấn Tài,residential,no,,,asphalt
+1123086473,Ngách 46/11 Phố Trần Quốc Hoàn,service,no,,,
+1123086476,Ngách 46/9 Phố Trần Quốc Hoàn,service,no,,,
+1123086478,Ngách 46/5 Phố Trần Quốc Hoàn,service,no,,,
+1127958672,,secondary_link,yes,,,asphalt
+1140695086,Đường Phạm Văn Đồng,primary,yes,4,60,
+1148378821,Phố Phan Văn Trường,residential,no,,,asphalt
+1164368780,Ngách 79/7 Phố Trần Cung,service,no,,,
+1164368781,Ngách 79/25 Phố Trần Cung,service,no,,,
+1164368782,Ngách 210/42 Đường Hoàng Quốc Việt,service,no,,50,concrete
+1164422292,Ngõ 6 Phố Đặng Thùy Trâm,residential,no,2,,asphalt
+1169767220,Đường Hoàng Quốc Việt,secondary,yes,4,60,asphalt
+1169767221,Đường Hoàng Quốc Việt,secondary,yes,4,60,asphalt
+1169767223,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1169767226,Đường Hoàng Quốc Việt,secondary,yes,4,60,asphalt
+1169767227,Đường Hoàng Quốc Việt,secondary,yes,4,60,asphalt
+1178369251,Đường Phạm Văn Đồng,primary,yes,6,60,asphalt
+1178369252,Đường Phạm Văn Đồng,primary,yes,6,60,asphalt
+1178369253,,residential,no,,,
+1191726708,Ngõ 163 Đường Phạm Văn Đồng,service,no,,,
+1192233324,Ngõ 145 Đường Phạm Văn Đồng,service,no,,,
+1192779875,Ngách 106/39 Đường Hoàng Quốc Việt,service,no,,,asphalt
+1193519307,Ngách 643/9 Đường Phạm Văn Đồng,service,no,,,
+1205702061,Ngách 1 Ngõ 641 Phạm Văn Đồng,service,no,,,
+1205702062,Ngõ 641 Đường Phạm Văn Đồng,service,no,,,
+1210271465,Ngõ 238 Hoàng Quốc Việt,service,no,,,
+1210334157,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1210334158,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1210334175,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1210334176,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1210334177,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1210334189,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1210417943,Ngách 238/28 Hoàng Quốc Việt,service,no,,,
+1210494719,Ngõ Hoàng 6A,service,no,,,
+1210656076,Đường Phạm Văn Đồng,primary,yes,4,60,asphalt
+1211505282,Ngách 643/5 Đường Phạm Văn Đồng,service,no,,,
+1211523097,Ngõ 689 Đường Phạm Văn Đồng,service,no,1,,
+1211613044,Hẻm 643/9/28 Đường Phạm Văn Đồng,service,no,,,
+1211712310,Ngõ 649 Đường Phạm Văn Đồng,service,no,,,
+1211809970,Ngách 234/1 Đường Hoàng Quốc Việt,residential,no,,,
+1230524146,Ngõ 222 Đường Hoàng Quốc Việt,service,no,,,
+1238790019,,residential,no,,,
+1240205396,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1240683353,Phố Phạm Tuấn Tài,residential,no,2,,asphalt
+1240693325,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1242431368,Ngõ 49 Phố Trần Cung,service,no,1,,
+1242454006,Ngõ 49 Trần Cung,service,no,1,,
+1242851146,Ngõ 487 Đường Hoàng Quốc Việt,service,no,,,
+1243651988,Ngách 133/24 Đường Nguyễn Phong Sắc,service,no,,,
+1243651990,Ngách 133/24 Nguyễn Phong Sắc,service,no,,,
+1243653819,Ngách 133/32 Đường Nguyễn Phong Sắc,service,no,,,
+1244623810,Ngách 3/1 Phạm Tuấn Tài,service,no,,,paving_stones
+1244623816,Ngõ 3 Phố Phạm Tuấn Tài,residential,no,,,asphalt
+1252193176,Ngõ 347 Hoàng Quốc Việt,residential,no,,,
+1252382038,Ngõ 82 Nghĩa Tân,service,no,,,
+1252382039,Ngõ 30 Trần Tử Bình,service,no,,,
+1252382041,Ngách 385/1 Đường Hoàng Quốc Việt,residential,no,,,
+1252382042,,residential,no,,,
+1252382045,Ngách 385/1 Đường Hoàng Quốc Việt,residential,no,,,
+1252382046,Ngõ 215 Phố Tô Hiệu,service,no,,,
+1253530843,Ngách 238/11 Hoàng Quốc Việt,service,no,,,
+1253820281,Ngõ 421 Đường Hoàng Quốc Việt,service,no,,,
+1292780147,Phố Trần Quốc Hoàn,tertiary,no,2,60,asphalt
+1292780148,Phố Trần Quốc Hoàn,tertiary,no,2,60,asphalt
+1295972824,,primary_link,no,,,
+1343341391,Ngõ 238 Hoàng Quốc Việt,residential,no,,,
+1410884566,Đường Phạm Văn Đồng,primary,yes,6,60,asphalt
+1445899015,Đường Phạm Văn Đồng,primary,yes,2,60,asphalt
+1448120505,,residential,no,,,
+1487103741,Ngõ 116 Đường Nguyễn Phong Sắc,service,no,,,
+1506408947,Đường Hoàng Quốc Việt,secondary,yes,3,60,asphalt
+1506408948,Đường Hoàng Quốc Việt,secondary,yes,4,60,asphalt
+1506408949,Đường Nguyễn Phong Sắc,secondary,no,2,50,asphalt
+1540175779,Ngách 79/11 Phố Trần Cung,service,no,,,
+1552739202,Ngõ Hoàng 8B,residential,no,,,
+1571972095,Ngách 82/17 Phố Trần Cung,service,no,,,
+1571972096,Hẻm 82/12/20 Phố Trần Cung,service,no,,,
+1571972097,Hẻm 82/12/16 Phố Trần Cung,service,no,,,
+1576510588,Ngõ 234 Đường Hoàng Quốc Việt,residential,no,,,
+1576510632,Ngõ 106 Đường Hoàng Quốc Việt,residential,no,,,asphalt
+1592847698,Ngõ 198 Phố Trần Cung,service,no,,,
+1592847699,Ngõ 198 Phố Trần Cung,service,no,,50,

@@ -1,0 +1,236 @@
+{
+  "description": "6-node directed graph (A-B-C-D-E-F) verifying BFS, Dijkstra, A* Haversine, A* Manhattan flaw, Greedy, and oneway reverse F->A",
+  "nodes": {
+    "A": {
+      "id": 0,
+      "lat": 21.046,
+      "lon": 105.784,
+      "h_hav_to_F": 500.0,
+      "h_man_to_F": 500.0
+    },
+    "B": {
+      "id": 1,
+      "lat": 21.0465396,
+      "lon": 105.7832291,
+      "h_hav_to_F": 583.1,
+      "h_man_to_F": 640.0
+    },
+    "C": {
+      "id": 2,
+      "lat": 21.046,
+      "lon": 105.7851563,
+      "h_hav_to_F": 380.0,
+      "h_man_to_F": 380.0
+    },
+    "D": {
+      "id": 3,
+      "lat": 21.0476188,
+      "lon": 105.7865054,
+      "h_hav_to_F": 300.0,
+      "h_man_to_F": 420.0
+    },
+    "E": {
+      "id": 4,
+      "lat": 21.0468094,
+      "lon": 105.7876617,
+      "h_hav_to_F": 150.0,
+      "h_man_to_F": 210.0
+    },
+    "F": {
+      "id": 5,
+      "lat": 21.046,
+      "lon": 105.788818,
+      "h_hav_to_F": 0.0,
+      "h_man_to_F": 0.0
+    }
+  },
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "weight_m": 110.0,
+      "d_hav_m": 100.0,
+      "tag": "c1"
+    },
+    {
+      "from": "B",
+      "to": "A",
+      "weight_m": 110.0,
+      "d_hav_m": 100.0,
+      "tag": "c1_rev"
+    },
+    {
+      "from": "A",
+      "to": "C",
+      "weight_m": 260.0,
+      "d_hav_m": 120.0,
+      "tag": "c2"
+    },
+    {
+      "from": "C",
+      "to": "F",
+      "weight_m": 410.0,
+      "d_hav_m": 380.0,
+      "tag": "c3"
+    },
+    {
+      "from": "F",
+      "to": "C",
+      "weight_m": 410.0,
+      "d_hav_m": 380.0,
+      "tag": "c3_rev"
+    },
+    {
+      "from": "C",
+      "to": "B",
+      "weight_m": 240.0,
+      "d_hav_m": 208.81,
+      "tag": "c4"
+    },
+    {
+      "from": "B",
+      "to": "D",
+      "weight_m": 380.0,
+      "d_hav_m": 360.56,
+      "tag": "c5"
+    },
+    {
+      "from": "A",
+      "to": "D",
+      "weight_m": 320.0,
+      "d_hav_m": 316.23,
+      "tag": "c6"
+    },
+    {
+      "from": "D",
+      "to": "E",
+      "weight_m": 155.0,
+      "d_hav_m": 150.0,
+      "tag": "c7"
+    },
+    {
+      "from": "E",
+      "to": "F",
+      "weight_m": 155.0,
+      "d_hav_m": 150.0,
+      "tag": "c8"
+    }
+  ],
+  "heuristic_consistent": true,
+  "results": {
+    "bfs": {
+      "algorithm": "bfs",
+      "path_labels": [
+        "A",
+        "C",
+        "F"
+      ],
+      "visited_order_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "total_length_m": 670.0,
+      "segment_count": 2,
+      "visited_count": 5,
+      "generated_count": 6
+    },
+    "dijkstra": {
+      "algorithm": "dijkstra",
+      "path_labels": [
+        "A",
+        "D",
+        "E",
+        "F"
+      ],
+      "visited_order_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "total_length_m": 630.0,
+      "segment_count": 3,
+      "visited_count": 6,
+      "generated_count": 6
+    },
+    "astar": {
+      "algorithm": "astar",
+      "path_labels": [
+        "A",
+        "D",
+        "E",
+        "F"
+      ],
+      "visited_order_labels": [
+        "A",
+        "D",
+        "E",
+        "F"
+      ],
+      "total_length_m": 630.0,
+      "segment_count": 3,
+      "visited_count": 4,
+      "generated_count": 6
+    },
+    "astar_manhattan_suboptimal": {
+      "algorithm": "astar",
+      "path_labels": [
+        "A",
+        "C",
+        "F"
+      ],
+      "visited_order_labels": [
+        "A",
+        "C",
+        "F"
+      ],
+      "total_length_m": 670.0,
+      "segment_count": 2,
+      "visited_count": 3,
+      "generated_count": 5
+    },
+    "greedy": {
+      "algorithm": "greedy",
+      "path_labels": [
+        "A",
+        "D",
+        "E",
+        "F"
+      ],
+      "visited_order_labels": [
+        "A",
+        "D",
+        "E",
+        "F"
+      ],
+      "total_length_m": 630.0,
+      "segment_count": 3,
+      "visited_count": 4,
+      "generated_count": 6
+    },
+    "reverse_F_to_A": {
+      "algorithm": "dijkstra",
+      "path_labels": [
+        "F",
+        "C",
+        "B",
+        "A"
+      ],
+      "visited_order_labels": [
+        "F",
+        "C",
+        "B",
+        "A"
+      ],
+      "total_length_m": 760.0,
+      "segment_count": 3,
+      "visited_count": 4,
+      "generated_count": 5
+    }
+  }
+}

@@ -1,0 +1,1326 @@
+{
+  "dataset_statistics": {
+    "download_date": "2026-12-24",
+    "source_file": "epu_area.osm",
+    "bounds": {
+      "minlat": 21.041,
+      "minlon": 105.781,
+      "maxlat": 21.051,
+      "maxlon": 105.794
+    },
+    "bbox_area_km2": 1.5001,
+    "raw_osm": {
+      "nodes": 18528,
+      "ways": 5318,
+      "relations": 105,
+      "highway_ways_total": 1046,
+      "highway_breakdown": {
+        "service": 509,
+        "footway": 301,
+        "residential": 103,
+        "primary": 30,
+        "secondary": 25,
+        "steps": 18,
+        "pedestrian": 13,
+        "motorway": 8,
+        "primary_link": 5,
+        "tertiary": 5,
+        "secondary_link": 4,
+        "motorway_link": 4,
+        "construction": 4,
+        "proposed": 4,
+        "unclassified": 3,
+        "busway": 3,
+        "path": 2,
+        "platform": 2,
+        "living_street": 1,
+        "corridor": 1,
+        "track": 1
+      },
+      "oneway_tag_breakdown": {
+        "yes": 85,
+        "no": 50,
+        "-1": 1
+      }
+    },
+    "filtering": {
+      "kept_ways_before_wcc": 324,
+      "kept_reasons": {
+        "service_named_alley": 149,
+        "highway_residential": 102,
+        "highway_primary": 30,
+        "highway_secondary": 25,
+        "highway_primary_link": 5,
+        "highway_tertiary": 5,
+        "highway_secondary_link": 4,
+        "highway_unclassified": 3,
+        "highway_living_street": 1
+      },
+      "excluded_reasons": {
+        "highway_pedestrian": 310,
+        "service_unnamed": 228,
+        "access_private": 127,
+        "service_parking_aisle": 22,
+        "highway_motorway": 12,
+        "service_driveway": 9,
+        "highway_construction": 4,
+        "highway_proposed": 4,
+        "highway_busway": 3,
+        "service_drive-through": 2,
+        "highway_track": 1
+      },
+      "way_oneway_after_filter": {
+        "yes": 58,
+        "no": 266
+      }
+    },
+    "segmentation_before_wcc": {
+      "intersection_and_terminal_nodes": 493,
+      "raw_segments_split": 634,
+      "self_loops_skipped": 0,
+      "multi_edges_merged": 2,
+      "directed_edges_before_wcc": 1161
+    },
+    "components": {
+      "wcc_count": 4,
+      "wcc_sizes": [
+        487,
+        2,
+        2,
+        2
+      ],
+      "removed_wccs": [
+        {
+          "component_index": 1,
+          "node_count": 2,
+          "directed_edge_count": 2,
+          "node_ids": [
+            5690004425,
+            13535822979
+          ],
+          "road_names": [
+            "Hẻm 208/2/18 phố Trần Cung"
+          ]
+        },
+        {
+          "component_index": 2,
+          "node_count": 2,
+          "directed_edge_count": 2,
+          "node_ids": [
+            1695498248,
+            1695498256
+          ],
+          "road_names": [
+            "Đường B2 Làng Quốc Tế Thăng Long"
+          ]
+        },
+        {
+          "component_index": 3,
+          "node_count": 2,
+          "directed_edge_count": 2,
+          "node_ids": [
+            5690002098,
+            11722247716
+          ],
+          "road_names": [
+            "Hẻm 208/2/24 phố Trần Cung"
+          ]
+        }
+      ],
+      "scc_count_in_wcc0": 17,
+      "scc_sizes_in_wcc0": [
+        464,
+        4,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scc0_ratio_pct": 95.28
+    },
+    "final_graph_wcc0": {
+      "nodes": 487,
+      "nodes_inside_bbox": 427,
+      "directed_edges": 1155,
+      "oneway_directed_edges": 105,
+      "twoway_directed_edges": 1050,
+      "ways": 320,
+      "way_highway_breakdown": {
+        "service": 146,
+        "residential": 101,
+        "primary": 30,
+        "secondary": 25,
+        "primary_link": 5,
+        "tertiary": 5,
+        "secondary_link": 4,
+        "unclassified": 3,
+        "living_street": 1
+      },
+      "edge_highway_breakdown": {
+        "residential": 506,
+        "service": 442,
+        "secondary": 84,
+        "tertiary": 56,
+        "primary": 42,
+        "unclassified": 8,
+        "primary_link": 8,
+        "secondary_link": 5,
+        "living_street": 4
+      },
+      "total_ordered_pairs": 236682,
+      "reachable_ordered_pairs": 225659,
+      "unreachable_ordered_pairs": 11023
+    },
+    "geodesy_totals": {
+      "total_haversine_m": 70101.301,
+      "total_vincenty_m": 70003.147,
+      "total_utm48n_m": 69980.938,
+      "total_vn2000_m": 70001.62,
+      "mean_rel_diff_hav_vs_vincenty_pct": 0.1402,
+      "mean_rel_diff_utm_vs_vincenty_pct": 0.0317,
+      "mean_rel_diff_vn2000_vs_vincenty_pct": 0.0022
+    }
+  },
+  "toy_6node_verification": {
+    "description": "6-node directed graph (A-B-C-D-E-F) verifying BFS, Dijkstra, A* Haversine, A* Manhattan flaw, Greedy, and oneway reverse F->A",
+    "nodes": {
+      "A": {
+        "id": 0,
+        "lat": 21.046,
+        "lon": 105.784,
+        "h_hav_to_F": 500.0,
+        "h_man_to_F": 500.0
+      },
+      "B": {
+        "id": 1,
+        "lat": 21.0465396,
+        "lon": 105.7832291,
+        "h_hav_to_F": 583.1,
+        "h_man_to_F": 640.0
+      },
+      "C": {
+        "id": 2,
+        "lat": 21.046,
+        "lon": 105.7851563,
+        "h_hav_to_F": 380.0,
+        "h_man_to_F": 380.0
+      },
+      "D": {
+        "id": 3,
+        "lat": 21.0476188,
+        "lon": 105.7865054,
+        "h_hav_to_F": 300.0,
+        "h_man_to_F": 420.0
+      },
+      "E": {
+        "id": 4,
+        "lat": 21.0468094,
+        "lon": 105.7876617,
+        "h_hav_to_F": 150.0,
+        "h_man_to_F": 210.0
+      },
+      "F": {
+        "id": 5,
+        "lat": 21.046,
+        "lon": 105.788818,
+        "h_hav_to_F": 0.0,
+        "h_man_to_F": 0.0
+      }
+    },
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "weight_m": 110.0,
+        "d_hav_m": 100.0,
+        "tag": "c1"
+      },
+      {
+        "from": "B",
+        "to": "A",
+        "weight_m": 110.0,
+        "d_hav_m": 100.0,
+        "tag": "c1_rev"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "weight_m": 260.0,
+        "d_hav_m": 120.0,
+        "tag": "c2"
+      },
+      {
+        "from": "C",
+        "to": "F",
+        "weight_m": 410.0,
+        "d_hav_m": 380.0,
+        "tag": "c3"
+      },
+      {
+        "from": "F",
+        "to": "C",
+        "weight_m": 410.0,
+        "d_hav_m": 380.0,
+        "tag": "c3_rev"
+      },
+      {
+        "from": "C",
+        "to": "B",
+        "weight_m": 240.0,
+        "d_hav_m": 208.81,
+        "tag": "c4"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "weight_m": 380.0,
+        "d_hav_m": 360.56,
+        "tag": "c5"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "weight_m": 320.0,
+        "d_hav_m": 316.23,
+        "tag": "c6"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "weight_m": 155.0,
+        "d_hav_m": 150.0,
+        "tag": "c7"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "weight_m": 155.0,
+        "d_hav_m": 150.0,
+        "tag": "c8"
+      }
+    ],
+    "heuristic_consistent": true,
+    "results": {
+      "bfs": {
+        "algorithm": "bfs",
+        "path_labels": [
+          "A",
+          "C",
+          "F"
+        ],
+        "visited_order_labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F"
+        ],
+        "total_length_m": 670.0,
+        "segment_count": 2,
+        "visited_count": 5,
+        "generated_count": 6
+      },
+      "dijkstra": {
+        "algorithm": "dijkstra",
+        "path_labels": [
+          "A",
+          "D",
+          "E",
+          "F"
+        ],
+        "visited_order_labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "total_length_m": 630.0,
+        "segment_count": 3,
+        "visited_count": 6,
+        "generated_count": 6
+      },
+      "astar": {
+        "algorithm": "astar",
+        "path_labels": [
+          "A",
+          "D",
+          "E",
+          "F"
+        ],
+        "visited_order_labels": [
+          "A",
+          "D",
+          "E",
+          "F"
+        ],
+        "total_length_m": 630.0,
+        "segment_count": 3,
+        "visited_count": 4,
+        "generated_count": 6
+      },
+      "astar_manhattan_suboptimal": {
+        "algorithm": "astar",
+        "path_labels": [
+          "A",
+          "C",
+          "F"
+        ],
+        "visited_order_labels": [
+          "A",
+          "C",
+          "F"
+        ],
+        "total_length_m": 670.0,
+        "segment_count": 2,
+        "visited_count": 3,
+        "generated_count": 5
+      },
+      "greedy": {
+        "algorithm": "greedy",
+        "path_labels": [
+          "A",
+          "D",
+          "E",
+          "F"
+        ],
+        "visited_order_labels": [
+          "A",
+          "D",
+          "E",
+          "F"
+        ],
+        "total_length_m": 630.0,
+        "segment_count": 3,
+        "visited_count": 4,
+        "generated_count": 6
+      },
+      "reverse_F_to_A": {
+        "algorithm": "dijkstra",
+        "path_labels": [
+          "F",
+          "C",
+          "B",
+          "A"
+        ],
+        "visited_order_labels": [
+          "F",
+          "C",
+          "B",
+          "A"
+        ],
+        "total_length_m": 760.0,
+        "segment_count": 3,
+        "visited_count": 4,
+        "generated_count": 5
+      }
+    }
+  },
+  "heuristic_consistency_check": {
+    "goals_checked": 50,
+    "edges_per_goal": 1155,
+    "total_edge_checks": 57750,
+    "violations_gt_1e9": 0,
+    "max_excess_m": 0.0,
+    "is_consistent": true
+  },
+  "explicit_scenarios": [
+    {
+      "id": "S1_near",
+      "category": "Cặp gần",
+      "title": "ĐH Điện lực → Nhà tổ dân phố Hoàng 18",
+      "start_node": 5698186533,
+      "start_label": "Trường Đại học Điện lực (Hoàng Quốc Việt)",
+      "goal_node": 5698186320,
+      "goal_label": "Nhà tổ dân phố Hoàng 18 (Ngõ 234 Hoàng Quốc Việt)",
+      "note": "Quãng đường ngắn trong nội khu lân cận cổng trường (~309 m).",
+      "algorithms": {
+        "bfs": {
+          "found": true,
+          "total_length_m": 308.897,
+          "segment_count": 6,
+          "visited_count": 20,
+          "generated_count": 28,
+          "avg_elapsed_ms": 0.0091,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 238 Hoàng Quốc Việt"
+          ]
+        },
+        "dijkstra": {
+          "found": true,
+          "total_length_m": 308.897,
+          "segment_count": 6,
+          "visited_count": 9,
+          "generated_count": 13,
+          "avg_elapsed_ms": 0.0067,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 238 Hoàng Quốc Việt"
+          ]
+        },
+        "astar": {
+          "found": true,
+          "total_length_m": 308.897,
+          "segment_count": 6,
+          "visited_count": 7,
+          "generated_count": 10,
+          "avg_elapsed_ms": 0.0113,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 238 Hoàng Quốc Việt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S2_medium",
+      "category": "Cặp trung bình",
+      "title": "ĐH Điện lực → Viện Khoa học Đo đạc và Bản đồ",
+      "start_node": 5698186533,
+      "start_label": "Trường Đại học Điện lực (Hoàng Quốc Việt)",
+      "goal_node": 11586645348,
+      "goal_label": "Viện Khoa học Đo đạc và Bản đồ",
+      "note": "Quãng đường trung bình dọc trục Hoàng Quốc Việt (~759 m).",
+      "algorithms": {
+        "bfs": {
+          "found": true,
+          "total_length_m": 758.74,
+          "segment_count": 15,
+          "visited_count": 123,
+          "generated_count": 140,
+          "avg_elapsed_ms": 0.036,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 479 Đường Hoàng Quốc Việt"
+          ]
+        },
+        "dijkstra": {
+          "found": true,
+          "total_length_m": 758.74,
+          "segment_count": 15,
+          "visited_count": 69,
+          "generated_count": 80,
+          "avg_elapsed_ms": 0.04,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 479 Đường Hoàng Quốc Việt"
+          ]
+        },
+        "astar": {
+          "found": true,
+          "total_length_m": 758.74,
+          "segment_count": 15,
+          "visited_count": 39,
+          "generated_count": 47,
+          "avg_elapsed_ms": 0.0554,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 479 Đường Hoàng Quốc Việt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S3_far",
+      "category": "Cặp xa xuyên khu vực",
+      "title": "Nhà TDP Hoàng 16 (Tây Bắc) → Trường THCS Nghĩa Tân (Đông Nam)",
+      "start_node": 11225148207,
+      "start_label": "Nhà tổ dân phố Hoàng 16 (Tây Bắc)",
+      "goal_node": 317129311,
+      "goal_label": "Trường THCS Nghĩa Tân (Đông Nam)",
+      "note": "Cặp xuyên chéo toàn vùng nghiên cứu từ Tây Bắc sang Đông Nam (>2.7 km).",
+      "algorithms": {
+        "bfs": {
+          "found": true,
+          "total_length_m": 3018.234,
+          "segment_count": 29,
+          "visited_count": 337,
+          "generated_count": 368,
+          "avg_elapsed_ms": 0.1033,
+          "street_sequence": [
+            "Ngách 643/9 Đường Phạm Văn Đồng",
+            "Ngách 643/5 Đường Phạm Văn Đồng",
+            "Ngõ 643 Đường Phạm Văn Đồng",
+            "Đường Phạm Văn Đồng",
+            "Phố Tôn Quang Phiệt",
+            "Ngõ 115 Phố Trần Cung",
+            "Phố Trần Cung",
+            "Ngõ 198 Phố Trần Cung",
+            "Ngõ 42 Phố Trần Cung",
+            "Ngõ 2 Phố Trần Cung",
+            "Phố Trần Cung",
+            "Đoạn đường (secondary)",
+            "Đường Nguyễn Phong Sắc",
+            "Phố Nghĩa Tân",
+            "Ngõ 387 - Hoàng Quốc Việt",
+            "Đoạn đường (residential)",
+            "Phố Tô Hiệu"
+          ]
+        },
+        "dijkstra": {
+          "found": true,
+          "total_length_m": 2784.121,
+          "segment_count": 31,
+          "visited_count": 470,
+          "generated_count": 473,
+          "avg_elapsed_ms": 0.3091,
+          "street_sequence": [
+            "Ngách 643/9 Đường Phạm Văn Đồng",
+            "Ngách 643/5 Đường Phạm Văn Đồng",
+            "Ngõ 643 Đường Phạm Văn Đồng",
+            "Đường Phạm Văn Đồng",
+            "Phố Tôn Quang Phiệt",
+            "Ngõ 115 Phố Trần Cung",
+            "Phố Trần Cung",
+            "Đoạn đường (secondary)",
+            "Đường Hoàng Quốc Việt",
+            "Phố Trần Tử Bình",
+            "Phố Nghĩa Tân",
+            "Ngõ 387 - Hoàng Quốc Việt",
+            "Đoạn đường (residential)",
+            "Phố Tô Hiệu"
+          ]
+        },
+        "astar": {
+          "found": true,
+          "total_length_m": 2784.121,
+          "segment_count": 31,
+          "visited_count": 192,
+          "generated_count": 217,
+          "avg_elapsed_ms": 0.2789,
+          "street_sequence": [
+            "Ngách 643/9 Đường Phạm Văn Đồng",
+            "Ngách 643/5 Đường Phạm Văn Đồng",
+            "Ngõ 643 Đường Phạm Văn Đồng",
+            "Đường Phạm Văn Đồng",
+            "Phố Tôn Quang Phiệt",
+            "Ngõ 115 Phố Trần Cung",
+            "Phố Trần Cung",
+            "Đoạn đường (secondary)",
+            "Đường Hoàng Quốc Việt",
+            "Phố Trần Tử Bình",
+            "Phố Nghĩa Tân",
+            "Ngõ 387 - Hoàng Quốc Việt",
+            "Đoạn đường (residential)",
+            "Phố Tô Hiệu"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S4a_oneway_forward",
+      "category": "Cặp một chiều (chiều thuận)",
+      "title": "ĐH Điện lực → Trường CĐ Du lịch Hà Nội (thuận chiều HQV)",
+      "start_node": 5698186533,
+      "start_label": "Trường Đại học Điện lực",
+      "goal_node": 11212782879,
+      "goal_label": "Trường Cao đẳng Du lịch Hà Nội",
+      "note": "Đi xuôi chiều một chiều trên làn Bắc đường Hoàng Quốc Việt.",
+      "algorithms": {
+        "bfs": {
+          "found": true,
+          "total_length_m": 138.285,
+          "segment_count": 3,
+          "visited_count": 7,
+          "generated_count": 10,
+          "avg_elapsed_ms": 0.0038,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt"
+          ]
+        },
+        "dijkstra": {
+          "found": true,
+          "total_length_m": 138.285,
+          "segment_count": 3,
+          "visited_count": 4,
+          "generated_count": 5,
+          "avg_elapsed_ms": 0.0032,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt"
+          ]
+        },
+        "astar": {
+          "found": true,
+          "total_length_m": 138.285,
+          "segment_count": 3,
+          "visited_count": 4,
+          "generated_count": 5,
+          "avg_elapsed_ms": 0.006,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S4b_oneway_reverse",
+      "category": "Cặp một chiều (chiều ngược)",
+      "title": "Trường CĐ Du lịch Hà Nội → ĐH Điện lực (ngược chiều phải đi vòng)",
+      "start_node": 11212782879,
+      "start_label": "Trường Cao đẳng Du lịch Hà Nội",
+      "goal_node": 5698186533,
+      "goal_label": "Trường Đại học Điện lực",
+      "note": "Chiều ngược lại bị chặn bởi dải phân cách/oneway nên phải đi vòng xa gấp >7 lần.",
+      "algorithms": {
+        "bfs": {
+          "found": true,
+          "total_length_m": 996.092,
+          "segment_count": 19,
+          "visited_count": 172,
+          "generated_count": 190,
+          "avg_elapsed_ms": 0.0488,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Phố Phạm Tuấn Tài",
+            "Đường Hoàng Quốc Việt"
+          ]
+        },
+        "dijkstra": {
+          "found": true,
+          "total_length_m": 996.092,
+          "segment_count": 19,
+          "visited_count": 145,
+          "generated_count": 164,
+          "avg_elapsed_ms": 0.0817,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Phố Phạm Tuấn Tài",
+            "Đường Hoàng Quốc Việt"
+          ]
+        },
+        "astar": {
+          "found": true,
+          "total_length_m": 996.092,
+          "segment_count": 19,
+          "visited_count": 75,
+          "generated_count": 89,
+          "avg_elapsed_ms": 0.1098,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Phố Phạm Tuấn Tài",
+            "Đường Hoàng Quốc Việt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S5_unreachable",
+      "category": "Cặp không có đường đi",
+      "title": "Ngõ 641 Phạm Văn Đồng (SCC-1) → Trường ĐH Điện lực",
+      "start_node": 11173536562,
+      "start_label": "Ngõ 641 Đường Phạm Văn Đồng (SCC-1)",
+      "goal_node": 5698186533,
+      "goal_label": "Trường Đại học Điện lực",
+      "note": "Đồ thị WCC-0 liên thông yếu nhưng Ngõ 641 nối vào làn một chiều hướng ra biên nên không quay về được ĐH Điện lực.",
+      "algorithms": {
+        "bfs": {
+          "found": false,
+          "total_length_m": null,
+          "segment_count": 0,
+          "visited_count": 7,
+          "generated_count": 7,
+          "avg_elapsed_ms": 0.0027,
+          "street_sequence": []
+        },
+        "dijkstra": {
+          "found": false,
+          "total_length_m": null,
+          "segment_count": 0,
+          "visited_count": 7,
+          "generated_count": 7,
+          "avg_elapsed_ms": 0.0036,
+          "street_sequence": []
+        },
+        "astar": {
+          "found": false,
+          "total_length_m": null,
+          "segment_count": 0,
+          "visited_count": 7,
+          "generated_count": 7,
+          "avg_elapsed_ms": 0.0082,
+          "street_sequence": []
+        }
+      }
+    },
+    {
+      "id": "S6_bfs_longer",
+      "category": "BFS dài hơn Dijkstra/A*",
+      "title": "ĐH Điện lực → Trường Nguyễn Bỉnh Khiêm (Trần Quốc Hoàn)",
+      "start_node": 5698186533,
+      "start_label": "Trường Đại học Điện lực",
+      "goal_node": 1695508239,
+      "goal_label": "Trường Nguyễn Bỉnh Khiêm - Cầu Giấy",
+      "note": "Chứng minh BFS tối ưu số đoạn (30 đoạn) nhưng đi vòng dài hơn hẳn Dijkstra/A* (35 đoạn).",
+      "algorithms": {
+        "bfs": {
+          "found": true,
+          "total_length_m": 3053.811,
+          "segment_count": 30,
+          "visited_count": 431,
+          "generated_count": 444,
+          "avg_elapsed_ms": 0.1394,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 234 Đường Hoàng Quốc Việt",
+            "Phố Tôn Quang Phiệt",
+            "Ngõ 115 Phố Trần Cung",
+            "Phố Trần Cung",
+            "Ngõ 198 Phố Trần Cung",
+            "Ngõ 42 Phố Trần Cung",
+            "Ngõ 2 Phố Trần Cung",
+            "Phố Trần Cung",
+            "Đoạn đường (secondary)",
+            "Đường Nguyễn Phong Sắc",
+            "Phố Nghĩa Tân",
+            "Phố Đặng Thùy Trâm",
+            "Phố Trần Quốc Hoàn"
+          ]
+        },
+        "dijkstra": {
+          "found": true,
+          "total_length_m": 1467.748,
+          "segment_count": 35,
+          "visited_count": 246,
+          "generated_count": 265,
+          "avg_elapsed_ms": 0.1503,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 487 Đường Hoàng Quốc Việt",
+            "Ngõ 2 Phố Đặng Thùy Trâm",
+            "Phố Đặng Thùy Trâm",
+            "Ngõ 6 Phố Đặng Thùy Trâm",
+            "Ngõ 3 Phố Phạm Tuấn Tài",
+            "Ngõ 6 Phố Trần Quốc Hoàn",
+            "Phố Trần Quốc Hoàn"
+          ]
+        },
+        "astar": {
+          "found": true,
+          "total_length_m": 1467.748,
+          "segment_count": 35,
+          "visited_count": 115,
+          "generated_count": 143,
+          "avg_elapsed_ms": 0.1877,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 487 Đường Hoàng Quốc Việt",
+            "Ngõ 2 Phố Đặng Thùy Trâm",
+            "Phố Đặng Thùy Trâm",
+            "Ngõ 6 Phố Đặng Thùy Trâm",
+            "Ngõ 3 Phố Phạm Tuấn Tài",
+            "Ngõ 6 Phố Trần Quốc Hoàn",
+            "Phố Trần Quốc Hoàn"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S7_epu_market",
+      "category": "ĐH Điện lực → Chợ Nghĩa Tân",
+      "title": "ĐH Điện lực → Chợ Nghĩa Tân (hiệu quả tỉa nhánh của A*)",
+      "start_node": 5698186533,
+      "start_label": "Trường Đại học Điện lực",
+      "goal_node": 1745050334,
+      "goal_label": "Chợ Nghĩa Tân",
+      "note": "So sánh rõ số nút đã xét: A* giảm ~80% nút xét so với Dijkstra.",
+      "algorithms": {
+        "bfs": {
+          "found": true,
+          "total_length_m": 2330.829,
+          "segment_count": 25,
+          "visited_count": 329,
+          "generated_count": 361,
+          "avg_elapsed_ms": 0.0996,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 234 Đường Hoàng Quốc Việt",
+            "Phố Tôn Quang Phiệt",
+            "Ngõ 115 Phố Trần Cung",
+            "Phố Trần Cung",
+            "Ngõ 198 Phố Trần Cung",
+            "Đoạn đường (residential)",
+            "Ngõ 120 Đường Hoàng Quốc Việt",
+            "Ngách 106/1 Đường Hoàng Quốc Việt",
+            "Ngõ 106 Đường Hoàng Quốc Việt",
+            "Phố Nghĩa Tân",
+            "Ngõ 4 Nghĩa Tân",
+            "Ngõ 347 Đường Hoàng Quốc Việt"
+          ]
+        },
+        "dijkstra": {
+          "found": true,
+          "total_length_m": 1863.288,
+          "segment_count": 30,
+          "visited_count": 414,
+          "generated_count": 427,
+          "avg_elapsed_ms": 0.2509,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 385 Đường Hoàng Quốc Việt",
+            "Đoạn đường (residential)"
+          ]
+        },
+        "astar": {
+          "found": true,
+          "total_length_m": 1863.288,
+          "segment_count": 30,
+          "visited_count": 82,
+          "generated_count": 110,
+          "avg_elapsed_ms": 0.1328,
+          "street_sequence": [
+            "Đường Hoàng Quốc Việt",
+            "Đường Phạm Văn Đồng",
+            "Đường Hoàng Quốc Việt",
+            "Ngõ 385 Đường Hoàng Quốc Việt",
+            "Đoạn đường (residential)"
+          ]
+        }
+      }
+    }
+  ],
+  "benchmark_500_pairs": {
+    "pair_count": 500,
+    "seed": 20261224,
+    "repeats_per_query": 5,
+    "networkx_validation": {
+      "dijkstra_max_abs_error_m": 0.0,
+      "astar_max_abs_error_m": 0.0,
+      "bfs_max_segment_error": 0,
+      "all_pairs_exact_match": true
+    },
+    "metrics": {
+      "optimal_length_m": {
+        "mean": 1043.6145,
+        "median": 1027.6023,
+        "std": 546.6075,
+        "min": 31.5486,
+        "max": 2665.2253,
+        "p95": 1997.9667
+      },
+      "bfs_length_m": {
+        "mean": 1136.0307,
+        "median": 1084.579,
+        "std": 619.5946,
+        "min": 31.549,
+        "max": 3527.849,
+        "p95": 2222.3656
+      },
+      "bfs_segments": {
+        "mean": 16.096,
+        "median": 16.0,
+        "std": 7.3005,
+        "min": 1.0,
+        "max": 44.0,
+        "p95": 28.0
+      },
+      "optimal_segments": {
+        "mean": 17.974,
+        "median": 17.0,
+        "std": 8.6131,
+        "min": 1.0,
+        "max": 49.0,
+        "p95": 32.05
+      },
+      "bfs_visited": {
+        "mean": 235.9,
+        "median": 239.5,
+        "std": 139.6783,
+        "min": 2.0,
+        "max": 481.0,
+        "p95": 452.05
+      },
+      "dijkstra_visited": {
+        "mean": 232.526,
+        "median": 226.5,
+        "std": 142.0686,
+        "min": 3.0,
+        "max": 479.0,
+        "p95": 453.1
+      },
+      "astar_visited": {
+        "mean": 86.322,
+        "median": 61.5,
+        "std": 79.005,
+        "min": 2.0,
+        "max": 388.0,
+        "p95": 265.15
+      },
+      "bfs_generated": {
+        "mean": 256.9,
+        "median": 268.0,
+        "std": 139.8423,
+        "min": 4.0,
+        "max": 482.0,
+        "p95": 459.0
+      },
+      "dijkstra_generated": {
+        "mean": 249.936,
+        "median": 251.5,
+        "std": 143.3161,
+        "min": 6.0,
+        "max": 482.0,
+        "p95": 462.05
+      },
+      "astar_generated": {
+        "mean": 104.67,
+        "median": 81.0,
+        "std": 84.7832,
+        "min": 4.0,
+        "max": 411.0,
+        "p95": 292.25
+      },
+      "bfs_time_ms": {
+        "mean": 0.0828,
+        "median": 0.0811,
+        "std": 0.0489,
+        "min": 0.0023,
+        "max": 0.182,
+        "p95": 0.1582
+      },
+      "dijkstra_time_ms": {
+        "mean": 0.1617,
+        "median": 0.1507,
+        "std": 0.1014,
+        "min": 0.0035,
+        "max": 0.4066,
+        "p95": 0.3156
+      },
+      "astar_time_ms": {
+        "mean": 0.143,
+        "median": 0.1046,
+        "std": 0.1251,
+        "min": 0.0047,
+        "max": 0.6169,
+        "p95": 0.4175
+      }
+    },
+    "efficiency_comparison": {
+      "astar_visited_reduction_vs_dijkstra_pct": 62.88,
+      "astar_visited_reduction_vs_bfs_pct": 63.41,
+      "astar_speedup_vs_dijkstra": 1.13,
+      "bfs_longer_than_optimal_pairs": 340,
+      "bfs_longer_than_optimal_pct": 68.0,
+      "bfs_excess_mean_all_m": 92.42,
+      "bfs_excess_mean_when_longer_m": 135.91,
+      "bfs_excess_max_m": 905.04
+    }
+  },
+  "geodesy_sample_segments": [
+    {
+      "edge_id": 919,
+      "way_id": 37559371,
+      "street_name": "Đường Phạm Văn Đồng",
+      "highway": "primary",
+      "from_node": 10023549897,
+      "to_node": 12008933821,
+      "from_utm_e": 581334.407,
+      "from_utm_n": 2328879.942,
+      "from_vn2000_x": 581162.567,
+      "from_vn2000_y": 2329686.987,
+      "haversine_m": 979.3062,
+      "vincenty_m": 975.2948,
+      "utm48n_m": 974.9842,
+      "vn2000_m": 975.2724,
+      "diff_hav_vincenty_m": 4.0114,
+      "diff_utm_vincenty_m": -0.3106,
+      "diff_vn2000_vincenty_m": -0.0224
+    },
+    {
+      "edge_id": 449,
+      "way_id": 351035452,
+      "street_name": "Đường Số 12",
+      "highway": "residential",
+      "from_node": 3449611935,
+      "to_node": 4910377728,
+      "from_utm_e": 581152.242,
+      "from_utm_n": 2327770.64,
+      "from_vn2000_x": 580980.349,
+      "from_vn2000_y": 2328577.356,
+      "haversine_m": 412.2993,
+      "vincenty_m": 412.9389,
+      "utm48n_m": 412.8072,
+      "vn2000_m": 412.9292,
+      "diff_hav_vincenty_m": -0.6396,
+      "diff_utm_vincenty_m": -0.1317,
+      "diff_vn2000_vincenty_m": -0.0097
+    },
+    {
+      "edge_id": 890,
+      "way_id": 1169767227,
+      "street_name": "Đường Hoàng Quốc Việt",
+      "highway": "secondary",
+      "from_node": 9301760719,
+      "to_node": 1747231876,
+      "from_utm_e": 581703.205,
+      "from_utm_n": 2327448.567,
+      "from_vn2000_x": 581531.475,
+      "from_vn2000_y": 2328255.188,
+      "haversine_m": 370.9936,
+      "vincenty_m": 371.5696,
+      "utm48n_m": 371.4518,
+      "vn2000_m": 371.5615,
+      "diff_hav_vincenty_m": -0.576,
+      "diff_utm_vincenty_m": -0.1178,
+      "diff_vn2000_vincenty_m": -0.008
+    },
+    {
+      "edge_id": 428,
+      "way_id": 502510860,
+      "street_name": "Phố Tôn Quang Phiệt",
+      "highway": "tertiary",
+      "from_node": 3398023497,
+      "to_node": 8242664562,
+      "from_utm_e": 581504.027,
+      "from_utm_n": 2327889.945,
+      "from_vn2000_x": 581332.238,
+      "from_vn2000_y": 2328696.697,
+      "haversine_m": 277.729,
+      "vincenty_m": 278.1562,
+      "utm48n_m": 278.0677,
+      "vn2000_m": 278.1498,
+      "diff_hav_vincenty_m": -0.4272,
+      "diff_utm_vincenty_m": -0.0885,
+      "diff_vn2000_vincenty_m": -0.0063
+    },
+    {
+      "edge_id": 1077,
+      "way_id": 1230524146,
+      "street_name": "Ngõ 222 Đường Hoàng Quốc Việt",
+      "highway": "service",
+      "from_node": 11411712479,
+      "to_node": 11546100686,
+      "from_utm_e": 581777.658,
+      "from_utm_n": 2327468.857,
+      "from_vn2000_x": 581605.95,
+      "from_vn2000_y": 2328275.485,
+      "haversine_m": 207.0005,
+      "vincenty_m": 206.1483,
+      "utm48n_m": 206.0829,
+      "vn2000_m": 206.1438,
+      "diff_hav_vincenty_m": 0.8522,
+      "diff_utm_vincenty_m": -0.0654,
+      "diff_vn2000_vincenty_m": -0.0045
+    },
+    {
+      "edge_id": 756,
+      "way_id": 599521491,
+      "street_name": "Phố Trần Quốc Hoàn",
+      "highway": "unclassified",
+      "from_node": 5703749396,
+      "to_node": 5703749397,
+      "from_utm_e": 581963.041,
+      "from_utm_n": 2327066.861,
+      "from_vn2000_x": 581791.387,
+      "from_vn2000_y": 2327873.37,
+      "haversine_m": 108.7844,
+      "vincenty_m": 108.3174,
+      "utm48n_m": 108.283,
+      "vn2000_m": 108.315,
+      "diff_hav_vincenty_m": 0.467,
+      "diff_utm_vincenty_m": -0.0343,
+      "diff_vn2000_vincenty_m": -0.0023
+    },
+    {
+      "edge_id": 464,
+      "way_id": 858369192,
+      "street_name": "Đường Phạm Văn Đồng",
+      "highway": "primary",
+      "from_node": 4800855438,
+      "to_node": 7998792179,
+      "from_utm_e": 581232.129,
+      "from_utm_n": 2327981.662,
+      "from_vn2000_x": 581060.259,
+      "from_vn2000_y": 2328788.441,
+      "haversine_m": 426.0466,
+      "vincenty_m": 424.2444,
+      "utm48n_m": 424.1093,
+      "vn2000_m": 424.2347,
+      "diff_hav_vincenty_m": 1.8022,
+      "diff_utm_vincenty_m": -0.1351,
+      "diff_vn2000_vincenty_m": -0.0098
+    },
+    {
+      "edge_id": 983,
+      "way_id": 399416502,
+      "street_name": "Phố Nghĩa Tân",
+      "highway": "residential",
+      "from_node": 10269195204,
+      "to_node": 10312567126,
+      "from_utm_e": 581700.606,
+      "from_utm_n": 2327166.322,
+      "from_vn2000_x": 581528.875,
+      "from_vn2000_y": 2327972.859,
+      "haversine_m": 388.894,
+      "vincenty_m": 389.4855,
+      "utm48n_m": 389.362,
+      "vn2000_m": 389.4771,
+      "diff_hav_vincenty_m": -0.5915,
+      "diff_utm_vincenty_m": -0.1235,
+      "diff_vn2000_vincenty_m": -0.0084
+    },
+    {
+      "edge_id": 53,
+      "way_id": 330346114,
+      "street_name": "Ngõ 115 Phố Trần Cung",
+      "highway": "residential",
+      "from_node": 320230464,
+      "to_node": 3373090949,
+      "from_utm_e": 582003.198,
+      "from_utm_n": 2328090.277,
+      "from_vn2000_x": 581831.557,
+      "from_vn2000_y": 2328897.089,
+      "haversine_m": 309.2597,
+      "vincenty_m": 309.159,
+      "utm48n_m": 309.061,
+      "vn2000_m": 309.1523,
+      "diff_hav_vincenty_m": 0.1007,
+      "diff_utm_vincenty_m": -0.098,
+      "diff_vn2000_vincenty_m": -0.0067
+    },
+    {
+      "edge_id": 65,
+      "way_id": 332762597,
+      "street_name": "Đường Hoàng Quốc Việt",
+      "highway": "secondary",
+      "from_node": 437997611,
+      "to_node": 5701617896,
+      "from_utm_e": 582862.913,
+      "from_utm_n": 2327479.006,
+      "from_vn2000_x": 582691.526,
+      "from_vn2000_y": 2328285.637,
+      "haversine_m": 301.9466,
+      "vincenty_m": 302.4152,
+      "utm48n_m": 302.3198,
+      "vn2000_m": 302.4091,
+      "diff_hav_vincenty_m": -0.4686,
+      "diff_utm_vincenty_m": -0.0954,
+      "diff_vn2000_vincenty_m": -0.006
+    },
+    {
+      "edge_id": 42,
+      "way_id": 29112429,
+      "street_name": "Ngõ 81 Phố Trần Cung",
+      "highway": "residential",
+      "from_node": 320219170,
+      "to_node": 320230472,
+      "from_utm_e": 582066.883,
+      "from_utm_n": 2327839.993,
+      "from_vn2000_x": 581895.261,
+      "from_vn2000_y": 2328646.73,
+      "haversine_m": 222.1458,
+      "vincenty_m": 222.4905,
+      "utm48n_m": 222.42,
+      "vn2000_m": 222.4857,
+      "diff_hav_vincenty_m": -0.3448,
+      "diff_utm_vincenty_m": -0.0705,
+      "diff_vn2000_vincenty_m": -0.0048
+    },
+    {
+      "edge_id": 88,
+      "way_id": 157339298,
+      "street_name": "Ngõ 233 Phố Tô Hiệu",
+      "highway": "residential",
+      "from_node": 1695498265,
+      "to_node": 1695508270,
+      "from_utm_e": 582348.806,
+      "from_utm_n": 2326959.794,
+      "from_vn2000_x": 582177.266,
+      "from_vn2000_y": 2327766.271,
+      "haversine_m": 221.8508,
+      "vincenty_m": 220.9136,
+      "utm48n_m": 220.8437,
+      "vn2000_m": 220.909,
+      "diff_hav_vincenty_m": 0.9372,
+      "diff_utm_vincenty_m": -0.0699,
+      "diff_vn2000_vincenty_m": -0.0046
+    },
+    {
+      "edge_id": 527,
+      "way_id": 332655860,
+      "street_name": "Ngõ 234 Đường Hoàng Quốc Việt",
+      "highway": "residential",
+      "from_node": 5698186522,
+      "to_node": 7740594633,
+      "from_utm_e": 581500.248,
+      "from_utm_n": 2327680.159,
+      "from_vn2000_x": 581328.458,
+      "from_vn2000_y": 2328486.848,
+      "haversine_m": 213.8121,
+      "vincenty_m": 212.8949,
+      "utm48n_m": 212.8272,
+      "vn2000_m": 212.8901,
+      "diff_hav_vincenty_m": 0.9172,
+      "diff_utm_vincenty_m": -0.0677,
+      "diff_vn2000_vincenty_m": -0.0048
+    },
+    {
+      "edge_id": 108,
+      "way_id": 1148378821,
+      "street_name": "Phố Phan Văn Trường",
+      "highway": "residential",
+      "from_node": 1745050222,
+      "to_node": 10220846270,
+      "from_utm_e": 581683.325,
+      "from_utm_n": 2326892.394,
+      "from_vn2000_x": 581511.589,
+      "from_vn2000_y": 2327698.851,
+      "haversine_m": 207.2289,
+      "vincenty_m": 206.3407,
+      "utm48n_m": 206.2752,
+      "vn2000_m": 206.3362,
+      "diff_hav_vincenty_m": 0.8882,
+      "diff_utm_vincenty_m": -0.0655,
+      "diff_vn2000_vincenty_m": -0.0046
+    },
+    {
+      "edge_id": 1131,
+      "way_id": 1094428076,
+      "street_name": "Đường Phạm Văn Đồng",
+      "highway": "primary",
+      "from_node": 12964217061,
+      "to_node": 13266127920,
+      "from_utm_e": 581200.509,
+      "from_utm_n": 2327598.298,
+      "from_vn2000_x": 581028.63,
+      "from_vn2000_y": 2328404.963,
+      "haversine_m": 198.4917,
+      "vincenty_m": 197.6458,
+      "utm48n_m": 197.5829,
+      "vn2000_m": 197.6413,
+      "diff_hav_vincenty_m": 0.8459,
+      "diff_utm_vincenty_m": -0.063,
+      "diff_vn2000_vincenty_m": -0.0046
+    }
+  ]
+}

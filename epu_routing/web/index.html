@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Tìm đường Đô thị — Khu vực Đại học Điện lực (OSM)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230284c7'/%3E%3Cpath d='M8 22 L14 11 L20 18 L24 9' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='22' r='2.5' fill='%2334d399'/%3E%3Ccircle cx='24' cy='9' r='2.5' fill='%23f87171'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">GIS</div>
+        <div>
+          <h1 class="brand-title">Hệ thống Tìm đường Đô thị — Khu vực Trường Đại học Điện lực</h1>
+          <p class="brand-subtitle">OpenStreetMap (2026-12-24) · SQLite 3NF · Dijkstra / A* (Haversine) / BFS</p>
+        </div>
+      </div>
+      <div class="topbar-meta" id="networkStatsBar">
+        <span class="stat-pill">Đang tải dữ liệu mạng đường...</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <!-- Endpoints & Snap -->
+        <section class="card">
+          <div class="card-title">
+            <span>1. Điểm đi &amp; Điểm đến (Click bản đồ để Snap)</span>
+            <span id="pickModeHint" class="snap-tag">Chọn A</span>
+          </div>
+
+          <div class="endpoint-box active-pick" id="boxStart">
+            <div class="endpoint-head">
+              <span class="endpoint-label"><span class="dot dot-start"></span> Điểm xuất phát (A)</span>
+              <div>
+                <span class="snap-tag" id="snapTagStart">Chưa chọn</span>
+                <button class="btn btn-sm" id="btnPickStart" title="Bấm lên bản đồ để chọn lại A">Chọn trên bản đồ</button>
+              </div>
+            </div>
+            <select class="select-input" id="selectStartLandmark">
+              <option value="">-- Chọn địa điểm quanh ĐH Điện lực --</option>
+            </select>
+            <div class="endpoint-meta" id="metaStart">Bấm bản đồ hoặc chọn địa điểm để gắn nút gần nhất.</div>
+          </div>
+
+          <div class="endpoint-box" id="boxGoal">
+            <div class="endpoint-head">
+              <span class="endpoint-label"><span class="dot dot-goal"></span> Điểm đích (B)</span>
+              <div>
+                <span class="snap-tag" id="snapTagGoal">Chưa chọn</span>
+                <button class="btn btn-sm" id="btnPickGoal" title="Bấm lên bản đồ để chọn lại B">Chọn trên bản đồ</button>
+              </div>
+            </div>
+            <select class="select-input" id="selectGoalLandmark">
+              <option value="">-- Chọn địa điểm quanh ĐH Điện lực --</option>
+            </select>
+            <div class="endpoint-meta" id="metaGoal">Bấm bản đồ hoặc chọn địa điểm để gắn nút gần nhất.</div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="btnSwap" title="Hoán đổi điểm đi và điểm đến để kiểm tra đường một chiều">⇄ Đảo chiều A ↔ B</button>
+            <button class="btn" id="btnClear">✕ Xóa chọn</button>
+          </div>
+        </section>
+
+        <!-- Preset Experimental Scenarios -->
+        <section class="card">
+          <div class="card-title">
+            <span>2. Kịch bản kiểm thử thực nghiệm (Mục 4.8)</span>
+          </div>
+          <div class="scenario-select-wrap">
+            <select class="select-input" id="selectScenario">
+              <option value="">-- Chọn nhanh kịch bản kiểm thử --</option>
+            </select>
+            <div class="scenario-note" id="scenarioNote">
+              Chọn một kịch bản mẫu hoặc bấm trực tiếp 2 điểm bất kỳ trên bản đồ để tìm đường.
+            </div>
+          </div>
+        </section>
+
+        <!-- Algorithm Selector -->
+        <section class="card">
+          <div class="card-title">
+            <span>3. Thuật toán tìm đường</span>
+          </div>
+          <div class="algo-tabs" id="algoTabs">
+            <button class="algo-btn active" data-algo="compare">So sánh</button>
+            <button class="algo-btn" data-algo="astar">A*</button>
+            <button class="algo-btn" data-algo="dijkstra">Dijkstra</button>
+            <button class="algo-btn" data-algo="bfs">BFS</button>
+          </div>
+        </section>
+
+        <!-- Comparison & Metrics -->
+        <section class="card">
+          <div class="card-title">
+            <span>4. Kết quả phân tích &amp; Đối chiếu</span>
+            <span id="straightDistBadge" class="snap-tag" style="display:none;">Đường chim bay: -</span>
+          </div>
+
+          <div id="statusBanner" class="status-banner idle">
+            Chưa thực hiện truy vấn tuyến đường.
+          </div>
+
+          <div id="resultsTableWrap"></div>
+          <div id="insightWrap"></div>
+
+          <div class="visited-toggle-row" id="visitedInspectorRow" style="display:none;">
+            <span><strong>Hiển thị nút đã xét:</strong></span>
+            <div class="btn-row" id="visitedAlgoBtns">
+              <button class="btn btn-sm is-active" data-v="astar">A*</button>
+              <button class="btn btn-sm" data-v="dijkstra">Dijkstra</button>
+              <button class="btn btn-sm" data-v="bfs">BFS</button>
+              <button class="btn btn-sm" data-v="none">Ẩn</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Street-by-street instructions -->
+        <section class="card">
+          <div class="card-title">
+            <span>5. Chi tiết lộ trình theo tuyến phố</span>
+          </div>
+          <ul class="steps-list" id="stepsList">
+            <li class="step-sub">Lộ trình từng chặng phố sẽ hiển thị tại đây.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Interactive Technical Map -->
+      <section class="map-stage">
+        <canvas id="mapCanvas"></canvas>
+
+        <div class="layer-panel">
+          <label class="layer-check"><input type="checkbox" id="chkBuildings" checked /> Công trình nền</label>
+          <label class="layer-check"><input type="checkbox" id="chkOneway" checked /> Mũi tên 1 chiều</label>
+          <label class="layer-check"><input type="checkbox" id="chkLabels" checked /> Tên phố &amp; Mốc</label>
+          <label class="layer-check"><input type="checkbox" id="chkNodes" /> Nút giao lộ</label>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="tool-group">
+            <button class="tool-btn" id="btnZoomIn" title="Phóng to">+</button>
+            <button class="tool-btn" id="btnZoomOut" title="Thu nhỏ">−</button>
+            <button class="tool-btn tool-btn-text" id="btnFit" title="Xem toàn bộ vùng nghiên cứu">FIT</button>
+            <button class="tool-btn tool-btn-text" id="btnFocusEPU" title="Thu phóng vào khu vực ĐH Điện lực">EPU</button>
+          </div>
+        </div>
+
+        <div class="map-legend">
+          <span class="legend-item"><span class="swatch" style="background:#f59e0b;"></span> Primary</span>
+          <span class="legend-item"><span class="swatch" style="background:#eab308;"></span> Secondary</span>
+          <span class="legend-item"><span class="swatch" style="background:#94a3b8;"></span> Phố/Ngõ</span>
+          <span class="legend-item"><span class="swatch" style="background:#059669; height:5px;"></span> Tối ưu (A*/Dij)</span>
+          <span class="legend-item"><span class="swatch" style="background:#ea580c; height:4px;"></span> Tuyến BFS</span>
+          <span class="legend-item"><span class="swatch-dot" style="background:rgba(14,165,233,0.45); border:1px solid #0284c7;"></span> Đã xét</span>
+        </div>
+
+        <div class="map-coords" id="mapCoords">
+          Di chuột lên bản đồ để xem tọa độ
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

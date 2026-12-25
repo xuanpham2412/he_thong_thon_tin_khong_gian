@@ -1,0 +1,89 @@
+﻿rel_id,type,is_cond,cond_raw,only_motorcar,except,exc_moto,from_ways,via_nodes,to_ways,touches_kept
+9877689,no_right_turn,False,,False,motorcycle;moped;bicycle,True,1263201813,6677416196,28187880,True
+16261926,no_left_turn,False,,False,bicycle;motorcycle,True,11705690,104765597,1565743457,True
+16263423,no_right_turn,False,,False,bicycle;motorcycle;bus;mofa;moped,True,769777575,103021827,1217929464,False
+16409938,no_left_turn,False,,False,motorcycle;bicycle,True,28103122,8912620443,28103123,True
+16528672,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,11710752,84782624,707175951,True
+16528684,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,870656565,438166276,292907004,True
+16529009,no_right_turn,False,,False,bicycle;motorcycle,True,28102775,84782621,1111717928,True
+16529018,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,399593682,84782624,707175951,True
+16529024,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,1560082037,81795093,10230445,True
+16529033,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,28192882,309672901,605234798,True
+16529036,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,1230320634,309672901,605234798,True
+16529093,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,1217010608,317156881,1298765553,True
+16529095,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,28924652,317156881,1298765553,True
+16529104,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,136528935,84786853,601571383,True
+16529143,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,720110028,81794516,1217012690,True
+16529176,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,1217015940,81794516,1217012690,True
+16529751,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,708636282,84783694,1563462452,True
+16529755,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,708636281,84783694,1563462452,True
+16550669,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,1217913911,322505298,399604729,True
+16550715,no_right_turn,False,,False,bus;bicycle;motorcycle;mofa;moped,True,709362109,81794043,1563461334,False
+16550716,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,1563462453,81794043,1563461334,False
+16550817,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,28924644,317968553,1217929839,False
+16550818,no_right_turn,False,,False,motorcycle;bicycle;mofa;moped,True,1217929844,324286168,37449529,False
+16695129,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,28193031,81794511,1563464902,True
+16695131,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,714319855,81794511,1563464902,True
+16695148,no_right_turn,True,no_right_turn @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1346111657,309674297,1207654358,True
+16695190,no_left_turn,False,,False,,False,1560082042,75619046,211895005,True
+16695202,no_straight_on,True,no_straight_on @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1559810506,4023205753,1559799627,False
+16695207,no_right_turn,True,no_right_turn @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,764854187,4023205757,1564631515,True
+16695235,no_left_turn,True,no_left_turn @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1418657557,104769393,1223405455,True
+16695574,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,1223432372,309674434,399591853,True
+16695580,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,80729001,4023155512,1223433358,True
+16695583,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,9656653,84786846,1564019635,True
+16810678,no_left_turn,True,no_left_turn @ (Fr-Su 18:30-23:59),False,,False,136528937,104824957,1230320634,True
+16810681,no_straight_on,True,no_straight_on @ (Fr-Su 18:30-23:59),False,,False,605234800,104824957,1230320634,True
+16810685,no_right_turn,True,no_right_turn @ (Fr-Su 18:30-23:59),False,,False,136528937,104824953,1230321894,True
+16810686,no_straight_on,True,no_straight_on @ (Fr-Su 18:30-23:59),False,,False,11710676,104824953,1230321894,True
+16810687,no_left_turn,True,no_left_turn @ (Fr-Su 18:30-23:59),False,,False,136528930,104824953,1230321894,True
+16813016,no_right_turn,True,no_right_turn @ (Fr-Su 18:00-23:59),False,,False,163046639,104768132,720110028,False
+16813017,no_straight_on,True,no_straight_on @ (Fr-Su 18:00-23:59),False,,False,136528944,104768132,720110028,False
+16813020,no_right_turn,True,no_right_turn @ (Fr-Su 18:00-23:59),False,,False,1564019635,84786846,9656653,True
+16813030,no_right_turn,True,no_right_turn @ (Fr-Su 18:00-23:59),False,,False,1563464898,84782074,1298765555,True
+16813032,no_left_turn,True,no_left_turn @ (Fr-Su 18:00-23:59),False,,False,1350832424,84782074,1298765555,True
+16813033,no_straight_on,True,no_straight_on @ (Fr-Su 18:00-23:59),False,,False,1350832425,84782074,1298765555,True
+16813035,no_left_turn,True,no_left_turn @ (Fr-Su 18:00-23:59),False,,False,211895005,75618721,1560082032,True
+16813036,no_left_turn,True,no_left_turn @ (Fr-Su 18:00-23:59),False,,False,28102775,84782621,10230445,True
+16813037,no_straight_on,True,no_straight_on @ (Fr-Su 18:00-23:59),False,,False,1560082041,84784225,28102763,True
+16813038,no_straight_on,True,no_straight_on @ (Fr-Su 18:00-23:59),False,,False,1240929895,84784225,28924655,True
+16813040,no_straight_on,True,no_straight_on @ (Fr-Su 18:00-23:59),False,,False,28924655,84784225,1240929895,True
+16813041,no_left_turn,True,no_left_turn @ (Fr-Su 18:00-23:59),False,,False,1240929895,84784225,28102763,True
+16813042,no_right_turn,True,no_right_turn @ (Fr-Su 18:00-23:59),False,,False,28924655,84784225,28102763,True
+16813044,no_straight_on,True,no_straight_on @ (Fr-Su 18:00-23:59),False,,False,28103104,6668103970,1230501402,True
+16813045,no_right_turn,True,no_right_turn @ (Fr-Su 18:00-23:59),False,,False,28103104,6668103970,1560082040,True
+16813046,no_right_turn,True,no_right_turn @ (Fr-Su 18:00-23:59),False,,False,48035512,14058335304,1230501513,True
+16813047,no_left_turn,True,no_left_turn @ (Fr-Su 18:00-23:59),False,,False,1230501402,6668103970,1560082040,True
+16813050,no_right_turn,True,no_right_turn @ (Fr-Su 18:00-23:59),False,,False,1559821703,81795094,1560082036,True
+16813051,no_straight_on,True,no_straight_on @ (Fr-Su 18:00-23:59),False,,False,1559821703,81795094,1559821704,True
+16871116,no_straight_on,True,no_straight_on @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,211895004,4023205757,1564631515,True
+16871125,no_left_turn,True,no_left_turn @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,529921993,4023205753,1559799627,True
+17348504,no_straight_on,False,,False,bicycle;motorcycle;mofa;moped,True,11855906,1954877847,9963509,True
+17348664,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,28102135,84787075,703211266,False
+17352155,no_right_turn,False,,False,bicycle;motorcycle;mofa;moped,True,710297757,309635822,28190044,False
+17352160,no_left_turn,False,,False,bicycle;motorcycle;mofa;moped,True,1565739844,104766006,28190044,False
+17799542,no_right_turn,False,,False,bicycle;motorcycle,True,28102739,81795089,765597030,True
+17799543,no_right_turn,False,,False,bicycle;motorcycle,True,1298765554,81794512,765597030,True
+17799544,no_left_turn,False,,False,bicycle;motorcycle,True,601571386,81794512,765597030,True
+17799551,no_right_turn,False,,False,bicycle;motorcycle,True,179467522,84782085,708659800,True
+17799552,no_left_turn,False,,False,bicycle;motorcycle,True,1565743461,84782085,708659800,True
+18329939,no_right_turn,False,,False,bicycle;motorcycle,True,1217010608,317968616,28924656,True
+18329940,no_left_turn,False,,False,bicycle;motorcycle,True,1230321894,317968616,28924656,True
+18329989,no_straight_on,False,,False,bicycle;motorcycle,True,80729001,84787075,703211266,True
+18461788,no_right_turn,False,,False,,False,1223392608,12450568024,1346110017,True
+18461837,no_right_turn,False,,False,bicycle;motorcycle,True,1559798735,12450568022,28102128,True
+18526373,no_left_turn,False,,False,bicycle;motorcycle,True,773077657,317968560,251584915,True
+18526374,no_right_turn,False,,False,bicycle;motorcycle,True,773077657,317968560,773077658,True
+19212996,no_right_turn,False,,False,bicycle;motorcycle,True,1217929839,317968553,1217929463,False
+19212998,no_straight_on,False,,False,bicycle;motorcycle,True,28924644,317968553,1217929463,False
+19321271,unknown,True,,False,,False,1563461334,81794043,709362109,False
+19386967,no_right_turn,False,,True,,False,1559799627,4023205753,529921993,True
+21943586,no_straight_on,False,,False,motorcycle,True,1576946494,438166276,292907004,True
+23115916,no_right_turn,True,no_right_turn @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1558767796,104769393,1223405455,True
+23115917,no_straight_on,True,no_straight_on @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1414027355,13131093719,1564631512,True
+23115918,no_straight_on,True,no_straight_on @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1564631512,1497570445,1564631513,True
+23115919,no_straight_on,True,no_straight_on @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1564631513,14182523051,1243149603,True
+23115920,no_straight_on,True,no_straight_on @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1243149603,75617760,1594771742,True
+23115921,no_straight_on,True,no_straight_on @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,37458882,14182051180,707052080,False
+23115922,no_right_turn,True,no_right_turn @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,605231943,75617760,1594771742,True
+23115923,no_right_turn,True,no_right_turn @ (Fr 19:00-23:59; Sa-Su 00:00-23:59),False,,False,1559799626,309601293,37458882,False

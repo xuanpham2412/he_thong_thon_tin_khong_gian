@@ -1,0 +1,20 @@
+MẠNG ĐƯỜNG PHỐ CỔ HÀ NỘI
+© OpenStreetMap contributors. Dữ liệu map.osm và cơ sở dữ liệu dẫn xuất data.js được cung cấp theo Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Nguồn XML từ OpenStreetMap API 0.6
+https://api.openstreetmap.org/api/0.6/map?bbox=105.845,21.031,105.854,21.039
+
+Tái tạo ngoại tuyến
+Mở terminal tại thư mục demo. Giữ nguyên map.osm và chạy python trich.py (Python 3.9 trở lên, không cần cài thư viện). Script ghi lại data.js từ XML đã lưu. Đầu ra có 531 nút, 579 đoạn, 352 đoạn một chiều, 227 đoạn hai chiều. Nếu thay map.osm bằng dữ liệu mới tải từ URL trên, số lượng và chỉ số nút có thể thay đổi. Khi đó cần chọn lại các điểm mẫu.
+
+Quy ước xử lý
+• Tọa độ WGS 84, thứ tự kinh độ, vĩ độ. Chỉ giữ đoạn có cả hai đầu trong hộp giới hạn. Dùng chung đỉnh khi trùng ID nút OSM. Giữ cả điểm uốn. Giao nhau trên hình chưa đủ để kết nối.
+• Giữ highway thuộc primary, secondary, tertiary, residential, unclassified, living_street, primary_link, secondary_link, tertiary_link.
+• Đọc thẻ đầu tiên có mặt theo thứ tự motorcar, motor_vehicle, vehicle, access. Loại nếu giá trị là private, no, customers, delivery hoặc destination.
+• Tách way thành các cặp nút kề nhau, loại đoạn có hai tọa độ trùng nhau. oneway bằng yes, 1, true là thuận, -1 là ngược (đảo trước khi lưu). Vòng xuyến thiếu oneway được coi là một chiều. Các trường hợp còn lại được mô hình hóa hai chiều.
+• Chỉ số trong data.js bắt đầu từ 0. Mỗi đoạn lưu hai chỉ số, tên và cờ một chiều. Nếu cờ là false, cần tạo cả cung ngược.
+
+Phạm vi
+Mô hình phục vụ học tập. Chưa xét quan hệ cấm rẽ, điều kiện theo giờ, phố đi bộ cuối tuần, tình trạng thi công hoặc giao thông trực tiếp. Tuyến có thể bị gián đoạn do cắt biên hoặc lọc đường. Không dùng để chỉ đường thực tế.

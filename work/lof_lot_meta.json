@@ -1,0 +1,196 @@
+{
+  "figures": [
+    [
+      "Hình 1.1:",
+      "Chuỗi 4 tầng trừu tượng hóa dữ liệu không gian (gắn giáo trình HTTTKG-03A, 04A), luồng ETL 5 bước và ánh xạ 5 thành phần cốt lõi của hệ thống GIS.",
+      1
+    ],
+    [
+      "Hình 2.1:",
+      "Mặt cắt quan hệ Địa hình – Geoid – Ellipsoid WGS-84 và định nghĩa vĩ độ trắc địa φ theo pháp tuyến (tổng hợp theo HTTTKG-02A tr. 9, 24, 27).",
+      2
+    ],
+    [
+      "Hình 2.2:",
+      "Biến dạng tỷ lệ Đông–Tây theo cos(21,035°) (ellipse biến dạng 02B tr. 49) và so sánh chiều dài Phố Mã Mây (0 → 1) trên 5 mô hình đo khoảng cách.",
+      2
+    ],
+    [
+      "Hình 3.1:",
+      "Đối chiếu thực tế mạng đường Phố cổ Hà Nội khi raster hóa ở 20 m, 10 m so với Vector Topology và nguyên lý mã xích Freeman 4/8 hướng (04A tr. 20).",
+      3
+    ],
+    [
+      "Hình 3.2:",
+      "Đồ thị cục bộ thực tế quanh nút 0 và nút 1 (Phố Mã Mây – Hàng Bạc – Lương Ngọc Quyến) và bảng Chuỗi/Nút có dấu đúng quy ước HTTTKG-04B tr. 23.",
+      3
+    ],
+    [
+      "Hình 3.3:",
+      "Toàn cảnh tô pô mạng Phố cổ Hà Nội: (A) thành phần liên thông yếu WCC, liên thông mạnh SCC và ngõ cụt; (B) phân loại giao lộ thật và điểm uốn giả.",
+      3
+    ],
+    [
+      "Hình 3.4:",
+      "Phân bố bậc đỉnh vô hướng trên 531 nút và đường cong mất mát chiều dài khi giản lược đỉnh Douglas–Peucker trên 3 cung cong thật.",
+      3
+    ],
+    [
+      "Hình 3.5:",
+      "Lược đồ quan hệ chuẩn hóa 1NF–3NF/BCNF tách thực thể NODE, WAY, WAY_TAG, CHAIN/EDGE và RESTRICTION.",
+      3
+    ],
+    [
+      "Hình 4.1:",
+      "Phễu lọc thực tế từ tệp XML map.osm sang mạng ô tô/xe máy và phân bố các lớp highway cùng thẻ giao thông Hà Nội.",
+      4
+    ],
+    [
+      "Hình 4.2:",
+      "Ví dụ tính tay chứng minh không được dừng sớm khi mới thấy đỉnh đích T (A) và phản ví dụ tam giác vuông 3–4–5 chứng minh Manhattan không admissible (B).",
+      4
+    ],
+    [
+      "Hình 5.1:",
+      "Giao diện chính của ứng dụng nâng cấp demo/index.html ở tình huống 01 (232 → 404) với lớp nền 6.829 công trình offline, thanh chính sách giao thông và bảng đối chiếu 3 thuật toán tối ưu.",
+      5
+    ],
+    [
+      "Hình 5.2:",
+      "Ảnh chụp trực tiếp không gian đỉnh đã chốt của Dijkstra (409), A* Haversine (124) và Bi-Dijkstra (226) trên cùng cặp 232 → 404.",
+      5
+    ],
+    [
+      "Hình 5.3:",
+      "Đối chiếu trực quan cặp 1 → 0 trên Phố Mã Mây: (trái) ô tô buộc vòng 36 cung 864,37 m; (phải) xe máy đi thẳng 1 cung 115,60 m.",
+      5
+    ],
+    [
+      "Hình 5.4:",
+      "Trái: BFS (6 cung, 324,75 m) vs tối ưu mét (7 cung, 221,92 m) tại 8 → 430. Phải: chồng lớp lộ trình đổi tuyến giữa Haversine và WGS-84 tại 500 → 127.",
+      5
+    ],
+    [
+      "Hình 6.1:",
+      "Biểu đồ số đỉnh chốt trung bình theo nhóm độ dài tối ưu; lưu ý hiệu ứng chạm biên ở nhóm ≥ 1.500 m.",
+      6
+    ],
+    [
+      "Hình 6.2:",
+      "Quan hệ giữa độ dài theo mạng và đường chim bay (A, 1.500 cặp mẫu) và phân bố tỷ lệ giảm đỉnh chốt A* trên 201.330 cặp có tuyến (B).",
+      6
+    ],
+    [
+      "Hình 6.3:",
+      "Đối chứng trực quan thời gian thực thi (µs/truy vấn, A) và tỷ lệ trả lộ trình không tối ưu mét (B) trên cùng 1.000 cặp phân tầng.",
+      6
+    ],
+    [
+      "Hình 6.4:",
+      "Tỷ lệ cặp bị ảnh hưởng bởi các quy tắc giao thông thực tế (A) và kết quả thí nghiệm độ nhạy biên cắt trên 206 nút vùng lõi (B).",
+      6
+    ],
+    [
+      "Hình 6.5:",
+      "Đối chiếu trực quan phân vùng Voronoi theo chim bay Euclid (A) với vùng phục vụ theo mạng đường có hướng ô tô (B): viền đen chỉ các nút đổi tâm!",
+      6
+    ]
+  ],
+  "tables": [
+    [
+      "Bảng 1:",
+      "Các kết quả định lượng nổi bật của chuyên đề",
+      0
+    ],
+    [
+      "Bảng 2:",
+      "Danh mục từ viết tắt và ký hiệu toán học chính",
+      0
+    ],
+    [
+      "Bảng 1.1:",
+      "Bốn câu hỏi nghiên cứu và phép kiểm định tương ứng",
+      1
+    ],
+    [
+      "Bảng 1.2:",
+      "Tổ chức quy trình và bộ công nghệ (Tech Stack)",
+      1
+    ],
+    [
+      "Bảng 2.1:",
+      "Thông số các hệ quy chiếu tại Việt Nam (chú thích: chuyển đổi khác ellipsoid cần 3, 5 Molodensky hoặc 7 tham số Bursa–Wolf)",
+      2
+    ],
+    [
+      "Bảng 2.2:",
+      "So sánh chiều dài đo trên đoạn Phố Mã Mây (0 → 1) và toàn tuyến 232 → 404",
+      2
+    ],
+    [
+      "Bảng 3.1:",
+      "Bảng thống nhất thuật ngữ và đơn vị đếm trong toàn báo cáo",
+      3
+    ],
+    [
+      "Bảng 3.2:",
+      "Thực nghiệm raster hóa Phố cổ Hà Nội: bùng nổ bộ nhớ theo bình phương và đứt nối Rook 4 hướng",
+      3
+    ],
+    [
+      "Bảng 4.1:",
+      "Đánh giá chất lượng dữ liệu OSM theo khung độ chính xác – thời gian thực (HTTTKG-01A tr. 26)",
+      4
+    ],
+    [
+      "Bảng 4.2:",
+      "Bảng vết từng bước Dijkstra trên đồ thị 4 đỉnh S–U–V–T",
+      4
+    ],
+    [
+      "Bảng 5.1:",
+      "Các nâng cấp chính của ứng dụng web ngoại tuyến demo/index.html",
+      5
+    ],
+    [
+      "Bảng 6.1:",
+      "Cấu hình phần cứng, phần mềm và dấu vết toàn vẹn dữ liệu thực nghiệm",
+      6
+    ],
+    [
+      "Bảng 6.2:",
+      "Bảng tổng hợp 11 tình huống minh họa có thể tái lập trực tiếp trong demo/index.html",
+      6
+    ],
+    [
+      "Bảng 6.3:",
+      "Phân tích số đỉnh chốt Dijkstra và A* theo 4 nhóm độ dài tối ưu (nguồn: demo/all.csv)",
+      6
+    ],
+    [
+      "Bảng 6.4:",
+      "Kết quả Ablation và đo thời gian lặp 5 lần (time.perf_counter(), 1.000 cặp phân tầng đều qua 4 nhóm độ dài)",
+      6
+    ],
+    [
+      "Bảng 6.5:",
+      "Tác động toàn mạng của các ràng buộc giao thông Hà Nội (*xe máy ngắn hơn; các dòng khác so với ô tô ngày thường)",
+      6
+    ],
+    [
+      "Bảng 6.6:",
+      "Thử nghiệm độ nhạy biên cắt nội bộ trên cùng 206 nút vùng lõi (42.230 cặp có tuyến ở bbox gốc)",
+      6
+    ],
+    [
+      "Bảng 7.1:",
+      "Bảng ma trận khuyến nghị thuật toán theo mục tiêu bài toán",
+      7
+    ],
+    [
+      "Bảng A.1:",
+      "Chi tiết từng cung của lộ trình tối ưu 232 → 404 (tổng 1.416,06 m)",
+      0
+    ]
+  ]
+}

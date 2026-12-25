@@ -1,0 +1,193 @@
+{
+  "download_date": "2026-12-24",
+  "source_file": "epu_area.osm",
+  "bounds": {
+    "minlat": 21.041,
+    "minlon": 105.781,
+    "maxlat": 21.051,
+    "maxlon": 105.794
+  },
+  "bbox_area_km2": 1.5001,
+  "raw_osm": {
+    "nodes": 18528,
+    "ways": 5318,
+    "relations": 105,
+    "highway_ways_total": 1046,
+    "highway_breakdown": {
+      "service": 509,
+      "footway": 301,
+      "residential": 103,
+      "primary": 30,
+      "secondary": 25,
+      "steps": 18,
+      "pedestrian": 13,
+      "motorway": 8,
+      "primary_link": 5,
+      "tertiary": 5,
+      "secondary_link": 4,
+      "motorway_link": 4,
+      "construction": 4,
+      "proposed": 4,
+      "unclassified": 3,
+      "busway": 3,
+      "path": 2,
+      "platform": 2,
+      "living_street": 1,
+      "corridor": 1,
+      "track": 1
+    },
+    "oneway_tag_breakdown": {
+      "yes": 85,
+      "no": 50,
+      "-1": 1
+    }
+  },
+  "filtering": {
+    "kept_ways_before_wcc": 324,
+    "kept_reasons": {
+      "service_named_alley": 149,
+      "highway_residential": 102,
+      "highway_primary": 30,
+      "highway_secondary": 25,
+      "highway_primary_link": 5,
+      "highway_tertiary": 5,
+      "highway_secondary_link": 4,
+      "highway_unclassified": 3,
+      "highway_living_street": 1
+    },
+    "excluded_reasons": {
+      "highway_pedestrian": 310,
+      "service_unnamed": 228,
+      "access_private": 127,
+      "service_parking_aisle": 22,
+      "highway_motorway": 12,
+      "service_driveway": 9,
+      "highway_construction": 4,
+      "highway_proposed": 4,
+      "highway_busway": 3,
+      "service_drive-through": 2,
+      "highway_track": 1
+    },
+    "way_oneway_after_filter": {
+      "yes": 58,
+      "no": 266
+    }
+  },
+  "segmentation_before_wcc": {
+    "intersection_and_terminal_nodes": 493,
+    "raw_segments_split": 634,
+    "self_loops_skipped": 0,
+    "multi_edges_merged": 2,
+    "directed_edges_before_wcc": 1161
+  },
+  "components": {
+    "wcc_count": 4,
+    "wcc_sizes": [
+      487,
+      2,
+      2,
+      2
+    ],
+    "removed_wccs": [
+      {
+        "component_index": 1,
+        "node_count": 2,
+        "directed_edge_count": 2,
+        "node_ids": [
+          5690004425,
+          13535822979
+        ],
+        "road_names": [
+          "Hẻm 208/2/18 phố Trần Cung"
+        ]
+      },
+      {
+        "component_index": 2,
+        "node_count": 2,
+        "directed_edge_count": 2,
+        "node_ids": [
+          1695498248,
+          1695498256
+        ],
+        "road_names": [
+          "Đường B2 Làng Quốc Tế Thăng Long"
+        ]
+      },
+      {
+        "component_index": 3,
+        "node_count": 2,
+        "directed_edge_count": 2,
+        "node_ids": [
+          5690002098,
+          11722247716
+        ],
+        "road_names": [
+          "Hẻm 208/2/24 phố Trần Cung"
+        ]
+      }
+    ],
+    "scc_count_in_wcc0": 17,
+    "scc_sizes_in_wcc0": [
+      464,
+      4,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scc0_ratio_pct": 95.28
+  },
+  "final_graph_wcc0": {
+    "nodes": 487,
+    "nodes_inside_bbox": 427,
+    "directed_edges": 1155,
+    "oneway_directed_edges": 105,
+    "twoway_directed_edges": 1050,
+    "ways": 320,
+    "way_highway_breakdown": {
+      "service": 146,
+      "residential": 101,
+      "primary": 30,
+      "secondary": 25,
+      "primary_link": 5,
+      "tertiary": 5,
+      "secondary_link": 4,
+      "unclassified": 3,
+      "living_street": 1
+    },
+    "edge_highway_breakdown": {
+      "residential": 506,
+      "service": 442,
+      "secondary": 84,
+      "tertiary": 56,
+      "primary": 42,
+      "unclassified": 8,
+      "primary_link": 8,
+      "secondary_link": 5,
+      "living_street": 4
+    },
+    "total_ordered_pairs": 236682,
+    "reachable_ordered_pairs": 225659,
+    "unreachable_ordered_pairs": 11023
+  },
+  "geodesy_totals": {
+    "total_haversine_m": 70101.301,
+    "total_vincenty_m": 70003.147,
+    "total_utm48n_m": 69980.938,
+    "total_vn2000_m": 70001.62,
+    "mean_rel_diff_hav_vs_vincenty_pct": 0.1402,
+    "mean_rel_diff_utm_vs_vincenty_pct": 0.0317,
+    "mean_rel_diff_vn2000_vs_vincenty_pct": 0.0022
+  }
+}

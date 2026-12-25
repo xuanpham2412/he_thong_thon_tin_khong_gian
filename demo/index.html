@@ -1,0 +1,1839 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tìm đường ngắn nhất trên OpenStreetMap — Phố cổ Hà Nội (GIS)</title>
+<style>
+:root{
+  --navy:#0f2a3b;--navy2:#173d55;--teal:#0f6a66;--teal-d:#0b524f;--teal-l:#e7f5f3;
+  --amber:#d95f02;--amber-l:#fff3ea;--blue:#1565c0;--purple:#7b2cbf;--rose:#c2185b;--red:#c62828;
+  --bg:#f2f5f7;--card:#ffffff;--line:#d8e2e8;--muted:#52697a;--ink:#102a3c;
+  --map-bg:#edf1f3;--shadow:0 6px 24px rgba(15,42,59,.07);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Segoe UI',system-ui,-apple-system,Arial,sans-serif;display:flex;flex-direction:column}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+
+/* Header */
+header{background:var(--navy);color:#fff;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--teal)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.2px}
+.brand small{display:block;font-size:10.5px;letter-spacing:1.4px;color:#8ee0d2;font-weight:600;text-transform:uppercase}
+.hactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hbtn{background:var(--navy2);color:#fff;border:1px solid #3c657c;border-radius:8px;padding:6px 13px;font:600 13px/1.2 inherit;cursor:pointer;transition:background .15s}
+.hbtn:hover{background:#215370}
+.hbtn.primary{background:var(--teal);border-color:#44b3a6}
+.hbtn.primary:hover{background:var(--teal-d)}
+
+/* Layout */
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14px 18px;max-width:1760px;width:100%;margin:0 auto;min-height:0}
+section.mapcard,aside.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+
+/* Map Topbar */
+.maptop{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fafcfd}
+.maptop h2{font-size:16px;margin:0;display:flex;align-items:center;gap:8px}
+.maptop p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.topcontrols{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+select,input[type=number],input[type=text]{font:inherit;color:var(--ink);border:1px solid #bfd0d8;border-radius:8px;padding:6px 9px;background:#fff;min-width:0}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+#cases{max-width:290px;font-weight:600;font-size:13px}
+
+/* Policy bar */
+.policybar{padding:7px 14px;background:#f4f8fa;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
+.pgrp-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pgrp{display:inline-flex;align-items:center;background:#e7eff3;border-radius:7px;padding:2px;gap:2px}
+.pgrp button{border:0;background:transparent;color:var(--ink);padding:4px 8px;border-radius:5px;font:600 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.pgrp button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.pgrp button:hover:not([aria-pressed=true]){background:#d9e6ec}
+.plbl{font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.psep{width:1px;height:18px;background:#c9d7de}
+.blockbtn{border:1px solid #d58b8b;background:#fff5f5;color:#a52020;padding:4px 9px;border-radius:7px;font:600 11.5px/1.2 inherit;cursor:pointer}
+.blockbtn[aria-pressed=true]{background:#c62828;color:#fff;border-color:#9e1c1c}
+.blockbtn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Map stage */
+.stage{position:relative;flex:1;min-height:430px;background:var(--map-bg);overflow:hidden;touch-action:none}
+#basemap,#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+#map{cursor:crosshair}
+#map.panning{cursor:grabbing}
+#map.blocking{cursor:not-allowed}
+.compass{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:10px;padding:5px 7px;display:flex;flex-direction:column;align-items:center;pointer-events:none;box-shadow:0 2px 8px rgba(15,42,59,.1);backdrop-filter:blur(4px)}
+.compass span{font:700 10px/1 inherit;color:var(--navy);margin-top:2px;letter-spacing:.5px}
+.scalewrap{position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:4px 9px 6px;pointer-events:none;box-shadow:0 2px 8px rgba(15,42,59,.08)}
+#meter{box-sizing:content-box;height:5px;border:2px solid var(--navy);border-top:0;width:80px;margin:2px auto 0}
+#meterlbl{font:700 11px/1.1 inherit;color:var(--navy);text-align:center}
+.coordhud{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(15,42,59,.78);color:#eef6f9;border-radius:6px;padding:3px 9px;font:10.5px/1.25 Consolas,monospace;pointer-events:none;white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:4px}
+.zoom button{width:34px;height:32px;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);border-radius:8px;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 6px rgba(15,42,59,.1)}
+.zoom button:hover{background:var(--teal-l)}
+.maplegend{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-size:10.5px;box-shadow:0 2px 8px rgba(15,42,59,.08);max-width:194px}
+.maplegend summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;align-items:center;gap:5px}
+.maplegend summary::before{content:'▾';font-size:10px}.maplegend:not([open]) summary::before{content:'▸'}
+.lgrid{display:grid;gap:3px;margin-top:5px}
+.lrow{display:flex;align-items:center;gap:6px}
+.lrow input{margin:0;accent-color:var(--teal)}
+.lrow label{font-weight:500;cursor:pointer;color:var(--ink)}
+.snapwarn{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff3cd;color:#664d03;border:1px solid #ffda6a;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;display:none;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+
+/* Playback / step bar */
+nav.playbar{padding:8px 14px;background:#f4f8fa;border-top:1px solid var(--line);display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px}
+nav.playbar button{padding:5px 10px;border:1px solid #bfd0d8;background:#fff;border-radius:7px;font:600 12px/1.2 inherit;cursor:pointer;color:var(--ink)}
+nav.playbar button:hover:not(:disabled){background:var(--teal-l)}
+nav.playbar button:disabled{opacity:.45;cursor:not-allowed}
+nav.playbar button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal-d)}
+#step{flex:1;min-width:90px;accent-color:var(--teal)}
+#count{min-width:68px;font:600 12px/1 Consolas,monospace;text-align:right;color:var(--muted)}
+#speed{padding:3px 6px;font-size:11.5px;border-radius:6px}
+
+footer.mapfoot{padding:8px 14px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#fafcfd}
+.sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:3px}
+.sw.dash{background:repeating-linear-gradient(90deg,var(--amber) 0 4px,transparent 4px 7px)}
+
+/* Right Panel */
+aside.panel{padding:0;overflow:hidden}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:#f4f8fa}
+.ptabs button{border:0;background:transparent;padding:9px 4px;font:700 12.5px/1.2 inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.ptabs button[aria-selected=true]{color:var(--teal);background:#fff;border-bottom-color:var(--teal)}
+.pbody{padding:13px 14px;overflow:auto;flex:1}
+.pane{display:none}.pane.active{display:block}
+
+.abgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.abgrid label{font-weight:700;font-size:12px;display:block}
+.abgrid input{width:100%;margin-top:3px;font-weight:700}
+.swapbtn{height:34px;padding:0 10px;border:1px solid #bfd0d8;background:#fff;border-radius:8px;cursor:pointer;font-size:15px}
+.swapbtn:hover{background:var(--teal-l)}
+.findbtn{width:100%;background:var(--teal);color:#fff;border:0;border-radius:9px;padding:9px;font:700 13.5px/1.2 inherit;cursor:pointer;margin-top:9px}
+.findbtn:hover{background:var(--teal-d)}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+.searchwrap{position:relative;margin-top:9px}
+.searchwrap input{width:100%;font-size:12.5px;padding:6px 10px}
+.searchdrop{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);max-height:170px;overflow:auto;z-index:20;display:none}
+.searchdrop button{width:100%;text-align:left;border:0;border-bottom:1px solid #eef2f4;background:#fff;padding:6px 10px;cursor:pointer;font:12.5px/1.3 inherit}
+.searchdrop button:hover{background:var(--teal-l)}
+
+.sec-lbl{display:block;font-size:10.5px;letter-spacing:1.1px;font-weight:700;color:var(--teal);text-transform:uppercase;margin:12px 0 5px}
+table.res{border-collapse:collapse;width:100%;font-size:12.2px}
+table.res th,table.res td{padding:5px 4px;border-bottom:1px solid #e4ecef;text-align:right;font-variant-numeric:tabular-nums}
+table.res th:first-child,table.res td:first-child{text-align:left}
+table.res thead th{color:var(--muted);font-weight:700;font-size:11px;border-bottom:2px solid var(--line)}
+.tag-sub{font-size:10px;background:#fdecea;color:#b71c1c;border-radius:4px;padding:1px 4px;font-weight:700;margin-left:3px}
+.tag-opt{font-size:10px;background:#e6f4ea;color:#137333;border-radius:4px;padding:1px 4px;font-weight:700;margin-left:3px}
+output#verdict{display:block;background:var(--teal-l);color:var(--teal-d);border-left:3px solid var(--teal);padding:8px 10px;border-radius:6px;margin:9px 0;font-size:12.5px;font-weight:600}
+output#verdict.warn{background:var(--amber-l);color:#8f3d00;border-left-color:var(--amber)}
+output#verdict.err{background:#fdecea;color:#8e1b1b;border-left-color:var(--red)}
+.ovchecks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;font-size:12px}
+.ovchecks label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:500}
+.ovchecks input{margin:0;accent-color:var(--teal)}
+#compare{font-size:12px;color:#415869;margin:4px 0}
+#roads{font-size:12.2px;color:var(--ink);background:#f7fafb;border:1px solid #e5ecef;border-radius:7px;padding:6px 8px;max-height:92px;overflow:auto;margin:0}
+.turnlist{margin:6px 0 0;padding:0;list-style:none;max-height:175px;overflow:auto;font-size:12px}
+.turnlist li{padding:4px 6px;border-bottom:1px solid #edf2f4;display:flex;justify-content:space-between;gap:8px}
+.turnlist li b{color:var(--navy)}
+.exportrow{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.smbtn{flex:1;padding:6px 8px;border:1px solid #bfd0d8;background:#fff;border-radius:7px;font:600 12px/1.2 inherit;cursor:pointer;color:var(--ink)}
+.smbtn:hover{background:var(--teal-l)}
+#coords{font:11.5px/1.45 Consolas,monospace;color:var(--muted);margin-top:7px}
+
+/* Inspector & Theory Tab */
+.insbox{background:#f7fafb;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12px;margin-bottom:10px}
+.insbox h4{margin:0 0 5px;font-size:13px;color:var(--navy)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:3px 8px;font-size:11.8px}
+.kv span:nth-child(odd){color:var(--muted);font-weight:600}
+.mono{font-family:Consolas,monospace}
+.badge{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10.5px;font-weight:700;background:#e4eff5;color:var(--navy);margin:1px 2px 1px 0}
+.badge.one{background:#fdecea;color:#a52020}.badge.two{background:#e6f4ea;color:#137333}.badge.wk{background:#fff3cd;color:#664d03}
+
+/* Presentation mode */
+aside#lesson{display:none}
+.talk header small,.talk #btnVoronoi,.talk .policybar,.talk aside.panel,.talk footer.mapfoot{display:none}
+.talk main{grid-template-columns:minmax(0,58%) 1fr;gap:0;padding:0;max-width:none;background:#fff}
+.talk section.mapcard{border:0;border-radius:0;box-shadow:none}
+.talk .maptop #cases{display:none}
+.talk aside#lesson{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:3.2vw 3vw;border-left:1px solid var(--line);background:#fff;overflow:auto}
+.talk #lesson small{font:700 12px/1 inherit;letter-spacing:1.6px;color:var(--teal);text-transform:uppercase}
+.talk #lesson h2{font-size:clamp(22px,2.5vw,44px);line-height:1.15;margin:0;color:var(--navy)}
+.talk #lesson .lkey{font-size:clamp(17px,1.7vw,30px);color:var(--teal);font-weight:700}
+.talk #lesson p{font-size:clamp(15px,1.3vw,24px);line-height:1.5;color:#2f4c60;margin:0}
+.talk #lesson .lnav{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.talk #lesson .lnav button{padding:10px 20px;border:1px solid #bfd0d8;background:#fff;border-radius:9px;font:700 15px/1.2 inherit;cursor:pointer;color:var(--ink)}
+.talk #lesson .lnav button.prim{background:var(--teal);color:#fff;border-color:var(--teal-d)}
+.talk #lesson .lnav button:disabled{opacity:.4;cursor:not-allowed}
+.talk .maplegend,.talk .coordhud{display:none}
+.talk .slidehints{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+@media(max-width:980px){
+  main{grid-template-columns:1fr;padding:10px}
+  .stage{min-height:360px}
+  .talk main{grid-template-columns:1fr;grid-template-rows:48vh 1fr}
+  .talk aside#lesson{border-left:0;border-top:1px solid var(--line);padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div>
+      <h1>Tìm đường ngắn nhất trên OpenStreetMap</h1>
+      <small>Hệ thống thông tin không gian · Phố cổ Hà Nội · Offline-first</small>
+    </div>
+  </div>
+  <div class="hactions">
+    <button type="button" class="hbtn" id="btnVoronoi" aria-pressed="false" title="So sánh đa giác Voronoi Euclid và vùng phục vụ mạng">Voronoi vs Mạng</button>
+    <button type="button" class="hbtn primary" id="teach">Trình chiếu</button>
+  </div>
+</header>
+
+<main>
+  <section class="mapcard" aria-label="Bản đồ tương tác mạng đường">
+    <div class="maptop">
+      <div>
+        <h2 id="area">Phố cổ Hà Nội</h2>
+        <p id="stats"></p>
+      </div>
+      <div class="topcontrols">
+        <select id="cases" aria-label="Chọn tình huống minh họa">
+          <option value="">Chọn tình huống mẫu…</option>
+          <option value="232,404">01 · Tuyến xuyên khu phố (232 → 404)</option>
+          <option value="404,232">02 · Hành trình ngược lại (404 → 232)</option>
+          <option value="0,1">03 · Phố Mã Mây thuận (0 → 1)</option>
+          <option value="1,0">04 · Mã Mây: Ô tô vs Xe máy (1 → 0)</option>
+          <option value="0,2">05 · Không có tuyến / biên cắt (0 → 2)</option>
+          <option value="232,232">06 · Trùng điểm đi và đến (232 → 232)</option>
+          <option value="8,430">07 · BFS ít cung ≠ ít mét (8 → 430)</option>
+          <option value="500,127">08 · Haversine vs WGS-84 đổi tuyến (500 → 127)</option>
+          <option value="500,226">09 · Biển cấm rẽ +2,0 km (500 → 226)</option>
+          <option value="231,100">10 · Phố đi bộ cuối tuần +1,3 km (231 → 100)</option>
+          <option value="288,173">11 · Ngắn nhất ≠ Nhanh nhất (288 → 173)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="policybar" role="toolbar" aria-label="Chế độ giao thông và mô hình">
+      <span class="pgrp-item"><span class="plbl">Xe</span>
+      <span class="pgrp" role="group" aria-label="Loại phương tiện">
+        <button type="button" data-veh="car" aria-pressed="true">Ô tô</button>
+        <button type="button" data-veh="moto" aria-pressed="false">Xe máy</button>
+      </span></span>
+      <span class="pgrp-item"><span class="plbl">Lịch</span>
+      <span class="pgrp" role="group" aria-label="Thời điểm lưu thông">
+        <button type="button" data-day="weekday" aria-pressed="true">Ngày thường</button>
+        <button type="button" data-day="weekend" aria-pressed="false">Phố đi bộ T6–CN</button>
+      </span></span>
+      <span class="pgrp-item"><span class="plbl">Tối ưu</span>
+      <span class="pgrp" role="group" aria-label="Tiêu chí tối ưu">
+        <button type="button" data-crit="dist" aria-pressed="true">Ngắn nhất (m)</button>
+        <button type="button" data-crit="time" aria-pressed="false">Nhanh nhất (s)</button>
+      </span></span>
+      <span class="pgrp-item"><span class="plbl">Mô hình</span>
+      <span class="pgrp" role="group" aria-label="Ràng buộc đồ thị">
+        <button type="button" data-model="dir" aria-pressed="true">Có hướng</button>
+        <button type="button" data-model="restr" aria-pressed="false">Cấm rẽ</button>
+        <button type="button" data-model="undir" aria-pressed="false">Vô hướng</button>
+      </span></span>
+      <span class="pgrp-item"><span class="plbl">Đo</span>
+      <span class="pgrp" role="group" aria-label="Mô hình khoảng cách">
+        <button type="button" data-metric="hav" aria-pressed="true">Haversine</button>
+        <button type="button" data-metric="wgs" aria-pressed="false">WGS-84</button>
+      </span></span>
+      <button type="button" class="blockbtn" id="btnBlock" aria-pressed="false" title="Nhấp vào đoạn phố để đóng/mở đường tạm thời">Chặn đường</button>
+      <button type="button" class="smbtn" id="btnClearBlocks" style="flex:0;display:none">Bỏ chặn (<span id="blockCnt">0</span>)</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="basemap" aria-hidden="true"></canvas>
+      <svg id="map" viewBox="0 0 840 500" role="img" aria-label="Sơ đồ mạng đường Phố cổ Hà Nội. Nhấp để chọn điểm đi A và điểm đến B, kéo để di chuyển, cuộn để phóng to."></svg>
+
+      <details class="maplegend" open>
+        <summary>Lớp bản đồ GIS</summary>
+        <div class="lgrid">
+          <div class="lrow"><input type="checkbox" id="lyrCtx" checked><label for="lyrCtx">Công trình & công viên (offline)</label></div>
+          <div class="lrow"><input type="checkbox" id="lyrLabels" checked><label for="lyrLabels">Tên phố chính & địa danh</label></div>
+          <div class="lrow"><input type="checkbox" id="lyrArrows" checked><label for="lyrArrows">Mũi tên một chiều</label></div>
+          <div class="lrow"><input type="checkbox" id="lyrGrid"><label for="lyrGrid">Lưới kinh–vĩ độ WGS-84</label></div>
+          <div class="lrow"><input type="checkbox" id="lyrPseudo"><label for="lyrPseudo">Phân biệt giao lộ vs điểm uốn</label></div>
+          <div class="lrow"><input type="checkbox" id="lyrComp"><label for="lyrComp">Tô màu vùng liên thông (SCC/WCC)</label></div>
+          <div class="lrow"><input type="checkbox" id="lyrTiles"><label for="lyrTiles">Nền OSM online (cần mạng)</label></div>
+        </div>
+      </details>
+
+      <div class="snapwarn" id="snapwarn" role="status"></div>
+
+      <div class="compass" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24">
+          <polygon points="12,1 16,12 12,9.5 8,12" fill="#0f2a3b"/>
+          <polygon points="12,23 16,12 12,14.5 8,12" fill="#9fb2bf"/>
+          <circle cx="12" cy="12" r="2" fill="#0f6a66"/>
+        </svg>
+        <span>BẮC</span>
+      </div>
+
+      <div class="scalewrap" aria-hidden="true">
+        <div id="meterlbl">100 m</div>
+        <div id="meter"></div>
+      </div>
+
+      <div class="coordhud" id="coordhud">Di chuột trên bản đồ để xem tọa độ WGS-84 / VN-2000</div>
+
+      <div class="zoom" role="group" aria-label="Điều khiển khung nhìn">
+        <button type="button" id="plus" title="Phóng to" aria-label="Phóng to">＋</button>
+        <button type="button" id="minus" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+        <button type="button" id="fitRoute" title="Vừa tuyến hiện tại" aria-label="Vừa tuyến">◎</button>
+        <button type="button" id="home" title="Toàn khu vực" aria-label="Toàn khu vực">1×</button>
+      </div>
+    </div>
+
+    <nav class="playbar" aria-label="Trình phát thứ tự đỉnh chốt">
+      <b>Đỉnh chốt</b>
+      <div class="pgrp" role="group" aria-label="Chọn lớp đỉnh chốt">
+        <button type="button" id="off" aria-pressed="true">Ẩn</button>
+        <button type="button" id="dj" aria-pressed="false">Dijkstra</button>
+        <button type="button" id="ast" aria-pressed="false">A*</button>
+        <button type="button" id="bi" aria-pressed="false">Bi-Dj</button>
+      </div>
+      <button type="button" id="play">▶ Phát</button>
+      <input type="range" min="0" value="0" id="step" aria-label="Bước chốt đỉnh">
+      <select id="speed" aria-label="Tốc độ phát">
+        <option value="50">0.5×</option>
+        <option value="22" selected>1×</option>
+        <option value="7">3×</option>
+      </select>
+      <span id="count"></span>
+    </nav>
+
+    <footer class="mapfoot">
+      <div>
+        <span><span class="sw" style="background:#1565c0"></span>Dijkstra</span> ·
+        <span><span class="sw dash"></span>A*</span> ·
+        <span><span class="sw" style="background:#0f6a66"></span>Bi-Dj</span> ·
+        <span><span class="sw" style="background:#7b2cbf"></span>BFS</span> ·
+        <span><span class="sw" style="background:#c2185b"></span>Greedy/Manh.</span> ·
+        <span>→ Một chiều</span>
+      </div>
+      <div>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 · Phục vụ học tập</div>
+    </footer>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div class="ptabs" role="tablist" aria-label="Bảng thông tin">
+      <button type="button" role="tab" aria-selected="true" data-tab="route">Tìm đường</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="inspect">Tra cứu GIS</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="turns">Lộ trình</button>
+    </div>
+
+    <div class="pbody">
+      <!-- TAB 1: ROUTE -->
+      <div class="pane active" id="tab-route" role="tabpanel">
+        <form id="form">
+          <div class="abgrid">
+            <label style="color:#0a7468">A · Điểm đi<input id="s" type="number" min="0" required></label>
+            <button type="button" class="swapbtn" id="swap" title="Đảo chiều A ↔ B" aria-label="Đảo chiều">⇄</button>
+            <label style="color:#bf4625">B · Điểm đến<input id="t" type="number" min="0" required></label>
+          </div>
+          <button type="submit" class="findbtn">Tìm đường &amp; đối chiếu</button>
+        </form>
+        <p class="hint" id="hint">Nhấp bản đồ chọn lần lượt A và B; kéo để di chuyển; nhấp tên phố bên dưới để tìm nhanh.</p>
+
+        <div class="searchwrap">
+          <input type="text" id="streetSearch" placeholder="Tìm nhanh tên phố (vd: Mã Mây, Hàng Bạc)…" autocomplete="off" aria-label="Tìm tên phố">
+          <div class="searchdrop" id="searchDrop"></div>
+        </div>
+
+        <span class="sec-lbl">Đối chiếu thuật toán</span>
+        <table class="res">
+          <thead>
+            <tr><th>Thuật toán</th><th>Dài (m)</th><th>TG (s)</th><th>Chốt</th><th>ms</th></tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+
+        <output id="verdict" aria-live="polite"></output>
+
+        <div class="ovchecks">
+          <label><input type="checkbox" id="bfs"> BFS (ít cung)</label>
+          <label><input type="checkbox" id="chkGreedy"> Greedy (chỉ h)</label>
+          <label><input type="checkbox" id="chkManh"> A* Manhattan</label>
+        </div>
+        <p id="compare"></p>
+
+        <span class="sec-lbl">Tuyến tối ưu (Dijkstra)</span>
+        <p id="roads"></p>
+        <div id="coords"></div>
+
+        <div class="exportrow">
+          <button type="button" class="smbtn" id="expGeo">Xuất GeoJSON</button>
+          <button type="button" class="smbtn" id="expCsv">Xuất CSV</button>
+          <button type="button" class="smbtn" id="reset">Khôi phục</button>
+        </div>
+        <p class="hint" style="margin-top:8px">Số đỉnh chốt gồm cả đích nếu tới được. Thời gian chạy (ms) là đo trực tiếp trên trình duyệt (trung vị 5 lượt), chịu ảnh hưởng chi phí lượng giác Haversine.</p>
+      </div>
+
+      <!-- TAB 2: GIS INSPECTOR -->
+      <div class="pane" id="tab-inspect" role="tabpanel">
+        <div class="insbox" id="insNodeBox">
+          <h4>Thuộc tính nút (bảng Nút — HTTTKG-04B tr. 23)</h4>
+          <p class="hint" style="margin:0">Di chuột hoặc nhấp vào nút trên bản đồ để xem mã OSM, tọa độ WGS-84 / VN-2000 Hà Nội và danh sách chuỗi kề có dấu (+ vào, − ra).</p>
+        </div>
+        <div class="insbox" id="insEdgeBox">
+          <h4>Thuộc tính đoạn phố (bảng Chuỗi)</h4>
+          <p class="hint" style="margin:0">Nhấp gần giữa đoạn phố (hoặc bật "Chặn đường") để kiểm tra cấp đường, tốc độ maxspeed, một chiều ô tô/xe máy và lịch phố đi bộ.</p>
+        </div>
+        <div class="insbox">
+          <h4>Tổng quan bản trích OSM</h4>
+          <div class="kv" id="netSummary"></div>
+        </div>
+        <div class="insbox" id="voronoiBox" style="display:none">
+          <h4>Voronoi Euclid vs Vùng phục vụ mạng có hướng</h4>
+          <p class="hint" style="margin:0" id="voronoiText"></p>
+        </div>
+      </div>
+
+      <!-- TAB 3: TURN-BY-TURN & LEGS -->
+      <div class="pane" id="tab-turns" role="tabpanel">
+        <span class="sec-lbl" style="margin-top:0">Chỉ dẫn từng bước (theo góc hướng)</span>
+        <ul class="turnlist" id="turnlist"></ul>
+        <span class="sec-lbl">Chi tiết từng cung (đoạn)</span>
+        <div style="max-height:300px;overflow:auto">
+          <table class="res">
+            <thead><tr><th>Cung</th><th>Tên phố</th><th>Mét</th><th>Cộng dồn</th></tr></thead>
+            <tbody id="legs"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <aside id="lesson" aria-label="Slide trình chiếu">
+    <small id="pos"></small>
+    <h2 id="subject"></h2>
+    <div class="lkey" id="key"></div>
+    <p id="explain"></p>
+    <div class="lnav">
+      <button type="button" id="back">← Trước</button>
+      <button type="button" id="next" class="prim">Tiếp →</button>
+    </div>
+    <div class="slidehints">Phím tắt: ← / → chuyển trang · Space tiếp · F toàn màn hình · Esc về demo. Vẫn có thể phóng to/kéo bản đồ khi thuyết trình.</div>
+  </aside>
+</main>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const NET = window.NET;
+const N = NET.nodes;
+const E = NET.edges;
+const NM = NET.nodeMeta || [];
+const EM = NET.edgeMeta || [];
+const RESTRS = NET.restrictions || [];
+const CTX = NET.context || {b:[],p:[],f:[],pois:[]};
+const META = NET.meta || {bbox:[105.845,21.031,105.854,21.039], hwClasses:[]};
+const n = N.length;
+const rad = Math.PI / 180;
+const R_EARTH = 6371000.0;
+const WGS84_A = 6378137.0;
+const WGS84_F = 1.0 / 298.257223563;
+const WGS84_B = WGS84_A * (1.0 - WGS84_F);
+
+// Formatting (strictly Vietnamese comma decimal everywhere!)
+const fmt = (v, d=2) => Number.isFinite(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits:d, maximumFractionDigits:d}) : '—';
+const fmtInt = v => Math.round(v).toLocaleString('vi-VN');
+
+// Distances
+function distHav(i, j){
+  const [x,y] = N[i], [u,v] = N[j];
+  const dphi = (v-y)*rad, dlam = (u-x)*rad;
+  const a = Math.sin(dphi/2)**2 + Math.cos(y*rad)*Math.cos(v*rad)*Math.sin(dlam/2)**2;
+  return 2 * R_EARTH * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+function distWgs(i, j){
+  const [lon1,lat1] = N[i].map(v=>v*rad), [lon2,lat2] = N[j].map(v=>v*rad);
+  if(lon1===lon2 && lat1===lat2) return 0;
+  const U1 = Math.atan((1-WGS84_F)*Math.tan(lat1)), U2 = Math.atan((1-WGS84_F)*Math.tan(lat2));
+  const L = lon2-lon1, sinU1=Math.sin(U1), cosU1=Math.cos(U1), sinU2=Math.sin(U2), cosU2=Math.cos(U2);
+  let lam = L, sinSig=0, cosSig=0, sig=0, sinA=0, cos2A=0, cos2Sm=0;
+  for(let it=0; it<40; it++){
+    const sL=Math.sin(lam), cL=Math.cos(lam);
+    sinSig = Math.hypot(cosU2*sL, cosU1*sinU2 - sinU1*cosU2*cL);
+    if(sinSig===0) return 0;
+    cosSig = sinU1*sinU2 + cosU1*cosU2*cL;
+    sig = Math.atan2(sinSig, cosSig);
+    sinA = cosU1*cosU2*sL/sinSig;
+    cos2A = 1 - sinA*sinA;
+    cos2Sm = cos2A===0 ? 0 : cosSig - 2*sinU1*sinU2/cos2A;
+    const C = WGS84_F/16*cos2A*(4 + WGS84_F*(4-3*cos2A));
+    const prev = lam;
+    lam = L + (1-C)*WGS84_F*sinA*(sig + C*sinSig*(cos2Sm + C*cosSig*(-1+2*cos2Sm*cos2Sm)));
+    if(Math.abs(lam-prev)<1e-12) break;
+  }
+  const uSq = cos2A*(WGS84_A*WGS84_A - WGS84_B*WGS84_B)/(WGS84_B*WGS84_B);
+  const A = 1 + uSq/16384*(4096 + uSq*(-768 + uSq*(320-175*uSq)));
+  const B = uSq/1024*(256 + uSq*(-128 + uSq*(74-47*uSq)));
+  const dSig = B*sinSig*(cos2Sm + B/4*(cosSig*(-1+2*cos2Sm*cos2Sm) - B/6*cos2Sm*(-3+4*sinSig*sinSig)*(-3+4*cos2Sm*cos2Sm)));
+  return WGS84_B*A*(sig-dSig);
+}
+function wgsToVn2k(lonDeg, latDeg, k0=0.9999, lon0Deg=105.0){
+  const e2 = 2*WGS84_F - WGS84_F*WGS84_F, ep2 = e2/(1-e2);
+  const phi = latDeg*rad, lam = (lonDeg-lon0Deg)*rad;
+  const s=Math.sin(phi), c=Math.cos(phi), t=Math.tan(phi);
+  const Nv = WGS84_A/Math.sqrt(1-e2*s*s), T=t*t, C=ep2*c*c, A=c*lam;
+  const M = WGS84_A*((1-e2/4-3*e2**2/64-5*e2**3/256)*phi - (3*e2/8+3*e2**2/32+45*e2**3/1024)*Math.sin(2*phi)
+    + (15*e2**2/256+45*e2**3/1024)*Math.sin(4*phi) - (35*e2**3/3072)*Math.sin(6*phi));
+  const East = 500000 + k0*Nv*(A + (1-T+C)*A**3/6 + (5-18*T+T*T+72*C-58*ep2)*A**5/120);
+  const North = k0*(M + Nv*t*(A**2/2 + (5-T+9*C+4*C*C)*A**4/24 + (61-58*T+T*T+600*C-330*ep2)*A**6/720));
+  return [East, North];
+}
+function dist(i, j){ return distHav(i, j); }
+const LAT_COS = Math.cos(21.035*rad);
+function distManhattan(i, j){
+  const [x,y] = N[i], [u,v] = N[j];
+  return (Math.abs(v-y)*rad + Math.abs(u-x)*rad*LAT_COS) * R_EARTH;
+}
+
+// Backward-compatible default directed graph G (car, weekday, Haversine, no restrictions)
+const G = N.map(() => []);
+for(let e=0; e<E.length; e++){
+  const [i,j,name,one] = E[e];
+  const w = distHav(i, j);
+  G[i].push([j, w, name, e]);
+  if(!one) G[j].push([i, w, name, e]);
+}
+
+// App State
+const state = {
+  veh: 'car', day: 'weekday', crit: 'dist', model: 'dir', metric: 'hav',
+  blocked: new Set(), blockMode: false, voronoiOn: false,
+  s: 232, t: 404
+};
+
+// Build active graph according to state
+function buildActiveGraph(st=state){
+  const adj = N.map(()=>[]), radj = N.map(()=>[]);
+  const maxSpdMps = 60 / 3.6;
+  const distFn = st.metric==='wgs' ? distWgs : distHav;
+  const isTime = st.crit==='time';
+  let arcCount = 0;
+  for(let e=0; e<E.length; e++){
+    if(st.blocked.has(e)) continue;
+    const [u, v, name, oneCar] = E[e];
+    const em = EM[e];
+    if(st.day==='weekend' && em && em[6]===1) continue;
+    const lenM = st.metric==='wgs' ? (em ? em[10] : distWgs(u,v)) : distHav(u,v);
+    const spdKmh = em ? em[2] : 30;
+    const timeS = lenM / (spdKmh/3.6);
+    const w = isTime ? timeS : lenM;
+    const one = st.model==='undir' ? false : (st.veh==='moto' && em ? em[4]===1 : oneCar);
+    adj[u].push([v, w, name, e, lenM, timeS]);
+    radj[v].push([u, w, name, e, lenM, timeS]);
+    arcCount++;
+    if(!one){
+      adj[v].push([u, w, name, e, lenM, timeS]);
+      radj[u].push([v, w, name, e, lenM, timeS]);
+      arcCount++;
+    }
+  }
+  const forbid = new Set();
+  if(st.model==='restr'){
+    for(const r of RESTRS){
+      const [fu, vu, tu, , isCond, excMoto] = r;
+      if(isCond && st.day!=='weekend') continue;
+      if(excMoto && st.veh==='moto') continue;
+      forbid.add(fu+','+vu+','+tu);
+    }
+  }
+  return {adj, radj, arcCount, distFn, isTime, maxSpdMps, forbid};
+}
+
+// Binary Min-Heap Helper
+function makeHeap(){
+  const q = [];
+  const before = (a,b) => a[0]<b[0] || (a[0]===b[0] && a[1]<b[1]);
+  return {
+    get length(){ return q.length; },
+    peek(){ return q[0]; },
+    push(prio, id, extra){
+      let k = q.length;
+      const item = extra!==undefined ? [prio, id, extra] : [prio, id];
+      while(k && before(item, q[(k-1)>>1])){ q[k]=q[(k-1)>>1]; k=(k-1)>>1; }
+      q[k] = item;
+    },
+    pop(){
+      const top = q[0], last = q.pop();
+      if(q.length){
+        let k=0;
+        while(2*k+1<q.length){
+          let c=2*k+1;
+          if(c+1<q.length && before(q[c+1],q[c])) c++;
+          if(!before(q[c],last)) break;
+          q[k]=q[c]; k=c;
+        }
+        q[k]=last;
+      }
+      return top;
+    }
+  };
+}
+
+// Core solver (backward compatible signature solve(s, t, useAstar) uses default G & Haversine!)
+function solveWith(adj, s, t, hKind='none', metricFn=distHav, isTime=false, maxSpdMps=60/3.6){
+  if(s<0||s>=n||t<0||t>=n) return {distance:Infinity,count:0,order:[],path:[],edgeIds:[],lenM:Infinity,timeS:Infinity,pushes:0,relax:0};
+  const d = new Float64Array(n).fill(Infinity);
+  const prev = new Int32Array(n).fill(-1);
+  const prevE = new Int32Array(n).fill(-1);
+  const done = new Uint8Array(n);
+  const order = [];
+  let count=0, pushes=0, relax=0;
+  const hCache = hKind==='none' ? null : new Float64Array(n).fill(-1);
+  const hOf = i => {
+    if(!hCache) return 0;
+    if(hCache[i]>=0) return hCache[i];
+    const base = hKind==='manh' ? distManhattan(i, t) : metricFn(i, t);
+    const val = isTime ? base / maxSpdMps : base;
+    hCache[i] = val;
+    return val;
+  };
+  const q = makeHeap();
+  d[s] = 0;
+  q.push(hKind==='none'?0:hOf(s), s); pushes++;
+  while(q.length){
+    const u = q.pop()[1];
+    if(done[u]) continue;
+    done[u] = 1; order.push(u); count++;
+    if(u===t) break;
+    const du = d[u];
+    for(const ed of adj[u]){
+      const v=ed[0], w=ed[1];
+      if(done[v]) continue;
+      const nd = du + w;
+      if(nd < d[v]){
+        d[v] = nd; prev[v] = u; prevE[v] = ed[3] ?? -1; relax++;
+        const prio = hKind==='greedy' ? hOf(v) : (hKind==='none' ? nd : nd + hOf(v));
+        q.push(prio, v); pushes++;
+      }
+    }
+  }
+  const path=[], edgeIds=[];
+  let lenM=0, timeS=0;
+  if(done[t]){
+    for(let i=t; i!==-1; i=prev[i]){ path.push(i); if(prevE[i]!==-1) edgeIds.push(prevE[i]); }
+    path.reverse(); edgeIds.reverse();
+    for(let k=0; k<path.length-1; k++){
+      const u=path[k], v=path[k+1], eid=edgeIds[k];
+      const ed = adj[u].find(x=>x[0]===v && (eid===-1 || x[3]===eid)) || adj[u].find(x=>x[0]===v);
+      lenM += ed[4]!==undefined ? ed[4] : ed[1];
+      timeS += ed[5]!==undefined ? ed[5] : 0;
+    }
+  } else { lenM=Infinity; timeS=Infinity; }
+  return {distance:d[t], count, order, path, edgeIds, lenM, timeS, pushes, relax};
+}
+
+// Edge-based Dijkstra for Turn Restrictions
+function solveRestricted(adj, s, t, forbid){
+  if(s===t) return {distance:0,count:1,order:[s],path:[s],edgeIds:[],lenM:0,timeS:0,pushes:1,relax:0};
+  const key = (p,u) => p+','+u;
+  const distM = new Map([[key(-1,s), 0]]);
+  const prevM = new Map();
+  const doneM = new Set();
+  const settledNodes = new Set();
+  const order = [];
+  const q = makeHeap();
+  q.push(0, s, -1);
+  let pushes=1, relax=0, endK=null;
+  while(q.length){
+    const [du, u, pu] = q.pop();
+    const sk = key(pu, u);
+    if(doneM.has(sk)) continue;
+    doneM.add(sk);
+    if(!settledNodes.has(u)){ settledNodes.add(u); order.push(u); }
+    if(u===t){ endK = sk; break; }
+    for(const ed of adj[u]){
+      const v=ed[0], w=ed[1];
+      if(pu!==-1 && forbid.has(pu+','+u+','+v)) continue;
+      const nk = key(u, v), nd = du + w;
+      if(nd < (distM.get(nk) ?? Infinity)){
+        distM.set(nk, nd);
+        prevM.set(nk, [sk, ed[3], ed[4], ed[5]]);
+        q.push(nd, v, u); pushes++; relax++;
+      }
+    }
+  }
+  if(!endK) return {distance:Infinity,count:order.length,order,path:[],edgeIds:[],lenM:Infinity,timeS:Infinity,pushes,relax};
+  const path=[], edgeIds=[];
+  let lenM=0, timeS=0, cur=endK;
+  while(prevM.has(cur)){
+    const [pk, eid, lm, ts] = prevM.get(cur);
+    path.push(Number(cur.split(',')[1]));
+    edgeIds.push(eid);
+    lenM += lm; timeS += ts;
+    cur = pk;
+  }
+  path.push(s); path.reverse(); edgeIds.reverse();
+  return {distance:distM.get(endK), count:order.length, order, path, edgeIds, lenM, timeS, pushes, relax};
+}
+
+// Bidirectional Dijkstra
+function solveBiDj(adj, radj, s, t){
+  if(s===t) return {distance:0,count:1,order:[s],path:[s],edgeIds:[],lenM:0,timeS:0,pushes:1,relax:0};
+  const df = new Float64Array(n).fill(Infinity), db = new Float64Array(n).fill(Infinity);
+  const pf = new Int32Array(n).fill(-1), pb = new Int32Array(n).fill(-1);
+  const pef = new Int32Array(n).fill(-1), peb = new Int32Array(n).fill(-1);
+  const cf = new Uint8Array(n), cb = new Uint8Array(n);
+  const order = [], seenOrder = new Uint8Array(n);
+  const qf = makeHeap(), qb = makeHeap();
+  df[s]=0; db[t]=0; qf.push(0,s); qb.push(0,t);
+  let pushes=2, relax=0, best=Infinity, meet=-1;
+  while(qf.length && qb.length){
+    if(qf.peek()[0] + qb.peek()[0] >= best) break;
+    if(qf.peek()[0] <= qb.peek()[0]){
+      const [du, u] = qf.pop();
+      if(cf[u]) continue;
+      cf[u]=1;
+      if(!seenOrder[u]){ seenOrder[u]=1; order.push(u); }
+      if(cb[u] && df[u]+db[u]<best){ best=df[u]+db[u]; meet=u; }
+      for(const ed of adj[u]){
+        const v=ed[0], w=ed[1], nd=du+w;
+        if(nd < df[v]){
+          df[v]=nd; pf[v]=u; pef[v]=ed[3]; qf.push(nd,v); pushes++; relax++;
+          if(cb[v] && nd+db[v]<best){ best=nd+db[v]; meet=v; }
+        }
+      }
+    } else {
+      const [du, u] = qb.pop();
+      if(cb[u]) continue;
+      cb[u]=1;
+      if(!seenOrder[u]){ seenOrder[u]=1; order.push(u); }
+      if(cf[u] && df[u]+db[u]<best){ best=df[u]+db[u]; meet=u; }
+      for(const ed of radj[u]){
+        const v=ed[0], w=ed[1], nd=du+w;
+        if(nd < db[v]){
+          db[v]=nd; pb[v]=u; peb[v]=ed[3]; qb.push(nd,v); pushes++; relax++;
+          if(cf[v] && df[v]+nd<best){ best=df[v]+nd; meet=v; }
+        }
+      }
+    }
+  }
+  if(meet===-1 || !Number.isFinite(best)) return {distance:Infinity,count:order.length,order,path:[],edgeIds:[],lenM:Infinity,timeS:Infinity,pushes,relax};
+  const p1=[], e1=[];
+  for(let i=meet; i!==-1; i=pf[i]){ p1.push(i); if(pef[i]!==-1) e1.push(pef[i]); }
+  p1.reverse(); e1.reverse();
+  const p2=[], e2=[];
+  for(let i=meet; pb[i]!==-1; i=pb[i]){ p2.push(pb[i]); e2.push(peb[i]); }
+  const path = p1.concat(p2), edgeIds = e1.concat(e2);
+  let lenM=0, timeS=0;
+  for(let k=0; k<path.length-1; k++){
+    const u=path[k], v=path[k+1], eid=edgeIds[k];
+    const ed = adj[u].find(x=>x[0]===v && x[3]===eid) || adj[u].find(x=>x[0]===v);
+    lenM += ed[4]; timeS += ed[5];
+  }
+  return {distance:best, count:order.length, order, path, edgeIds, lenM, timeS, pushes, relax};
+}
+
+// BFS (unweighted minimum hops)
+function solveBfs(adj, s, t){
+  if(s===t) return {distance:0,count:1,order:[s],path:[s],edgeIds:[],lenM:0,timeS:0};
+  const prev = new Int32Array(n).fill(-1);
+  const prevE = new Int32Array(n).fill(-1);
+  const seen = new Uint8Array(n); seen[s]=1;
+  const q = [s]; let found=false;
+  for(const u of q){
+    if(u===t){ found=true; break; }
+    for(const ed of adj[u]){
+      const v=ed[0];
+      if(!seen[v]){ seen[v]=1; prev[v]=u; prevE[v]=ed[3]; q.push(v); }
+    }
+  }
+  if(!found) return {distance:Infinity,count:q.length,order:q,path:[],edgeIds:[],lenM:Infinity,timeS:Infinity};
+  const path=[], edgeIds=[];
+  for(let i=t; i!==-1; i=prev[i]){ path.push(i); if(prevE[i]!==-1) edgeIds.push(prevE[i]); }
+  path.reverse(); edgeIds.reverse();
+  let lenM=0, timeS=0;
+  for(let k=0; k<path.length-1; k++){
+    const u=path[k], v=path[k+1], eid=edgeIds[k];
+    const ed = adj[u].find(x=>x[0]===v && x[3]===eid) || adj[u].find(x=>x[0]===v);
+    lenM += ed[4]; timeS += ed[5];
+  }
+  return {distance:lenM, count:q.length, order:q, path, edgeIds, lenM, timeS};
+}
+
+// Public backward-compatible solve(s, t, useAstar) for check.py & all.py!
+function solve(s, t, useAstar=false){
+  return solveWith(G, s, t, useAstar?'hav':'none', distHav, false, 60/3.6);
+}
+window.solve = solve;
+
+// Coordinate projection to SVG 840x500
+const [MINLON, MINLAT, MAXLON, MAXLAT] = META.bbox;
+const cx = (MINLON + MAXLON) / 2, cy = (MINLAT + MAXLAT) / 2;
+const cCos = Math.cos(cy * rad);
+const kScale = Math.min(770 / ((MAXLON - MINLON) * cCos), 430 / (MAXLAT - MINLAT));
+const toSvg = (lon, lat) => [420 + (lon - cx) * cCos * kScale, 250 - (lat - cy) * kScale];
+const fromSvg = (sx, sy) => [cx + (sx - 420) / (cCos * kScale), cy - (sy - 250) / kScale];
+const toSvgQ = (qx, qy) => toSvg(MINLON + qx/10000*(MAXLON-MINLON), MINLAT + qy/10000*(MAXLAT-MINLAT));
+const P = N.map(([x,y]) => toSvg(x, y));
+
+// Highway visual styling (clean cartographic hierarchy)
+const HW_STYLE = {
+  primary:      {w:4.4, c:'#e6a84f', bd:'#b47a27'},
+  primary_link: {w:3.2, c:'#e6a84f', bd:'#b47a27'},
+  secondary:    {w:3.8, c:'#f0c975', bd:'#b7913e'},
+  secondary_link:{w:2.8,c:'#f0c975', bd:'#b7913e'},
+  tertiary:     {w:3.0, c:'#b2c4cf', bd:'#7b91a0'},
+  tertiary_link:{w:2.5, c:'#b2c4cf', bd:'#7b91a0'},
+  residential:  {w:2.2, c:'#9fb2bf', bd:'#788e9c'},
+  unclassified: {w:2.2, c:'#9fb2bf', bd:'#788e9c'},
+  living_street:{w:2.0, c:'#a9c4bc', bd:'#6d9488'},
+};
+const COMP_COLORS = ['#0f6a66','#d95f02','#1565c0','#7b2cbf','#c2185b','#2e7d32','#8d6e63','#546e7a'];
+
+// Street unique name -> representative edge/nodes for search
+const streetIndex = new Map();
+for(let e=0; e<E.length; e++){
+  const nm = E[e][2];
+  if(!nm || nm==='Đường chưa có tên') continue;
+  if(!streetIndex.has(nm)) streetIndex.set(nm, []);
+  streetIndex.get(nm).push(e);
+}
+const streetNames = [...streetIndex.keys()].sort((a,b)=>a.localeCompare(b,'vi'));
+
+// Key street label placements (compute longest segment per street name, anti-overlap at render)
+const labelCandidates = [];
+for(const [nm, eids] of streetIndex.entries()){
+  let bestE = eids[0], bestLen = -1;
+  for(const e of eids){
+    const l = Math.hypot(P[E[e][1]][0]-P[E[e][0]][0], P[E[e][1]][1]-P[E[e][0]][1]);
+    if(l > bestLen){ bestLen=l; bestE=e; }
+  }
+  const [u,v] = E[bestE];
+  const mx=(P[u][0]+P[v][0])/2, my=(P[u][1]+P[v][1])/2;
+  let ang = Math.atan2(P[v][1]-P[u][1], P[v][0]-P[u][0]) / rad;
+  if(ang>90) ang-=180; if(ang<-90) ang+=180;
+  const hw = EM[bestE] ? META.hwClasses[EM[bestE][1]] : 'residential';
+  const prio = {primary:4, secondary:3, tertiary:2, residential:1, living_street:1}[hw] || 1;
+  labelCandidates.push({nm: nm.replace(/^Phố /,''), full:nm, x:mx, y:my, ang, len:bestLen, prio});
+}
+labelCandidates.sort((a,b)=>b.prio-a.prio || b.len-a.len);
+
+// Voronoi landmarks (matching analyze.py!)
+const VOR_TARGETS = [
+  ['Tây Bắc', 105.8470, 21.0372, '#0f6a66'],
+  ['Đông Bắc', 105.8528, 21.0365, '#1565c0'],
+  ['Phía Nam', 105.8505, 21.0322, '#d95f02'],
+];
+const vorFac = VOR_TARGETS.map(([lbl, lx, ly, col]) => {
+  let best=0, bd=Infinity;
+  for(let i=0;i<n;i++){
+    if(NM[i] && NM[i][6]!==0) continue;
+    const d=Math.hypot((N[i][0]-lx)*cCos, N[i][1]-ly);
+    if(d<bd){ bd=d; best=i; }
+  }
+  return {lbl, node:best, col};
+});
+function computeVoronoiStats(){
+  const {adj} = buildActiveGraph(state);
+  const fNodes = vorFac.map(f=>f.node);
+  const dMaps = fNodes.map(src => {
+    const d = new Float64Array(n).fill(Infinity);
+    d[src]=0; const q=makeHeap(); q.push(0,src);
+    while(q.length){
+      const [du,u]=q.pop(); if(du>d[u]) continue;
+      for(const ed of adj[u]){ const v=ed[0], nd=du+ed[1]; if(nd<d[v]){ d[v]=nd; q.push(nd,v); } }
+    }
+    return d;
+  });
+  let diff=0, reach=0;
+  const assignDir = new Int8Array(n).fill(-1);
+  const assignEuc = new Int8Array(n).fill(-1);
+  for(let i=0;i<n;i++){
+    let ae=0, de=Infinity;
+    for(let k=0;k<3;k++){ const dd=distHav(i,fNodes[k]); if(dd<de){de=dd; ae=k;} }
+    assignEuc[i]=ae;
+    let ad=-1, dd=Infinity;
+    for(let k=0;k<3;k++){ if(dMaps[k][i]<dd){dd=dMaps[k][i]; ad=k;} }
+    assignDir[i]=ad;
+    if(ad!==-1){ reach++; if(ad!==ae) diff++; }
+  }
+  return {assignDir, assignEuc, diff, reach, pct: reach?(diff/reach*100):0};
+}
+
+// Viewport & Canvas Base Map
+const svg = $('map'), canvas = $('basemap'), ctx2d = canvas.getContext('2d');
+let z = 1, center = [420, 250], vb = [0, 0, 840, 500];
+let tileCache = new Map();
+
+function clampCenter(cxv, cyv, zv){
+  const hw = 420 / zv, hh = 250 / zv;
+  const minX = hw - 30, maxX = 840 - hw + 30;
+  const minY = hh - 30, maxY = 500 - hh + 30;
+  if(zv <= 1) return [420, 250];
+  return [
+    Math.min(Math.max(cxv, minX), maxX),
+    Math.min(Math.max(cyv, minY), maxY)
+  ];
+}
+
+function lonLatToTile(lon, lat, tz){
+  const x = (lon + 180) / 360 * Math.pow(2, tz);
+  const r = lat * rad;
+  const y = (1 - Math.log(Math.tan(r) + 1/Math.cos(r)) / Math.PI) / 2 * Math.pow(2, tz);
+  return [x, y];
+}
+function tileToLonLat(x, y, tz){
+  const lon = x / Math.pow(2, tz) * 360 - 180;
+  const nn = Math.PI - 2 * Math.PI * y / Math.pow(2, tz);
+  const lat = Math.atan(0.5 * (Math.exp(nn) - Math.exp(-nn))) / rad;
+  return [lon, lat];
+}
+
+function renderCanvas(){
+  const rect = $('stage').getBoundingClientRect();
+  if(rect.width < 10 || rect.height < 10) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(canvas.width !== Math.round(rect.width*dpr) || canvas.height !== Math.round(rect.height*dpr)){
+    canvas.width = Math.round(rect.width*dpr);
+    canvas.height = Math.round(rect.height*dpr);
+  }
+  ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx2d.clearRect(0, 0, rect.width, rect.height);
+  ctx2d.fillStyle = '#edf1f3';
+  ctx2d.fillRect(0, 0, rect.width, rect.height);
+
+  // Match SVG preserveAspectRatio="xMidYMid meet"
+  const sx = rect.width / vb[2], sy = rect.height / vb[3];
+  const sc = Math.min(sx, sy);
+  const ox = (rect.width - vb[2]*sc)/2 - vb[0]*sc;
+  const oy = (rect.height - vb[3]*sc)/2 - vb[1]*sc;
+  const mapX = px => ox + px * sc;
+  const mapY = py => oy + py * sc;
+
+  // Optional online OSM tiles (strictly OFF by default!)
+  if($('lyrTiles').checked){
+    const tz = Math.min(18, Math.max(15, Math.round(16 + Math.log2(z))));
+    const [blon, blat] = fromSvg(vb[0], vb[1]+vb[3]);
+    const [tlon, tlat] = fromSvg(vb[0]+vb[2], vb[1]);
+    const [x0, y0] = lonLatToTile(blon, tlat, tz);
+    const [x1, y1] = lonLatToTile(tlon, blat, tz);
+    for(let tx=Math.floor(x0); tx<=Math.floor(x1); tx++){
+      for(let ty=Math.floor(y0); ty<=Math.floor(y1); ty++){
+        const tk = `${tz}/${tx}/${ty}`;
+        let img = tileCache.get(tk);
+        if(!img){
+          img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => renderCanvas();
+          img.onerror = () => { img.failed = true; };
+          img.src = `https://tile.openstreetmap.org/${tz}/${tx}/${ty}.png`;
+          tileCache.set(tk, img);
+        }
+        if(img.complete && !img.failed && img.naturalWidth > 0){
+          const [wLon, nLat] = tileToLonLat(tx, ty, tz);
+          const [eLon, sLat] = tileToLonLat(tx+1, ty+1, tz);
+          const [px0, py0] = toSvg(wLon, nLat);
+          const [px1, py1] = toSvg(eLon, sLat);
+          ctx2d.globalAlpha = 0.55;
+          ctx2d.drawImage(img, mapX(px0), mapY(py0), (px1-px0)*sc, (py1-py0)*sc);
+          ctx2d.globalAlpha = 1;
+        }
+      }
+    }
+  }
+
+  // Offline Cartographic Context (parks, buildings, footways)
+  if($('lyrCtx').checked && !$('lyrTiles').checked){
+    // Parks
+    ctx2d.fillStyle = '#d3e9d6';
+    ctx2d.strokeStyle = '#a8cfa9';
+    ctx2d.lineWidth = 0.6;
+    for(const poly of CTX.p){
+      ctx2d.beginPath();
+      for(let k=0; k<poly.length; k+=2){
+        const [px, py] = toSvgQ(poly[k], poly[k+1]);
+        if(k===0) ctx2d.moveTo(mapX(px), mapY(py));
+        else ctx2d.lineTo(mapX(px), mapY(py));
+      }
+      ctx2d.closePath(); ctx2d.fill(); ctx2d.stroke();
+    }
+    // Buildings (6,829 footprints — ultra crisp on Canvas!)
+    ctx2d.fillStyle = '#e0e5e9';
+    ctx2d.strokeStyle = '#cfd7dd';
+    ctx2d.lineWidth = 0.4;
+    ctx2d.beginPath();
+    for(const poly of CTX.b){
+      for(let k=0; k<poly.length; k+=2){
+        const [px, py] = toSvgQ(poly[k], poly[k+1]);
+        if(k===0) ctx2d.moveTo(mapX(px), mapY(py));
+        else ctx2d.lineTo(mapX(px), mapY(py));
+      }
+      ctx2d.closePath();
+    }
+    ctx2d.fill();
+    if(z >= 1.5) ctx2d.stroke();
+
+    // Footways
+    ctx2d.strokeStyle = '#cbd5db';
+    ctx2d.lineWidth = 0.7;
+    ctx2d.setLineDash([2, 2]);
+    ctx2d.beginPath();
+    for(const line of CTX.f){
+      for(let k=0; k<line.length; k+=2){
+        const [px, py] = toSvgQ(line[k], line[k+1]);
+        if(k===0) ctx2d.moveTo(mapX(px), mapY(py));
+        else ctx2d.lineTo(mapX(px), mapY(py));
+      }
+    }
+    ctx2d.stroke();
+    ctx2d.setLineDash([]);
+  }
+
+  // Optional Euclidean Voronoi shading
+  if(state.voronoiOn){
+    const stepPx = 10;
+    const fSvg = vorFac.map(f=>({p:P[f.node], col:f.col, node:f.node}));
+    for(let yy=0; yy<rect.height; yy+=stepPx){
+      for(let xx=0; xx<rect.width; xx+=stepPx){
+        const sxv = (xx - ox)/sc, syv = (yy - oy)/sc;
+        const [lon, lat] = fromSvg(sxv, syv);
+        if(lon<MINLON||lon>MAXLON||lat<MINLAT||lat>MAXLAT) continue;
+        let bi=0, bd=Infinity;
+        for(let k=0;k<3;k++){
+          const fn = N[fSvg[k].node];
+          const dd = (lon-fn[0])*cCos*(lon-fn[0])*cCos + (lat-fn[1])*(lat-fn[1]);
+          if(dd<bd){ bd=dd; bi=k; }
+        }
+        ctx2d.fillStyle = fSvg[bi].col + '18';
+        ctx2d.fillRect(xx, yy, stepPx, stepPx);
+      }
+    }
+  }
+
+  // Optional WGS-84 Graticule
+  if($('lyrGrid').checked){
+    ctx2d.strokeStyle = 'rgba(15,42,59,0.22)';
+    ctx2d.lineWidth = 0.8;
+    ctx2d.font = '10px Consolas, monospace';
+    ctx2d.fillStyle = '#0f2a3b';
+    for(let lon=105.846; lon<=105.854; lon+=0.002){
+      const [px, py0] = toSvg(lon, MAXLAT), [, py1] = toSvg(lon, MINLAT);
+      const gx = mapX(px);
+      ctx2d.beginPath(); ctx2d.moveTo(gx, 0); ctx2d.lineTo(gx, rect.height); ctx2d.stroke();
+      ctx2d.fillText(lon.toFixed(3).replace('.',',')+'°Đ', gx+3, 14);
+    }
+    for(let lat=21.032; lat<=21.039; lat+=0.002){
+      const [px0, py] = toSvg(MINLON, lat);
+      const gy = mapY(py);
+      ctx2d.beginPath(); ctx2d.moveTo(0, gy); ctx2d.lineTo(rect.width, gy); ctx2d.stroke();
+      ctx2d.fillText(lat.toFixed(3).replace('.',',')+'°B', 4, gy-3);
+    }
+  }
+}
+
+// Build Base SVG Layers
+svg.innerHTML = '<g id="gRoads"></g><g id="gArrows"></g><g id="gNodes"></g><g id="gLabels" pointer-events="none"></g><g id="gVoronoi" pointer-events="none"></g><g id="visited" pointer-events="none"></g><g id="gRoute" pointer-events="none"></g><g id="gHover" pointer-events="none"></g>';
+
+function drawNetwork(){
+  const gr = $('gRoads'), ga = $('gArrows'), gn = $('gNodes');
+  const inv = 1 / Math.sqrt(z);
+  let rHtml = '', aHtml = '';
+  for(let e=0; e<E.length; e++){
+    const [u, v, nm, oneCar] = E[e];
+    const em = EM[e];
+    const hw = em ? META.hwClasses[em[1]] : 'residential';
+    const st = HW_STYLE[hw] || HW_STYLE.residential;
+    const isBlocked = state.blocked.has(e);
+    const isWkClosed = state.day==='weekend' && em && em[6]===1;
+    const one = state.model==='undir' ? false : (state.veh==='moto' && em ? em[4]===1 : oneCar);
+    const [x1,y1] = P[u], [x2,y2] = P[v];
+    const segPx = Math.hypot(x2-x1, y2-y1);
+    const sw = st.w * inv;
+    if(isBlocked){
+      rHtml += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c62828" stroke-width="${sw*1.25}" stroke-dasharray="${5*inv} ${3*inv}"/>`;
+    } else if(isWkClosed){
+      rHtml += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d95f02" stroke-width="${sw*1.1}" stroke-dasharray="${4*inv} ${3*inv}" opacity=".75"/>`;
+    } else {
+      rHtml += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${st.bd}" stroke-width="${sw+0.9*inv}" stroke-linecap="round" opacity=".55"/>`;
+      rHtml += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${st.c}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    }
+    if($('lyrArrows').checked && one && !isBlocked && !isWkClosed && segPx * z > 18){
+      const mx=(x1+x2)/2, my=(y1+y2)/2, ang=Math.atan2(y2-y1,x2-x1)/rad;
+      const scA = Math.max(0.55, 1/Math.pow(z,0.55));
+      aHtml += `<path fill="#1f3b4d" opacity=".88" transform="translate(${mx},${my}) rotate(${ang}) scale(${scA})" d="M-3.5 -2.8L4.2 0L-3.5 2.8Z"/>`;
+    }
+  }
+  gr.innerHTML = rHtml;
+  ga.innerHTML = aHtml;
+
+  // Nodes
+  const showPseudo = $('lyrPseudo').checked;
+  const showComp = $('lyrComp').checked;
+  let nHtml = '';
+  const rBase = (showPseudo || showComp ? 2.5 : 1.45) / Math.pow(z, 0.65);
+  for(let i=0; i<n; i++){
+    const nm = NM[i];
+    let col = '#4a6578', radN = rBase;
+    if(showComp && nm){
+      col = nm[5]!==0 ? '#c62828' : (nm[6]===0 ? '#0f6a66' : '#d95f02');
+      radN = rBase * (nm[5]!==0||nm[6]!==0 ? 1.35 : 0.95);
+    } else if(showPseudo && nm){
+      if(nm[3] >= 3){ col = '#0f2a3b'; radN = rBase * 1.45; }
+      else if(nm[4] === 1){ col = '#90a4ae'; radN = rBase * 0.85; }
+      else if(nm[4] === 2){ col = '#7b2cbf'; radN = rBase * 1.1; }
+      else { col = '#d95f02'; radN = rBase * 1.15; }
+    }
+    nHtml += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${radN}" fill="${col}" opacity="${showPseudo||showComp?.9:.75}"><title>Nút ${i}</title></circle>`;
+  }
+  gn.innerHTML = nHtml;
+  drawLabels();
+  drawVoronoiOverlay();
+}
+
+function drawLabels(){
+  const gl = $('gLabels');
+  if(!$('lyrLabels').checked){ gl.innerHTML=''; return; }
+  const placed = [];
+  let html = '';
+  const fSize = Math.max(5.5, 9.2 / Math.pow(z, 0.62));
+  const maxShow = z >= 2.2 ? 60 : (z >= 1.4 ? 32 : 16);
+  let shown = 0;
+  for(const lc of labelCandidates){
+    if(shown >= maxShow) break;
+    if(lc.x < vb[0]-30 || lc.x > vb[0]+vb[2]+30 || lc.y < vb[1]-20 || lc.y > vb[1]+vb[3]+20) continue;
+    const bw = lc.nm.length * fSize * 0.54 + 6/z, bh = fSize * 1.3 + 4/z;
+    if(placed.some(b => Math.abs(b.x-lc.x)<(b.w+bw)/2 && Math.abs(b.y-lc.y)<(b.h+bh)/2)) continue;
+    placed.push({x:lc.x, y:lc.y, w:bw, h:bh});
+    html += `<text x="${lc.x}" y="${lc.y}" font-size="${fSize}" font-weight="600" fill="#1b3446" text-anchor="middle" dominant-baseline="middle" stroke="#ffffff" stroke-width="${2.2/Math.pow(z,0.65)}" paint-order="stroke" transform="rotate(${lc.ang} ${lc.x} ${lc.y})" opacity=".92">${lc.nm}</text>`;
+    shown++;
+  }
+  // Notable POIs when zoomed or medium
+  if(z >= 1.25){
+    for(const [lx, ly, kind, name] of CTX.pois){
+      if(kind==='quarter'||kind==='suburb') continue;
+      const [px, py] = toSvg(lx, ly);
+      if(px<vb[0]||px>vb[0]+vb[2]||py<vb[1]||py>vb[1]+vb[3]) continue;
+      html += `<circle cx="${px}" cy="${py}" r="${2.5/Math.pow(z,0.6)}" fill="#b45309" stroke="#fff" stroke-width="${0.8/Math.pow(z,0.6)}"/>`;
+      html += `<text x="${px}" y="${py-5/Math.pow(z,0.6)}" font-size="${fSize*0.82}" font-style="italic" fill="#7c2d12" text-anchor="middle" stroke="#fff" stroke-width="${1.8/Math.pow(z,0.65)}" paint-order="stroke">${name}</text>`;
+    }
+  }
+  gl.innerHTML = html;
+}
+
+function drawVoronoiOverlay(){
+  const gv = $('gVoronoi'), box = $('voronoiBox');
+  if(!state.voronoiOn){ gv.innerHTML=''; box.style.display='none'; return; }
+  const vs = computeVoronoiStats();
+  const inv = 1/Math.pow(z, 0.55);
+  let html = '';
+  for(let i=0;i<n;i++){
+    const ad = vs.assignDir[i];
+    const col = ad===-1 ? '#999' : vorFac[ad].col;
+    const mismatch = ad!==-1 && ad!==vs.assignEuc[i];
+    html += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${(mismatch?4.4:2.8)*inv}" fill="${col}" stroke="${mismatch?'#111':'none'}" stroke-width="${1.1*inv}" opacity=".88"/>`;
+  }
+  for(const f of vorFac){
+    const [px,py] = P[f.node];
+    html += `<g transform="translate(${px},${py}) scale(${inv})"><rect x="-8" y="-8" width="16" height="16" rx="4" fill="${f.col}" stroke="#fff" stroke-width="2"/><text fill="#fff" font-size="9" font-weight="700" text-anchor="middle" y="3">★</text></g>`;
+  }
+  gv.innerHTML = html;
+  box.style.display = 'block';
+  $('voronoiText').textContent = `Từ 3 tâm (Tây Bắc, Đông Bắc, Phía Nam): ${vs.diff} / ${vs.reach} nút (${fmt(vs.pct,2)}%) đổi cơ sở gần nhất khi xét mạng đường có hướng thay vì đường chim bay Euclid (vòng viền đen).`;
+}
+
+// Dynamic Scale Bar (content-box fixed!) & Zoom
+function updateScaleBar(){
+  const ctm = svg.getScreenCTM();
+  if(!ctm) return;
+  const pxPerSvg = ctm.a;
+  const pxPerMeter = pxPerSvg * kScale / (R_EARTH * rad);
+  const candidates = [20, 50, 100, 200, 500];
+  let best = 100;
+  for(const m of candidates){
+    const w = m * pxPerMeter;
+    if(w >= 46 && w <= 145) { best = m; break; }
+    best = m;
+  }
+  $('meter').style.width = Math.max(24, Math.min(180, best * pxPerMeter)) + 'px';
+  $('meterlbl').textContent = best + ' m';
+}
+
+function zoom(v, focus=center){
+  z = Math.max(1, Math.min(5, v));
+  center = clampCenter(focus[0], focus[1], z);
+  vb = [center[0]-420/z, center[1]-250/z, 840/z, 500/z];
+  svg.setAttribute('viewBox', vb.join(' '));
+  drawNetwork();
+  if(current) renderRouteAndVisited();
+  renderCanvas();
+  updateScaleBar();
+}
+window.addEventListener('resize', () => { renderCanvas(); updateScaleBar(); });
+
+function fitToNodes(nodeIds){
+  if(!nodeIds.length) return zoom(1);
+  let minX=Infinity, maxX=-Infinity, minY=Infinity, maxY=-Infinity;
+  for(const i of nodeIds){
+    minX=Math.min(minX,P[i][0]); maxX=Math.max(maxX,P[i][0]);
+    minY=Math.min(minY,P[i][1]); maxY=Math.max(maxY,P[i][1]);
+  }
+  const pad = 42;
+  const w = Math.max(60, maxX-minX+pad*2), h = Math.max(40, maxY-minY+pad*2);
+  const zv = Math.min(4.2, Math.max(1, Math.min(840/w, 500/h)));
+  zoom(zv, [(minX+maxX)/2, (minY+maxY)/2]);
+}
+
+// Drag-to-pan + click disambiguation
+let dragging=false, dragMoved=false, dragStartClient=[0,0], dragStartCenter=[420,250];
+svg.addEventListener('pointerdown', e => {
+  if(e.button!==0) return;
+  dragging=true; dragMoved=false;
+  dragStartClient=[e.clientX, e.clientY];
+  dragStartCenter=[...center];
+  svg.setPointerCapture(e.pointerId);
+});
+svg.addEventListener('pointermove', e => {
+  const ctm = svg.getScreenCTM();
+  if(!ctm) return;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+  if(dragging && !state.blockMode){
+    const dx = e.clientX - dragStartClient[0], dy = e.clientY - dragStartClient[1];
+    if(Math.hypot(dx, dy) > 5){
+      dragMoved=true; svg.classList.add('panning');
+      const sx = vb[2] / svg.getBoundingClientRect().width;
+      const sy = vb[3] / svg.getBoundingClientRect().height;
+      const sc = Math.max(sx, sy);
+      center = clampCenter(dragStartCenter[0] - dx*sc, dragStartCenter[1] - dy*sc, z);
+      vb = [center[0]-420/z, center[1]-250/z, 840/z, 500/z];
+      svg.setAttribute('viewBox', vb.join(' '));
+      renderCanvas(); drawLabels();
+    }
+    return;
+  }
+  const [lon, lat] = fromSvg(pt.x, pt.y);
+  const [ve, vn] = wgsToVn2k(lon, lat);
+  $('coordhud').textContent = `WGS-84: ${lat.toFixed(5).replace('.',',')}°B, ${lon.toFixed(5).replace('.',',')}°Đ  |  VN-2000 3° HN: B=${fmt(vn,1)} m, Đ=${fmt(ve,1)} m`;
+  // Hover snap ring
+  const near = nearestNode(pt.x, pt.y);
+  const inv = 1/Math.pow(z, 0.6);
+  $('gHover').innerHTML = `<circle cx="${P[near.i][0]}" cy="${P[near.i][1]}" r="${7*inv}" fill="none" stroke="#0f6a66" stroke-width="${1.6*inv}" stroke-dasharray="${3*inv} ${2*inv}"/>`;
+});
+svg.addEventListener('pointerup', e => {
+  svg.classList.remove('panning');
+  if(!dragging) return;
+  dragging=false;
+  if(dragMoved) return;
+  if(e.target.closest('button')) return;
+  const ctm = svg.getScreenCTM();
+  if(!ctm) return;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+  if(state.blockMode){
+    const ne = nearestEdge(pt.x, pt.y);
+    if(ne.e !== -1 && ne.distPx * z < 20){
+      if(state.blocked.has(ne.e)) state.blocked.delete(ne.e);
+      else state.blocked.add(ne.e);
+      updateBlockUi();
+      inspectEdge(ne.e);
+      run(state.s, state.t);
+    }
+    return;
+  }
+  const near = nearestNode(pt.x, pt.y);
+  const distM = near.distSvg / kScale * (R_EARTH * rad);
+  if(distM > 35){
+    const sw = $('snapwarn');
+    sw.textContent = `Điểm nhấp cách nút gần nhất (${near.i}) khoảng ${fmt(distM,0)} m.`;
+    sw.style.display = 'block';
+    clearTimeout(sw._t);
+    sw._t = setTimeout(()=>{ sw.style.display='none'; }, 2800);
+  }
+  inspectNode(near.i);
+  const ne = nearestEdge(pt.x, pt.y);
+  if(ne.e !== -1) inspectEdge(ne.e);
+  if(pos >= 0) return; // in presentation mode, clicking inspects without breaking slide pair
+  if(pending){
+    run(+$('s').value, near.i);
+  } else {
+    current=null; pending=true; stopPlay();
+    $('s').value=near.i; $('t').value='';
+    $('cases').value='';
+    $('gRoute').innerHTML = pin(near.i, 'A', '#0a7468');
+    $('visited').innerHTML = '';
+    $('hint').textContent = `Đã chọn A = nút ${near.i}. Nhấp vị trí tiếp theo để chọn điểm đến B.`;
+    $('results').innerHTML = '';
+    $('verdict').textContent = 'Đang chờ chọn điểm đến B…';
+    $('verdict').className = '';
+    $('roads').textContent = ''; $('legs').innerHTML=''; $('turnlist').innerHTML=''; $('coords').textContent='';
+    setLayerControlsDisabled(true);
+  }
+});
+svg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const ctm = svg.getScreenCTM();
+  if(!ctm) return;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+  zoom(z * (e.deltaY < 0 ? 1.28 : 1/1.28), [pt.x, pt.y]);
+}, {passive:false});
+
+function nearestNode(sx, sy){
+  let best=0, bd=Infinity;
+  for(let i=0;i<n;i++){
+    const d=Math.hypot(P[i][0]-sx, P[i][1]-sy);
+    if(d<bd){ bd=d; best=i; }
+  }
+  return {i:best, distSvg:bd};
+}
+function nearestEdge(sx, sy){
+  let best=-1, bd=Infinity;
+  for(let e=0;e<E.length;e++){
+    const [x1,y1]=P[E[e][0]], [x2,y2]=P[E[e][1]];
+    const dx=x2-x1, dy=y2-y1, l2=dx*dx+dy*dy;
+    const t = l2===0 ? 0 : Math.max(0, Math.min(1, ((sx-x1)*dx+(sy-y1)*dy)/l2));
+    const d = Math.hypot(sx-(x1+t*dx), sy-(y1+t*dy));
+    if(d<bd){ bd=d; best=e; }
+  }
+  return {e:best, distPx:bd};
+}
+
+// GIS Inspector
+function inspectNode(i){
+  const nm = NM[i] || ['—',0,0,0,0,0,0];
+  const [lon, lat] = N[i];
+  const [ve, vn] = wgsToVn2k(lon, lat);
+  const pLabels = ['Nút giao / đầu mút','Điểm uốn thuần túy (pseudo)','Nối đổi way cùng thuộc tính','Đổi thuộc tính trên đường'];
+  const signed = [];
+  for(let e=0;e<E.length;e++){
+    const [u,v,,one]=E[e], cid=e+1;
+    if(u===i) signed.push(`<span class="badge one">−${cid}</span>`);
+    if(v===i) signed.push(`<span class="badge two">+${cid}</span>`);
+    if(!one){
+      if(v===i) signed.push(`<span class="badge one">−${cid}</span>`);
+      if(u===i) signed.push(`<span class="badge two">+${cid}</span>`);
+    }
+  }
+  $('insNodeBox').innerHTML = `<h4>Nút #${i} · OSM ID <span class="mono">${nm[0]}</span></h4>
+    <div class="kv">
+      <span>WGS-84</span><span class="mono">${lat.toFixed(6)}°B, ${lon.toFixed(6)}°Đ</span>
+      <span>VN-2000 3° HN</span><span class="mono">B=${fmt(vn,2)}, Đ=${fmt(ve,2)} m</span>
+      <span>Bậc (vào/ra/vô)</span><span>${nm[1]} / ${nm[2]} / ${nm[3]}</span>
+      <span>Phân loại</span><span>${pLabels[nm[4]] || '—'}</span>
+      <span>Liên thông</span><span>WCC #${nm[5]} · SCC #${nm[6]}</span>
+      <span>Chuỗi kề (±ID)</span><span>${signed.join('') || '—'}</span>
+    </div>`;
+}
+function inspectEdge(e){
+  const [u,v,name,oneCar] = E[e];
+  const em = EM[e] || ['—',0,30,0,1,0,0,0,0,distHav(u,v),distWgs(u,v)];
+  const hw = META.hwClasses[em[1]] || '—';
+  $('insEdgeBox').innerHTML = `<h4>Chuỗi #${e+1} · ${name}</h4>
+    <div class="kv">
+      <span>OSM Way ID</span><span class="mono">${em[0]}</span>
+      <span>Đầu → Cuối</span><span>Nút ${u} → Nút ${v}</span>
+      <span>Cấp đường</span><span class="mono">${hw}</span>
+      <span>Ô tô / Xe máy</span><span>${oneCar?'<span class="badge one">1 chiều</span>':'<span class="badge two">2 chiều</span>'} / ${em[4]?'<span class="badge one">1 chiều</span>':'<span class="badge two">2 chiều</span>'}</span>
+      <span>Phố đi bộ T6–CN</span><span>${em[6]?'<span class="badge wk">Có cấm xe</span>':'Không'}</span>
+      <span>Tốc độ</span><span>${em[2]} km/h ${em[3]?'(thẻ OSM)':'(mặc định)'}</span>
+      <span>Cao độ</span><span>layer=${em[7]}${em[8]?' · Cầu':''}</span>
+      <span>Haversine</span><span>${fmt(em[9],4)} m</span>
+      <span>WGS-84 Ellip.</span><span>${fmt(em[10],4)} m</span>
+    </div>`;
+}
+
+// Route Pin SVG
+function pin(i, label, color){
+  const inv = 1/Math.pow(z, 0.62);
+  return `<g transform="translate(${P[i][0]},${P[i][1]}) scale(${inv})"><circle r="13" fill="${color}" stroke="#fff" stroke-width="2.4"/><text fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle" y="4.5">${label}</text></g>`;
+}
+
+// Main Run & Render
+let current = null, pending = false, mode = 'off', timer = null;
+function stopPlay(){ clearInterval(timer); timer=null; $('play').textContent='▶ Phát'; }
+function setLayerControlsDisabled(dis){
+  for(const id of ['off','dj','ast','bi','play','step']) $(id).disabled = dis;
+}
+
+function renderVisited(){
+  const m = +$('step').value;
+  const arr = current && mode!=='off' ? current[mode].order : [];
+  $('count').textContent = arr.length ? `${m} / ${arr.length}` : '';
+  const inv = 1/Math.pow(z, 0.62);
+  const baseCol = mode==='dj' ? '#1565c0' : (mode==='ast' ? '#d95f02' : '#0f6a66');
+  let html = '';
+  for(let j=0; j<m && j<arr.length; j++){
+    const i = arr[j], last = (j===m-1);
+    html += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${(last?6.2:3.6)*inv}" fill="${last?'#c2185b':baseCol}" opacity="${last?.98:.72}"/>`;
+  }
+  $('visited').innerHTML = html;
+}
+
+function renderRouteAndVisited(){
+  if(!current) return;
+  const inv = 1/Math.pow(z, 0.58);
+  const parts = [];
+  if($('bfs').checked && current.bfs && current.bfs.path.length){
+    parts.push(`<polyline fill="none" stroke="#7b2cbf" stroke-linejoin="round" stroke-linecap="round" stroke-width="${8.5*inv}" opacity=".75" points="${current.bfs.path.map(j=>P[j]).join(' ')}"/>`);
+  }
+  if($('chkGreedy').checked && current.greedy && current.greedy.path.length){
+    parts.push(`<polyline fill="none" stroke="#c2185b" stroke-linejoin="round" stroke-width="${5.5*inv}" stroke-dasharray="${5*inv} ${4*inv}" opacity=".85" points="${current.greedy.path.map(j=>P[j]).join(' ')}"/>`);
+  }
+  if($('chkManh').checked && current.manh && current.manh.path.length){
+    parts.push(`<polyline fill="none" stroke="#b45309" stroke-linejoin="round" stroke-width="${4.5*inv}" stroke-dasharray="${2.5*inv} ${3.5*inv}" opacity=".9" points="${current.manh.path.map(j=>P[j]).join(' ')}"/>`);
+  }
+  if(current.dj.path.length){
+    parts.push(`<polyline fill="none" stroke="#1565c0" stroke-linejoin="round" stroke-linecap="round" stroke-width="${5.6*inv}" points="${current.dj.path.map(j=>P[j]).join(' ')}"/>`);
+  }
+  if(current.ast && current.ast.path.length){
+    parts.push(`<polyline fill="none" stroke="#ff792e" stroke-linejoin="round" stroke-width="${2.8*inv}" stroke-dasharray="${6*inv} ${4.5*inv}" points="${current.ast.path.map(j=>P[j]).join(' ')}"/>`);
+  }
+  if(current.bi && current.bi.path.length && mode==='bi'){
+    parts.push(`<polyline fill="none" stroke="#0f6a66" stroke-linejoin="round" stroke-width="${3.2*inv}" stroke-dasharray="${3*inv} ${3*inv}" points="${current.bi.path.map(j=>P[j]).join(' ')}"/>`);
+  }
+  const {s, t} = current;
+  parts.push(pin(s, s===t?'AB':'A', '#0a7468'));
+  if(s!==t) parts.push(pin(t, 'B', '#bf4625'));
+  $('gRoute').innerHTML = parts.join('');
+  renderVisited();
+}
+
+function setLayer(id){
+  stopPlay();
+  mode = current ? id : 'off';
+  for(const x of ['off','dj','ast','bi']){
+    $(x).setAttribute('aria-pressed', x===mode);
+  }
+  if(mode==='off' || !current){
+    $('step').disabled = true; $('step').max = 0; $('step').value = 0;
+  } else {
+    const arr = current[mode].order;
+    $('step').disabled = false; $('step').max = arr.length; $('step').value = arr.length;
+  }
+  renderRouteAndVisited();
+}
+
+function benchMs(fn){
+  const times = [];
+  for(let k=0;k<5;k++){
+    const t0 = performance.now();
+    fn();
+    times.push(performance.now()-t0);
+  }
+  times.sort((a,b)=>a-b);
+  return times[2];
+}
+
+function computeBearing(p1, p2){
+  const dx = (p2[0]-p1[0])*cCos, dy = p2[1]-p1[1];
+  return Math.atan2(dx, dy) / rad; // 0=N, 90=E
+}
+function turnLabel(a1, a2){
+  let d = a2 - a1;
+  while(d > 180) d -= 360;
+  while(d < -180) d += 360;
+  if(Math.abs(d) < 25) return 'Đi thẳng';
+  if(d >= 25 && d < 65) return 'Rẽ nhẹ phải';
+  if(d >= 65 && d < 140) return 'Rẽ phải';
+  if(d <= -25 && d > -65) return 'Rẽ nhẹ trái';
+  if(d <= -65 && d > -140) return 'Rẽ trái';
+  return 'Quay đầu';
+}
+
+function run(s=state.s, t=state.t, keepZoom=false){
+  if(!Number.isInteger(s)||s<0||s>=n||!Number.isInteger(t)||t<0||t>=n) return;
+  state.s = s; state.t = t; pending = false;
+  $('s').value = s; $('t').value = t;
+  setLayerControlsDisabled(false);
+
+  const ag = buildActiveGraph(state);
+  const {adj, radj, arcCount, distFn, isTime, maxSpdMps, forbid} = ag;
+  $('stats').textContent = `${fmtInt(n)} nút (0–${n-1}) · ${fmtInt(E.length)} đoạn · ${fmtInt(arcCount)} cung hoạt động` + (state.blocked.size?` · Chặn ${state.blocked.size}`:'');
+
+  const isRestr = state.model==='restr';
+  const dj = isRestr ? solveRestricted(adj, s, t, forbid) : solveWith(adj, s, t, 'none', distFn, isTime, maxSpdMps);
+  const ast = isRestr ? dj : solveWith(adj, s, t, 'hav', distFn, isTime, maxSpdMps);
+  const bi = isRestr ? dj : solveBiDj(adj, radj, s, t);
+  const bfs = solveBfs(adj, s, t);
+  const greedy = isRestr ? null : solveWith(adj, s, t, 'greedy', distFn, isTime, maxSpdMps);
+  const manh = isRestr ? null : solveWith(adj, s, t, 'manh', distFn, isTime, maxSpdMps);
+
+  const djMs = benchMs(()=> isRestr ? solveRestricted(adj,s,t,forbid) : solveWith(adj,s,t,'none',distFn,isTime,maxSpdMps));
+  const astMs = isRestr ? djMs : benchMs(()=> solveWith(adj,s,t,'hav',distFn,isTime,maxSpdMps));
+  const biMs = isRestr ? djMs : benchMs(()=> solveBiDj(adj,radj,s,t));
+  const bfsMs = benchMs(()=> solveBfs(adj,s,t));
+
+  current = {s, t, dj, ast, bi, bfs, greedy, manh, ag};
+  const ok = Number.isFinite(dj.distance);
+
+  const optCost = isTime ? dj.timeS : dj.lenM;
+  const rows = [
+    ['Dijkstra', dj, djMs, false],
+    [isRestr?'A* (=DJ cấm rẽ)':'A* (Haversine)', ast, astMs, false],
+    [isRestr?'Bi-Dj (=DJ cấm rẽ)':'Bi-Dijkstra', bi, biMs, false],
+  ];
+  if($('bfs').checked) rows.push(['BFS (ít cung)', bfs, bfsMs, ok && (isTime?bfs.timeS:bfs.lenM) - optCost > 1e-4]);
+  if($('chkGreedy').checked && greedy) rows.push(['Greedy (chỉ h)', greedy, null, ok && (isTime?greedy.timeS:greedy.lenM) - optCost > 1e-4]);
+  if($('chkManh').checked && manh) rows.push(['A* Manhattan', manh, null, ok && (isTime?manh.timeS:manh.lenM) - optCost > 1e-4]);
+
+  $('results').innerHTML = rows.map(([nm, r, ms, sub]) => {
+    const tag = !ok ? '' : (sub ? '<span class="tag-sub">SAI</span>' : (nm.startsWith('Dijkstra')||nm.startsWith('A* (')||nm.startsWith('Bi-')?'<span class="tag-opt">TỐI ƯU</span>':''));
+    return `<tr><td><b>${nm}</b>${tag}</td><td>${fmt(r.lenM,2)}</td><td>${fmt(r.timeS,1)}</td><td>${r.count}</td><td>${ms!==null?fmt(ms,2):'—'}</td></tr>`;
+  }).join('');
+
+  const vd = $('verdict');
+  if(!ok){
+    vd.className = 'err';
+    vd.textContent = `Không có tuyến đi từ nút ${s} tới nút ${t} theo cấu hình hiện tại.` + (state.day==='weekend'?' (Thử chuyển về Ngày thường)':state.veh==='car'?' (Thử chế độ Xe máy hoặc Vô hướng)':'');
+  } else if(s===t){
+    vd.className = '';
+    vd.textContent = 'Điểm đi trùng điểm đến: độ dài 0,00 m, chỉ chốt đúng 1 đỉnh.';
+  } else if(isRestr){
+    vd.className = 'warn';
+    vd.textContent = `Áp dụng cấm rẽ (mở rộng trạng thái cạnh): ${fmt(dj.lenM,2)} m (${fmt(dj.timeS,1)} s), chốt ${dj.count} nút duy nhất.`;
+  } else {
+    vd.className = '';
+    const diff = dj.count - ast.count;
+    const pct = dj.count ? (diff/dj.count*100) : 0;
+    vd.textContent = `Độ dài khớp nhau (${fmt(dj.lenM,2)} m · ${fmt(dj.timeS,1)} s). A* chốt ít hơn Dijkstra ${diff} đỉnh (${fmt(pct,1)}%).` + (bi.count<dj.count?` Bi-Dijkstra chốt ${bi.count} đỉnh.`:'');
+  }
+
+  // Extra comparison text
+  const cmpParts = [];
+  if($('bfs').checked){
+    cmpParts.push(ok ? `BFS: ${bfs.path.length-1} cung, ${fmt(bfs.lenM,2)} m (DJ: ${dj.path.length-1} cung, ${fmt(dj.lenM,2)} m).` : 'BFS cũng không tìm thấy tuyến.');
+  }
+  if($('chkGreedy').checked && greedy && ok){
+    cmpParts.push(`Greedy: ${fmt(greedy.lenM,2)} m (${greedy.lenM-dj.lenM>0.01?'dài hơn +'+fmt(greedy.lenM-dj.lenM,2)+' m':'bằng tối ưu'}).`);
+  }
+  if($('chkManh').checked && manh && ok){
+    cmpParts.push(`A* Manhattan: ${fmt(manh.lenM,2)} m (${manh.lenM-dj.lenM>0.01?'dài hơn +'+fmt(manh.lenM-dj.lenM,2)+' m':'bằng tối ưu'}).`);
+  }
+  $('compare').textContent = cmpParts.join(' ');
+
+  // Street sequence & legs
+  const names = [];
+  const legRows = [];
+  let cum = 0;
+  for(let k=0; k<dj.path.length-1; k++){
+    const u=dj.path[k], v=dj.path[k+1], eid=dj.edgeIds[k];
+    const ed = adj[u].find(x=>x[0]===v && x[3]===eid) || adj[u].find(x=>x[0]===v);
+    const nm = ed[2] || 'Chưa rõ tên';
+    names.push({nm, len:ed[4], u, v});
+    cum += ed[4];
+    legRows.push(`<tr><td>${u}→${v}</td><td style="text-align:left">${nm}</td><td>${fmt(ed[4],2)}</td><td>${fmt(cum,2)}</td></tr>`);
+  }
+  const uniqNames = [];
+  for(const item of names){
+    if(!uniqNames.length || uniqNames[uniqNames.length-1] !== item.nm) uniqNames.push(item.nm);
+  }
+  $('roads').textContent = ok ? `${dj.path.length} nút · ${dj.path.length-1} cung · ${uniqNames.join(' → ') || 'Tại chỗ'}` : '—';
+  $('legs').innerHTML = legRows.join('') || '<tr><td colspan="4" style="text-align:center">Không có cung</td></tr>';
+
+  // Turn-by-turn directions
+  const turns = [];
+  if(ok && names.length){
+    let curName = names[0].nm, curLen = names[0].len, lastBearing = computeBearing(N[names[0].u], N[names[0].v]);
+    turns.push({act:'Xuất phát', st:curName, len:0});
+    for(let k=1; k<names.length; k++){
+      const brg = computeBearing(N[names[k].u], N[names[k].v]);
+      if(names[k].nm === curName){
+        curLen += names[k].len;
+      } else {
+        turns[turns.length-1].len = curLen;
+        turns.push({act:turnLabel(lastBearing, brg), st:names[k].nm, len:0});
+        curName = names[k].nm; curLen = names[k].len;
+      }
+      lastBearing = brg;
+    }
+    turns[turns.length-1].len = curLen;
+    turns.push({act:'Đến đích', st:`Nút ${t}`, len:0});
+  }
+  $('turnlist').innerHTML = turns.length
+    ? turns.map(tr=>`<li><span><b>${tr.act}</b> — ${tr.st}</span><span class="mono">${tr.len?fmt(tr.len,0)+' m':''}</span></li>`).join('')
+    : '<li>Chưa có lộ trình.</li>';
+
+  const direct = distFn(s, t);
+  $('coords').textContent = `Chim bay (${state.metric==='wgs'?'WGS-84':'Haversine'}): ${fmt(direct,2)} m` + (ok && s!==t && direct>0 ? ` · Hệ số vòng: ${fmt(dj.lenM/direct,2)}` : '');
+
+  // Sync dropdown
+  const keyST = `${s},${t}`;
+  $('cases').value = [...$('cases').options].some(o=>o.value===keyST) ? keyST : '';
+  $('hint').textContent = 'Nhấp sơ đồ để chọn A và B mới. Bấm "Tra cứu GIS" để xem bảng cung–nút có dấu.';
+
+  setLayer(mode);
+  if(!keepZoom) zoom(1);
+  else { drawNetwork(); renderRouteAndVisited(); renderCanvas(); updateScaleBar(); }
+  inspectNode(s);
+  return {s, t, dijkstra:dj, astar:ast};
+}
+window.run = run;
+
+// Controls wiring
+function updateBlockUi(){
+  $('btnBlock').setAttribute('aria-pressed', state.blockMode);
+  svg.classList.toggle('blocking', state.blockMode);
+  $('btnClearBlocks').style.display = state.blocked.size ? 'inline-block' : 'none';
+  $('blockCnt').textContent = state.blocked.size;
+}
+$('btnBlock').onclick = () => { state.blockMode = !state.blockMode; updateBlockUi(); };
+$('btnClearBlocks').onclick = () => { state.blocked.clear(); updateBlockUi(); run(state.s, state.t, true); };
+
+for(const grp of [
+  ['data-veh', 'veh'], ['data-day', 'day'], ['data-crit', 'crit'],
+  ['data-model', 'model'], ['data-metric', 'metric']
+]){
+  const [attr, prop] = grp;
+  document.querySelectorAll(`[${attr}]`).forEach(btn => {
+    btn.onclick = () => {
+      state[prop] = btn.getAttribute(attr);
+      document.querySelectorAll(`[${attr}]`).forEach(b => b.setAttribute('aria-pressed', b===btn));
+      drawNetwork(); renderCanvas();
+      run(state.s, state.t, true);
+    };
+  });
+}
+
+// Tabs
+document.querySelectorAll('.ptabs button').forEach(btn => {
+  btn.onclick = () => {
+    const id = btn.dataset.tab;
+    document.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-selected', b===btn));
+    document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active', p.id==='tab-'+id));
+  };
+});
+
+// Layer toggles
+for(const id of ['lyrCtx','lyrLabels','lyrArrows','lyrGrid','lyrPseudo','lyrComp','lyrTiles']){
+  $(id).onchange = () => { drawNetwork(); renderCanvas(); };
+}
+$('btnVoronoi').onclick = () => {
+  state.voronoiOn = !state.voronoiOn;
+  $('btnVoronoi').setAttribute('aria-pressed', state.voronoiOn);
+  drawVoronoiOverlay(); renderCanvas();
+  if(state.voronoiOn) document.querySelector('[data-tab="inspect"]').click();
+};
+
+// Playback & Zoom
+for(const id of ['off','dj','ast','bi']) $(id).onclick = () => setLayer(id);
+$('step').oninput = () => { stopPlay(); renderVisited(); };
+$('play').onclick = () => {
+  if(!current) return;
+  if(timer) return stopPlay();
+  if(mode==='off') setLayer('dj');
+  const v = $('step');
+  if(+v.value >= +v.max) v.value = 0;
+  $('play').textContent = 'Ⅱ Dừng';
+  const tick = () => {
+    v.value = +v.value + 1;
+    renderVisited();
+    if(+v.value >= +v.max) stopPlay();
+  };
+  timer = setInterval(tick, +$('speed').value);
+};
+$('speed').onchange = () => { if(timer){ stopPlay(); $('play').click(); } };
+$('plus').onclick = () => zoom(z * 1.35, center);
+$('minus').onclick = () => zoom(z / 1.35, center);
+$('home').onclick = () => zoom(1);
+$('fitRoute').onclick = () => current && current.dj.path.length ? fitToNodes(current.dj.path) : zoom(1);
+
+// Form, Scenarios, Overlay Checks
+$('cases').onchange = e => {
+  if(!e.target.value) return;
+  const [s, t] = e.target.value.split(',').map(Number);
+  applyCfg({
+    veh: 'car',
+    day: (s===231 && t===100) ? 'weekend' : 'weekday',
+    crit: (s===288 && t===173) ? 'time' : 'dist',
+    model: (s===500 && t===226) ? 'restr' : 'dir',
+    metric: (s===500 && t===127) ? 'wgs' : 'hav',
+    bfs: (s===8 && t===430),
+  });
+  drawNetwork(); renderCanvas();
+  run(s, t);
+  if(s===8 && t===430) fitToNodes([8,430,146,334]);
+};
+for(const id of ['bfs','chkGreedy','chkManh']){
+  $(id).onchange = () => { if(current) run(state.s, state.t, true); };
+}
+$('form').onsubmit = e => { e.preventDefault(); run(+$('s').value, +$('t').value); };
+$('swap').onclick = () => { if($('form').reportValidity()) run(+$('t').value, +$('s').value); };
+$('reset').onclick = () => {
+  state.veh='car'; state.day='weekday'; state.crit='dist'; state.model='dir'; state.metric='hav';
+  state.blocked.clear(); state.blockMode=false; state.voronoiOn=false;
+  $('bfs').checked=false; $('chkGreedy').checked=false; $('chkManh').checked=false;
+  for(const [a,v] of [['data-veh','car'],['data-day','weekday'],['data-crit','dist'],['data-model','dir'],['data-metric','hav']]){
+    document.querySelectorAll(`[${a}]`).forEach(b=>b.setAttribute('aria-pressed', b.getAttribute(a)===v));
+  }
+  $('btnVoronoi').setAttribute('aria-pressed','false');
+  updateBlockUi(); drawNetwork(); renderCanvas(); run(232, 404);
+};
+
+// Street search autocomplete
+$('streetSearch').oninput = () => {
+  const q = $('streetSearch').value.trim().toLowerCase();
+  const drop = $('searchDrop');
+  if(!q){ drop.style.display='none'; return; }
+  const hits = streetNames.filter(nm => nm.toLowerCase().includes(q)).slice(0, 12);
+  if(!hits.length){ drop.style.display='none'; return; }
+  drop.innerHTML = hits.map(nm => `<button type="button" data-st="${nm.replace(/"/g,'&quot;')}">${nm}</button>`).join('');
+  drop.style.display = 'block';
+  drop.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      const nm = b.dataset.st;
+      const eids = streetIndex.get(nm);
+      const nodeSet = new Set();
+      for(const e of eids){ nodeSet.add(E[e][0]); nodeSet.add(E[e][1]); }
+      fitToNodes([...nodeSet]);
+      inspectEdge(eids[0]);
+      $('streetSearch').value = nm;
+      drop.style.display = 'none';
+      document.querySelector('[data-tab="inspect"]').click();
+    };
+  });
+};
+document.addEventListener('click', e => { if(!e.target.closest('.searchwrap')) $('searchDrop').style.display='none'; });
+
+// Export GeoJSON / CSV
+function downloadFile(name, content, mime){
+  const blob = new Blob([content], {type:mime});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+$('expGeo').onclick = () => {
+  if(!current || !current.dj.path.length) return;
+  const fc = {
+    type:'FeatureCollection',
+    features:[{
+      type:'Feature',
+      geometry:{type:'LineString', coordinates:current.dj.path.map(i=>N[i])},
+      properties:{from:current.s, to:current.t, length_m:+current.dj.lenM.toFixed(3), time_s:+current.dj.timeS.toFixed(2), vehicle:state.veh, schedule:state.day, model:state.model, metric:state.metric, nodes:current.dj.path}
+    }]
+  };
+  downloadFile(`tuyen_${current.s}_${current.t}.geojson`, JSON.stringify(fc,null,2), 'application/geo+json');
+};
+$('expCsv').onclick = () => {
+  if(!current || !current.dj.path.length) return;
+  const rows = [['Buoc','Tu_nut','Den_nut','Ten_duong','Chieu_dai_m','Cong_don_m']];
+  let cum=0;
+  for(let k=0;k<current.dj.path.length-1;k++){
+    const u=current.dj.path[k], v=current.dj.path[k+1], eid=current.dj.edgeIds[k];
+    const ed=current.ag.adj[u].find(x=>x[0]===v&&x[3]===eid)||current.ag.adj[u].find(x=>x[0]===v);
+    cum+=ed[4]; rows.push([k+1,u,v,`"${(ed[2]||'').replace(/"/g,'""')}"`,ed[4].toFixed(3),cum.toFixed(3)]);
+  }
+  downloadFile(`tuyen_${current.s}_${current.t}.csv`, '\uFEFF'+rows.map(r=>r.join(',')).join('\n'), 'text/csv;charset=utf-8');
+};
+
+// Populate static GIS summary
+if(META.funnel){
+  const f = META.funnel;
+  $('netSummary').innerHTML = `
+    <span>Bbox WGS-84</span><span class="mono">${fmt(META.bboxSizeWgsM[0],1)} × ${fmt(META.bboxSizeWgsM[1],1)} m</span>
+    <span>Mốc OSM mới nhất</span><span class="mono">${(META.maxTimestamp||'').slice(0,10)}</span>
+    <span>Nút / Đoạn</span><span>${f.in_bbox_nodes>0?`${n} nút (trong ${fmtInt(f.in_bbox_nodes)}) / ${E.length} đoạn`:`${n} / ${E.length}`}</span>
+    <span>Điểm uốn giả</span><span>${f.pseudo_pure} thuần túy + ${f.pseudo_way_join} nối way</span>
+    <span>Way có maxspeed</span><span>${f.maxspeed_present_ways} / ${f.kept_ways}</span>
+    <span>oneway:moto=no</span><span>${f.oneway_moto_no_ways} way (xe máy 2 chiều)</span>
+    <span>Phố đi bộ T6–CN</span><span>${f.weekend_closed_ways} way có thẻ cấm giờ</span>
+    <span>Quan hệ cấm rẽ</span><span>${f.restr_uncond_mapped} vô ĐK + ${f.restr_cond_mapped} theo giờ</span>
+    <span>Công trình nền</span><span>${fmtInt(f.buildings)} đa giác (offline)</span>
+  `;
+}
+
+// Integrated Presentation Mode (12 Slides — saves & restores full user state!)
+const lessons = [
+  {s:232,t:404,layer:'off',cfg:{},title:'Tìm đường ngắn nhất ở Phố cổ Hà Nội',key:'Hệ thống thông tin không gian',txt:'Làm thế nào tìm tuyến tối ưu trên mạng đường thực tế khi có một chiều, cấm rẽ, phố đi bộ cuối tuần và khác biệt phương tiện?'},
+  {s:0,t:1,layer:'off',cfg:{},title:'Đi 115,60 m, về bao xa?',key:'Phố Mã Mây (way 9656653)',txt:'Hai đầu đoạn phố cố định. Thẻ oneway=yes của OSM cho phép ô tô đi thuận từ nút 0 tới nút 1 dài 115,60 m (VN-2000: 115,11 m).'},
+  {s:1,t:0,layer:'off',cfg:{veh:'car'},title:'Ô tô quay về: 864,37 m!',key:'Chênh lệch +748,77 m (gấp 7,48×)',txt:'Ô tô phải vòng 36 cung qua Hàng Bạc, Hàng Ngang, Hàng Buồm, Hàng Giầy, Lương Ngọc Quyến. Ngay trên thẻ OSM của Mã Mây lại có oneway:motorcycle=no!'},
+  {s:1,t:0,layer:'off',cfg:{veh:'moto'},title:'Xe máy quay về: chỉ 115,60 m',key:'161 đoạn phố đổi sang 2 chiều',txt:'Khai thác đúng thẻ oneway:motorcycle=no có sẵn trong map.osm: 51,52% cặp có tuyến ngắn hơn cho xe máy và 6.371 cặp ô tô không đi được nhưng xe máy đi được.'},
+  {s:8,t:430,layer:'off',cfg:{bfs:true},zoom:[8,430,146,334],title:'Ít cung hơn lại dài hơn!',key:'BFS: 6 cung, 324,75 m vs Tối ưu: 7 cung, 221,92 m',txt:'Trên toàn mạng 201.330 cặp có tuyến, BFS đi dài hơn tối ưu ở 93.698 cặp (46,54%), trung bình dài hơn +165,82 m, tối đa +910,02 m.'},
+  {s:232,t:404,layer:'dj',cfg:{},title:'Dijkstra mở rộng đều theo chi phí g(u)',key:'409 đỉnh đã chốt · 1.416,06 m',txt:'Dijkstra luôn chốt đỉnh có chi phí đã đi nhỏ nhất. Khi không gian tìm kiếm trải rộng, 409/531 nút phải được chốt để chắc chắn tối ưu.'},
+  {s:232,t:404,layer:'ast',cfg:{},title:'A* định hướng bằng khoảng cách chim bay',key:'124 đỉnh chốt (giảm 69,7%)',txt:'A* cộng h(u) không vượt quá chi phí còn lại (kiểm chứng 0 vi phạm bất đẳng thức tam giác trên 427.986 bộ). Chú ý: số đỉnh chốt ≠ thời gian chạy!'},
+  {s:232,t:404,layer:'bi',cfg:{},title:'Bi-Dijkstra: hai mặt trận gặp nhau',key:'Nhanh nhất trong 3 thuật toán tối ưu',txt:'Trên đồ thị 531 nút, Bi-Dijkstra chạy 91,3 µs/truy vấn trong Python (nhanh hơn Dijkstra 115,4 µs và A* 188,3 µs vì không tốn lượng giác tại mỗi lần đẩy đống).'},
+  {s:500,t:127,layer:'off',cfg:{metric:'wgs'},zoom:[500,127],title:'Haversine vs Ellipsoid WGS-84',key:'Tỷ lệ đô thị > 1:1.000.000 (02A tr.10)',txt:'Cặp 500 → 127 thực sự đổi lộ trình tối ưu giữa mặt cầu (40 cung) và ellipsoid WGS-84 (45 cung, ngắn hơn 0,08 m). VN-2000 3° HN khớp WGS-84 tới 0,3 mm!'},
+  {s:500,t:226,layer:'off',cfg:{model:'restr'},zoom:[500,226],title:'Quan hệ cấm rẽ (edge-based)',key:'29,29 m → 2.039,06 m',txt:'Mô hình chuẩn bỏ qua biển cấm rẽ. Khi mở rộng trạng thái sang (cung vào, nút) với 28 quan hệ cấm rẽ ánh xạ từ map.osm, 15,7% cặp mẫu bị dài hơn.'},
+  {s:231,t:100,layer:'off',cfg:{day:'weekend'},title:'Phố đi bộ cuối tuần T6–CN',key:'487,97 m → 1.811,65 m',txt:'Đóng 39 way (95 đoạn phố) mang thẻ cấm giờ cuối tuần làm 52,23% cặp mất tuyến và 6,99% cặp phải đi vòng. Dữ liệu thuộc tính thời gian đổi hẳn cấu trúc mạng.'},
+  {s:0,t:2,layer:'ast',cfg:{},title:'Biên cắt, Voronoi & giới hạn học thuật',key:'26,89% nút đổi vùng phục vụ so với Euclid',txt:'Nút 2 bị cắt khỏi đường vào. Thu hẹp biên 150 m làm mất 13,00% liên thông vùng lõi. Mô hình chỉ phục vụ học tập — không dùng để dẫn đường thực tế.'},
+];
+
+let pos = -1, savedBeforeTalk = null;
+function applyCfg(cfg={}){
+  state.veh = cfg.veh || 'car';
+  state.day = cfg.day || 'weekday';
+  state.crit = cfg.crit || 'dist';
+  state.model = cfg.model || 'dir';
+  state.metric = cfg.metric || 'hav';
+  $('bfs').checked = !!cfg.bfs;
+  $('chkGreedy').checked = !!cfg.greedy;
+  $('chkManh').checked = !!cfg.manh;
+  for(const [a,v] of [['data-veh',state.veh],['data-day',state.day],['data-crit',state.crit],['data-model',state.model],['data-metric',state.metric]]){
+    document.querySelectorAll(`[${a}]`).forEach(b=>b.setAttribute('aria-pressed', b.getAttribute(a)===v));
+  }
+}
+
+function teach(i){
+  if(i >= lessons.length) i = -1;
+  if(i < -1) i = -1;
+  if(pos === -1 && i >= 0){
+    savedBeforeTalk = {
+      s:state.s, t:state.t, veh:state.veh, day:state.day, crit:state.crit, model:state.model, metric:state.metric,
+      bfs:$('bfs').checked, greedy:$('chkGreedy').checked, manh:$('chkManh').checked, mode, z, center:[...center]
+    };
+  }
+  pos = i;
+  document.body.classList.toggle('talk', pos >= 0);
+  $('teach').textContent = pos < 0 ? 'Trình chiếu' : 'Về demo';
+  $('teach').blur();
+  if(pos < 0){
+    if(savedBeforeTalk){
+      applyCfg(savedBeforeTalk);
+      drawNetwork(); run(savedBeforeTalk.s, savedBeforeTalk.t);
+      setLayer(savedBeforeTalk.mode);
+      zoom(savedBeforeTalk.z, savedBeforeTalk.center);
+      savedBeforeTalk = null;
+    } else {
+      zoom(1);
+    }
+    return;
+  }
+  const L = lessons[pos];
+  applyCfg(L.cfg);
+  drawNetwork();
+  run(L.s, L.t);
+  setLayer(L.layer);
+  if(L.zoom) fitToNodes(L.zoom);
+  else zoom(1);
+  $('pos').textContent = `CHUYÊN ĐỀ GIS · ${pos+1} / ${lessons.length}`;
+  $('subject').textContent = L.title;
+  $('key').textContent = L.key;
+  $('explain').textContent = L.txt;
+  $('back').disabled = pos === 0;
+  $('next').textContent = pos === lessons.length-1 ? 'Mở demo →' : 'Tiếp →';
+}
+$('teach').onclick = () => teach(pos < 0 ? 0 : -1);
+$('back').onclick = () => teach(pos - 1);
+$('next').onclick = () => teach(pos + 1);
+
+document.addEventListener('keydown', e => {
+  if(pos < 0) return;
+  if(e.target.tagName==='INPUT' || e.target.tagName==='SELECT') return;
+  if(e.key==='Escape'){ e.preventDefault(); teach(-1); }
+  else if(e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); teach(pos + 1); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); if(pos>0) teach(pos - 1); }
+  else if(e.key==='Home'){ e.preventDefault(); teach(0); }
+  else if(e.key==='End'){ e.preventDefault(); teach(lessons.length-1); }
+  else if(e.key.toLowerCase()==='f'){
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+});
+
+// Initialize
+$('s').max = $('t').max = n - 1;
+$('area').textContent = NET.title;
+drawNetwork();
+run(232, 404);
+renderCanvas();
+updateScaleBar();
+if(location.hash === '#trinhchieu') teach(0);
+</script>
+</body>
+</html>

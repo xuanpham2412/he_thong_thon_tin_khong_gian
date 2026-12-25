@@ -1,0 +1,36 @@
+HƯỚNG DẪN SỬ DỤNG & TÁI LẬP (PHIÊN BẢN NÂNG CẤP V2)
+1. TRÌNH DIỄN NGOẠI TUYẾN (không cần cài thư viện, không cần mạng)
+   - Giải nén toàn bộ gói GIS-OSM.zip.
+   - Mở demo/index.html bằng Chrome hoặc Edge (bấm Ctrl+F5 nếu từng mở bản cũ).
+   - Bấm nút "Trình chiếu" (F11 toàn màn hình). Dùng phím ← / → hoặc Space để chuyển 12 slide, Home/End về đầu/cuối, F bật toàn màn hình, Esc quay về demo (giữ nguyên trạng thái đang xem).
+   - Trong chế độ demo tương tác: thử các thanh chính sách Ô tô ↔ Xe máy (Phố Mã Mây 1→0!), Ngày thường ↔ Phố đi bộ T6–CN, Ngắn nhất (m) ↔ Nhanh nhất (s), Có hướng ↔ Cấm rẽ ↔ Vô hướng, Haversine ↔ WGS-84, nút "Chặn đường", "Voronoi vs Mạng", tab "Tra cứu GIS" (bảng cung–nút ±ID), tìm kiếm 82 tên phố, xuất GeoJSON/CSV.
+
+2. 11 TÌNH HUỐNG MẪU TÍCH HỢP
+   - 01 (232→404): Tuyến xuyên khu phố (1.416,06 m; DJ 409 / A* 124 đỉnh).
+   - 02 (404→232): Hành trình ngược lại (1.346,63 m).
+   - 03 (0→1): Phố Mã Mây chiều thuận (115,60 m; VN-2000: 115,11 m).
+   - 04 (1→0): Mã Mây chiều ngược — Ô tô 864,37 m (36 cung) vs Xe máy 115,60 m (1 cung!).
+   - 05 (0→2): Không có tuyến do biên cắt (bỏ 1 chiều → 962,46 m).
+   - 06 (232→232): Trùng điểm (0,00 m, chốt 1 đỉnh).
+   - 07 (8→430): BFS 6 cung (324,75 m) ≠ Dijkstra 7 cung (221,92 m).
+   - 08 (500→127): Đổi lộ trình giữa Haversine (40 cung) và WGS-84 Ellipsoid (45 cung)!
+   - 09 (500→226): Tác động biển cấm rẽ (29,29 m → 2.039,06 m).
+   - 10 (231→100): Phố đi bộ cuối tuần T6–CN (487,97 m → 1.811,65 m).
+   - 11 (288→173): Ngắn nhất (661,48 m, 58,4 s) ≠ Nhanh nhất (666,58 m, 43,9 s).
+
+3. BÁO CÁO & KỊCH BẢN THUYẾT TRÌNH
+   - Bao-cao.docx / Bao-cao.pdf: Báo cáo chuyên đề học thuật chính thức (điền thông tin SV/MSV/Lớp/Khóa trên trang bìa và xuất lại PDF nếu chỉnh sửa; nhấn chuột phải vào Mục lục → Update Field để cập nhật số trang).
+   - Kich-ban-thuyet-trinh.docx / .pdf: Kịch bản 12 phút và 10 câu hỏi phản biện tách riêng khỏi báo cáo nộp chấm.
+   - demo/gis_exports/: Các tệp chuẩn GIS (nodes.geojson, edges.geojson mở thẳng bằng QGIS; node_table.csv và chain_table.csv theo đúng quy ước chuỗi kề ±ID của HTTTKG-04B tr. 23; restrictions.csv).
+
+4. TÁI LẬP KIỂM THỬ (từ thư mục gốc dự án)
+   python demo/trich.py       # XML map.osm -> data.js + demo/gis_exports/*
+   python demo/check.py       # 537 truy vấn nhanh + capture.png + test.csv
+   python demo/all.py         # Kiểm chứng vét cạn 281.961 cặp so với NetworkX
+   python demo/stats.py       # Thống kê phân nhóm từ all.csv
+   python demo/control.py     # Đối chứng vô hướng & tìm ví dụ BFS
+   (Bản gốc v1 trước nâng cấp được sao lưu tại work/backup_v1/.)
+
+5. GIẤY PHÉP & PHẠM VI
+   Dữ liệu © OpenStreetMap contributors theo ODbL 1.0 (chi tiết trong demo/nguon.txt).
+   Chỉ phục vụ học tập — KHÔNG dùng để dẫn đường thực tế ngoài đường.
